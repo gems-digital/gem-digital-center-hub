@@ -20,7 +20,7 @@
 
 ## Tham chiếu code
 
-<!-- Dạng repo:path:symbol, ví dụ omnigem-web:lib/content/mock-adapter.ts:getFeaturedProducts -->
+<!-- Dạng repo:path:symbol, repo là `web` (omnigem-web) hoặc `api` (omnigem-api) như cột Code của INDEX.md, ví dụ web:lib/content/mock-adapter.ts:getFeaturedProducts -->
 
 ## verified-at
 
