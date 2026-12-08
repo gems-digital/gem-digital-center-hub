@@ -13,7 +13,7 @@ Dòng mới do `hub-scribe` thêm qua PR hub có người duyệt, không tự g
 | --- | --- | --- | --- | --- |
 | PRD | prd | OmniGem Gallery — BRD/PRD | omni-web/prd/PRD.md | |
 | HLD | hld | OmniGem Gallery — HLD | omni-web/design/hld.md | |
-| ADR-001 | adr | Backend topology: một `omnigem-api` gộp + RBAC | omni-web/design/adr/ADR-001-backend-topology.md | api:src |
+| ADR-001 | adr | Backend topology: một `omnigem-api` gộp + RBAC | omni-web/design/adr/ADR-001-backend-topology.md | |
 | ADR-002 | adr | Messenger-first & cấu hình động `SiteConfig` | omni-web/design/adr/ADR-002-contact-channel-and-dynamic-config.md | web:lib/config/facebook.ts |
 | US-A1 | story | Home hiển thị được (UC-01) | omni-web/tasks/epic-a-task-breakdown.md#2-lát-1--home-hiển-thị-được-uc-01-us-a1 | web:app/(marketing)/page.tsx |
 | US-A2 | story | Duyệt & lọc collections (UC-02) | omni-web/tasks/epic-a-task-breakdown.md#3-lát-2--duyệt--lọc-collections-uc-02-us-a2 | web:app/(marketing)/collections |
