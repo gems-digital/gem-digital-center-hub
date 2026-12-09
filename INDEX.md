@@ -23,6 +23,7 @@ code). Story có folder spec thì cột Tài liệu trỏ vào folder đó.
 | US-A2 | story | Duyệt & lọc collections (UC-02) | omni-web/tasks/epic-a-task-breakdown.md#3-lát-2--duyệt--lọc-collections-uc-02-us-a2 | web:app/(marketing)/collections |
 | US-A3 | story | Chi tiết sản phẩm (UC-03) | omni-web/tasks/epic-a-task-breakdown.md#4-lát-3--chi-tiết-sản-phẩm-uc-03-us-a3--chẻ-3-lát-con | |
 | US-A4 | story | Brand & Certification (UC-04) | omni-web/tasks/epic-a-task-breakdown.md#5-lát-4--brand--certification-uc-04-us-a4 | |
+| US-B1 | story | Nhắn Messenger về đúng sản phẩm đang xem | omni-web/specs/US-B1-messenger-cta/ | web:lib/config/facebook.ts |
 | UC-01 | usecase | Duyệt & khám phá sản phẩm (Epic A) | omni-web/usecase/use-cases.md#uc-0104--duyệt--khám-phá-sản-phẩm-epic-a | |
 | UC-02 | usecase | Duyệt & khám phá sản phẩm (Epic A) | omni-web/usecase/use-cases.md#uc-0104--duyệt--khám-phá-sản-phẩm-epic-a | |
 | UC-03 | usecase | Duyệt & khám phá sản phẩm (Epic A) | omni-web/usecase/use-cases.md#uc-0104--duyệt--khám-phá-sản-phẩm-epic-a | |
