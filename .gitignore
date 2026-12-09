@@ -1,2 +1,5 @@
 # OMC (oh-my-claudecode) operational state
 .omc/
+
+# macOS
+.DS_Store
