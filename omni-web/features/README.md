@@ -1,8 +1,8 @@
 # `features/` — tài liệu hiện trạng
 
 Tài liệu ở đây mô tả **hành vi code đang chạy** (hiện trạng), khác với
-PRD/HLD/ADR/story ở `omni-web/{prd,design,usecase,tasks}` — tài liệu **dự
-định**, là lịch sử có ngày, không cập nhật theo code sau khi chốt.
+brief, story map, spec và ADR ở `omni-web/{product,specs,design/adr}` — tài
+liệu **dự định**, là ý định có ngày, không cập nhật theo code sau khi ship.
 
 Mỗi file theo `_TEMPLATE.md`. Không gieo hàng loạt bằng AI: tài liệu ra đời
 dần qua cổng hub khi một task chạm tính năng. `hub-scribe` soạn bản nháp, mở
