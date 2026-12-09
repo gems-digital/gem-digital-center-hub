@@ -15,13 +15,15 @@ Xoá các comment hướng dẫn này khi viết xong.
 <!-- ≤ 4 dòng. "Khách làm được X. Đo bằng: <event / số liệu / quan sát cụ thể>." -->
 
 ## Không làm [B] [PO]
-<!-- ≥ 2 dòng. Ca dùng cố ý bỏ ngoài phạm vi, nêu cụ thể. Chặn AI tự mở rộng phạm vi. -->
+<!-- ≥ 2 dòng. Ca dùng cố ý bỏ ngoài phạm vi, nêu cụ thể. Chặn AI tự mở rộng phạm vi.
+     AI soạn mục này thì ghi "Đề xuất của người soạn; PO xác nhận hoặc sửa." cho tới khi PO duyệt. -->
 
 ## Hành vi giữ nguyên [B] [Test] [Dev]
 <!-- Điều đang chạy không được đổi → `<file test> › <tên test>` hoặc một AC âm trong bảng ví dụ. -->
 
 ## Màn hình [T: có UI] [PO] [Dev]
-<!-- 1 ảnh chụp màn hình hiện tại, khoanh vùng thay đổi (hoặc .excalidraw.svg). -->
+<!-- 1 ảnh chụp màn hình hiện tại, khoanh vùng thay đổi (hoặc .excalidraw.svg).
+     Trang chưa tồn tại: ghi "Chưa có ảnh: <lý do>" và mô tả vị trí bằng chữ. -->
 ![](screen.png)
 Vị trí: <mobile …, desktop …> · Dạng: <nút / link / dòng chữ> · Dùng lại: `web:components/…`
 
