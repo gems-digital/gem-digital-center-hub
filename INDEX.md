@@ -5,9 +5,13 @@
 Đây là mục lục pointer, không phải nội dung: mỗi dòng chỉ trỏ tới tài liệu
 thật, agent chỉ mở link khi liên quan tới việc đang làm. Hai loại tài liệu:
 **Dự định** (`prd`, `hld`, `adr`, `story`, `usecase`, `nfr`, `design`, `tasks`,
-`glossary` — PRD/HLD/ADR/story là lịch sử có ngày, không coi là hiện trạng) và
+`glossary`, `guide` — PRD/HLD/ADR/story là lịch sử có ngày, không coi là hiện trạng) và
 **Hiện trạng** (`feature`, `omni-web/features/*.md` — mô tả code đang chạy).
 Dòng mới do `hub-scribe` thêm qua PR hub có người duyệt, không tự gieo hàng loạt.
+
+Feature mới (story large) viết theo `omni-web/specs/_templates/README.md`: một folder
+`omni-web/specs/US-<ID>-<slug>/` với `README.md` (cái gì, rule, ví dụ = AC) và `impact.md` (đụng gì trong
+code). Story có folder spec thì cột Tài liệu trỏ vào folder đó.
 
 | ID | Loại | Tiêu đề | Tài liệu | Code |
 | --- | --- | --- | --- | --- |
@@ -31,6 +35,7 @@ Dòng mới do `hub-scribe` thêm qua PR hub có người duyệt, không tự g
 | SD-epic-bc | design | Solution Design chi tiết: Epic B & C — Liên hệ qua phễu | omni-web/design/solution-design-epic-bc-funnel-contact.md | |
 | EPIC-A-TASKS | tasks | Chia việc Epic A: Duyệt & Khám phá sản phẩm | omni-web/tasks/epic-a-task-breakdown.md | |
 | DoD-A | tasks | Definition of Done chung (áp dụng MỌI lát) | omni-web/tasks/epic-a-task-breakdown.md#1-definition-of-done-chung-áp-dụng-mọi-lát | |
+| SPEC-STD | guide | Chuẩn tài liệu feature (spec, impact, diagram kit) | omni-web/specs/_templates/README.md | |
 | glossary-web | glossary | Glossary (thuật ngữ web) | | web:docs/glossary.md |
 | contract-dto | design | DTO là nguồn chuẩn của Zod schema web | | api:src/modules/content/catalog/products/dto, api:src/modules/content/catalog/collections/dto |
 
