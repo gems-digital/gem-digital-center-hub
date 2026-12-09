@@ -1,7 +1,7 @@
 # US-B1 — Nhắn Messenger về đúng sản phẩm đang xem
 Trạng thái: nháp (AI soạn, chờ PO + tech lead) · Epic: B — Phễu liên hệ · PO: <chưa gán> · Dev: <chưa gán>
 Feature liên quan: widget liên hệ nổi, trạng thái rỗng /collections (chưa có `features/F-*`)
-Thay cho: PRD US-B1 (bản gốc ghi Zalo và `click_zalo`; ADR-002 đã chuyển sang Messenger-first)
+Story map: `omni-web/product/story-map.md` (Epic B) · Kênh: Messenger-first theo ADR-002 (bản PRD cũ ghi Zalo)
 
 ## Vấn đề [PO]
 Chị Lan xem chiếc "Vòng mật siêu ú" (VB-001) trên điện thoại. Muốn hỏi thêm, chị bấm nút Messenger nổi ở góc màn
@@ -65,7 +65,7 @@ sequenceDiagram
 |---|---|---|---|
 | BR-CONTACT-01 | Lối liên hệ đặt trong ngữ cảnh một sản phẩm mang mã sản phẩm đó làm `ref`. | ADR-002 | có sẵn (`buildMessengerUrl`, chưa có nơi gọi kèm mã) |
 | BR-CONTACT-02 | Lối liên hệ chung, không gắn ngữ cảnh, không mang `ref`. | ADR-002 | có sẵn (`app/layout.tsx`) |
-| BR-CONTACT-03 | Mọi sản phẩm đang hiển thị công khai đều có lối liên hệ, kể cả khi không hiện giá. | "Không ngõ cụt", SD-epic-a §10 | đề xuất |
+| BR-CONTACT-03 | Mọi sản phẩm đang hiển thị công khai đều có lối liên hệ, kể cả khi không hiện giá. | "Không ngõ cụt" (`product/dod.md`) | đề xuất |
 | BR-CONTACT-04 | Mã sản phẩm hiển thị cho khách đọc được, ngay cạnh lối liên hệ. | Meta chỉ gửi `ref` cho hội thoại mới | đề xuất |
 
 ## Ví dụ = Acceptance criteria [PO] [Test] [Dev]
@@ -97,7 +97,7 @@ Handle Page trong ví dụ: `omnigem.vn`. VB-001 lấy từ seed; hai hàng có 
 ## Câu hỏi mở
 | ID | Câu hỏi | Owner | Chặn? | Tạm thời | Trả lời (ngày, ai) |
 |---|---|---|---|---|---|
-| Q-B1-1 | Lát 3c của Epic A (EPIC-A-TASKS §4.3: `CtaBar`, `ContactCTA`, resolver, analytics) đã gồm đúng nút này. Gộp US-B1 vào lát 3c, hay tách phần CTA khỏi 3c và làm theo spec này? Dù chọn cách nào, US-B1 cần trang chi tiết (US-A3a) có trước. | PO + TL | **Có** | — | |
+| Q-B1-1 | US-A3c trong story map (lối liên hệ trên trang chi tiết, resolver, analytics) đã gồm đúng nút này. Gộp US-B1 vào US-A3c, hay bỏ phần lối liên hệ khỏi US-A3c và làm theo spec này? Dù chọn cách nào, US-B1 cần trang chi tiết (US-A3a) có trước. | PO + TL | **Có** | — | |
 | Q-B1-2 | ADR-002 và lát 3c muốn `ContactChannelResolver` đọc `SiteConfig.primary_contact_channel`, nhưng api chưa có `SiteConfig`. B1 dùng thẳng Messenger như widget hiện nay, còn resolver làm khi bật Zalo? | TL | **Có** | — | |
 | Q-B1-3 | Web chưa có analytics lẫn consent analytics (`rg "gtag\|dataLayer\|Consent"` = 0). Event `click_contact { channel, productId }` làm trong B1 hay story riêng của Epic G? | PO | **Có** | — | |
 | Q-B1-4 | Trang chi tiết sẽ có hai lối Messenger: nút mới (có mã) và widget nổi (không mã). Ẩn widget ở trang chi tiết, hay giữ cả hai? | PO | **Có** | — | |

@@ -21,7 +21,7 @@ Khách trên trang chi tiết sẽ mở Messenger kèm mã sản phẩm; hôm na
 | Câu chữ MSG | CTA, HINT | T | — | README | — | AC-B1-06 |
 | Analytics | `click_contact` | ? | chưa có hạ tầng | `rg "gtag\|dataLayer"` = 0 | Q-B1-3 | — |
 | Config | Kênh liên hệ | ? | api: chưa có `SiteConfig` | `rg SiteConfig api/prisma/schema.prisma` → chỉ trong comment | Q-B1-2 | — |
-| Tài liệu hub | PRD US-B1, EPIC-A-TASKS §4.3 | S | hub:omni-web/prd/PRD.md · hub:omni-web/tasks/epic-a-task-breakdown.md | đọc | Đọc nhầm Zalo; làm trùng ở lát 3c | trả lời Q-B1-1 |
+| Tài liệu hub | Story map: US-A3c, US-B1 | S | hub:omni-web/product/story-map.md | đọc | Làm trùng ở US-A3c | trả lời Q-B1-1, sửa ranh giới trong story map |
 
 **Đã kiểm, không đụng:** API endpoint (`products.public.controller.ts` chỉ có danh sách và featured; endpoint chi
 tiết thuộc US-A3a) · Contract (`code` đã có ở `api:…/product-summary.dto.ts` và `web:lib/schemas/product.ts`) ·
@@ -37,5 +37,5 @@ giá (không đổi).
 - Ngoài code: nghiệm thu tay với tài khoản Facebook chưa từng nhắn Page (dòng 2 của "Cách nghiệm thu")
 
 ## Phụ thuộc
-- US-A3a (trang chi tiết) phải có trước. Lát 3c của Epic A trùng phạm vi (Q-B1-1).
+- US-A3a (trang chi tiết) phải có trước. US-A3c trùng phạm vi (Q-B1-1).
 - Không có vấn đề tương thích ngược: chưa có URL trang chi tiết nào được index.
