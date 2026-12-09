@@ -98,7 +98,7 @@ Handle Page trong ví dụ: `omnigem.vn`. VB-001 lấy từ seed; hai hàng có 
 | ID | Câu hỏi | Owner | Chặn? | Tạm thời | Trả lời (ngày, ai) |
 |---|---|---|---|---|---|
 | Q-B1-1 | US-A3c trong story map (lối liên hệ trên trang chi tiết, resolver, analytics) đã gồm đúng nút này. Gộp US-B1 vào US-A3c, hay bỏ phần lối liên hệ khỏi US-A3c và làm theo spec này? Dù chọn cách nào, US-B1 cần trang chi tiết (US-A3a) có trước. | PO + TL | **Có** | — | |
-| Q-B1-2 | ADR-002 và lát 3c muốn `ContactChannelResolver` đọc `SiteConfig.primary_contact_channel`, nhưng api chưa có `SiteConfig`. B1 dùng thẳng Messenger như widget hiện nay, còn resolver làm khi bật Zalo? | TL | **Có** | — | |
+| Q-B1-2 | ADR-002 và US-A3c muốn `ContactChannelResolver` đọc `SiteConfig.primary_contact_channel`, nhưng api chưa có `SiteConfig`. B1 dùng thẳng Messenger như widget hiện nay, còn resolver làm khi bật Zalo? | TL | **Có** | — | |
 | Q-B1-3 | Web chưa có analytics lẫn consent analytics (`rg "gtag\|dataLayer\|Consent"` = 0). Event `click_contact { channel, productId }` làm trong B1 hay story riêng của Epic G? | PO | **Có** | — | |
 | Q-B1-4 | Trang chi tiết sẽ có hai lối Messenger: nút mới (có mã) và widget nổi (không mã). Ẩn widget ở trang chi tiết, hay giữ cả hai? | PO | **Có** | — | |
 | Q-B1-5 | Mã SP có giới hạn ký tự (`[A-Z0-9-]`) không? Hiện mã chỉ đến từ seed; CMS chưa có form sản phẩm. | PO | Không | giữ mã hoá `%20` | |
