@@ -10,6 +10,14 @@
 
 <!-- Quy tắc, ngưỡng, điều kiện biên thực sự nằm trong code — không phải điều "nên" làm. -->
 
+## Thông điệp đang hiển thị
+
+<!-- MSG-ID | câu chữ | ở đâu — câu chữ cho khách sống ở đây sau khi ship. -->
+
+## Test giữ hành vi
+
+<!-- Lệnh tìm test bảo vệ hành vi này, ví dụ `rg -l "AC-A2-\d{2}\b" -g '*.test.*' -g '*.spec.*'`. -->
+
 ## Vì sao
 
 <!-- Lý do hành vi là như vậy: trade-off, ràng buộc, quyết định đã chốt (link ADR nếu có). -->

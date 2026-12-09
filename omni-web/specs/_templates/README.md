@@ -1,0 +1,70 @@
+# Chuẩn tài liệu feature — cách dùng
+
+Mỗi story **large** có một folder `omni-web/specs/US-<ID>-<slug>/` gồm:
+
+| File | Khi nào | Tối đa | Trả lời |
+|---|---|---|---|
+| `README.md` | Mọi story large | 150 dòng | Feature là gì, vì sao, không làm gì, rule, ví dụ = AC, nghiệm thu thế nào |
+| `impact.md` | Mọi story large | 60 dòng | Đụng gì trong code và feature có sẵn, phải giữ nguyên gì |
+| `solution.md` | Chỉ khi có trigger (dưới) | 80 dòng | Chọn phương án nào, vì sao, sequence qua ranh giới |
+| `screen.png` / `.excalidraw.svg` | Có UI mới hoặc đổi | 1 ảnh | Thay đổi nằm ở đâu trên màn hình |
+
+Template: [`feature-README.md`](feature-README.md) · [`impact.md`](impact.md) · [`solution.md`](solution.md).
+Biểu đồ: [`../diagram-kit.md`](../diagram-kit.md). Vượt giới hạn dòng thì **cắt story**, không viết dài thêm.
+
+Hub giữ **CÁI GÌ** (vấn đề, rule, ví dụ, impact đã duyệt). **LÀM THẾ NÀO** (chia PR, chọn loại test, contract)
+nằm ở `research.md` / `plan.md` của plugin `omni-gem-sdlc` — không chép lại ở đây.
+
+## Vòng đời
+
+| Bước | Ra gì | Ai soạn | Xong khi |
+|---|---|---|---|
+| Ý tưởng | README: Vấn đề, Kết quả & cách đo, Không làm | PO; AI chỉ làm gọn câu chữ | Vấn đề là một câu chuyện cụ thể · ≥ 2 dòng "Không làm" · có cách đo |
+| Nghiệp vụ | README: Rule, Ví dụ = AC, Màn hình, Thông điệp, Nghiệm thu | Dev dẫn buổi ngồi chung (~45'); AI nháp ví dụ từ rule đã có | Rule một câu, không nhắc UI · mỗi rule có ca âm · mọi câu hỏi có owner |
+| Hệ thống | `impact.md` | AI research (`rg`, LSP), dev sửa | Hàng bị đụng có bằng chứng · có dòng "Đã kiểm, không đụng" |
+| Solution | `solution.md` (+ ADR nếu khó đảo ngược) | Dev, AI nháp | Đã chọn phương án, ghi ≥ 1 phương án bị loại |
+| **Duyệt = Definition of Ready** | PR hub được approve | PO duyệt README · tech lead duyệt impact | Không còn câu hỏi `Chặn = Có` |
+| Code | Code, test, PR | `/omni-gem-sdlc:task` | DoD · mỗi AC có test mang AC-ID |
+| Hub gate | `features/F-*`, rule đề xuất → `business-rules` | `/omni-gem-sdlc:hub-update` | README chuyển "đã ship" |
+
+**Cỡ việc** theo đúng tiêu chí của `task start`. *small* (bug, chore, CR nhỏ): không cần folder — GitHub issue
+≤ 20 dòng (vấn đề, 1–3 AC, "Không làm") và 3 dòng "Đụng / Đã kiểm, không đụng / Giữ nguyên" trong PR body.
+*Epic*: one-pager ≤ 60 dòng (bảng story + lý do kinh doanh), PO duyệt trước rồi mới tách story.
+
+**Trigger solution**: qua ranh giới web↔api↔DB hoặc hệ ngoài, đổi Prisma, đổi contract, hoặc ≥ 2 phương án.
+
+## AI soạn gì, người quyết gì
+
+| AI được nháp (người vẫn đọc và sửa) | Chỉ người quyết |
+|---|---|
+| Ca âm/biên suy ra từ rule **đã có** · hàng impact kèm bằng chứng · nháp diagram | Vấn đề, mục tiêu, ưu tiên · "Không làm" · hành vi giữ nguyên |
+| Data dictionary, danh mục endpoint (sinh bằng script) · `F-*` sau merge | Phát biểu rule và **giá trị** của nó · câu chữ cho khách (MSG) · trả lời mọi `Q-` |
+
+Gặp chỗ mơ hồ khi đang code: AI **dừng**, thêm `Q-` vào README, người trả lời rồi sửa README qua PR hub.
+
+## ID và truy vết
+
+| Tiền tố | Là gì | Định nghĩa ở |
+|---|---|---|
+| `US-` | Story; tên folder | `specs/US-…/README.md` |
+| `F-` | Feature như đang chạy | `features/F-<slug>.md` |
+| `BR-<VÙNG>-nn` | Business rule | README (đề xuất) → `system/business-rules.md` sau khi ship |
+| `AC-<story>-nn` | Một hàng trong bảng ví dụ | README |
+| `Q-<story>-n` · `MSG-<VÙNG>-<TÊN>` | Câu hỏi mở · câu chữ hiển thị | README (MSG sau khi ship: `F-*`) |
+
+Con khai báo cha: AC ghi BR; test ghi AC (`it("AC-B1-01: …")`); code ghi BR **chỉ ở chỗ hiện thực rule**
+(`// BR-CONTACT-01`); commit ghi trailer đủ ID (`Refs: US-B1, AC-B1-01, AC-B1-02`). Chiều ngược tra bằng
+`rg "AC-B1-\d{2}\b"` — luôn kèm `\d{2}\b`, vì `AC-A3` khớp cả `AC-A3a-…`. ID không tái sử dụng.
+
+## Sửa tài liệu
+
+- **Trước khi ship**: sửa thẳng tại chỗ qua PR hub có người approve, thêm một dòng Changelog. Không gạch xoá,
+  không ghi chú "reconcile" ở đầu file.
+- **Đổi hành vi đã ship**: change request = GitHub issue ≤ 20 dòng (đổi gì · vì sao · impact · ai duyệt).
+  Lớn thì thành story mới. `features/F-*` sửa ở hub gate.
+
+## Checklist review rule và AC
+
+Một ý (không "và/hoặc", "v.v.") · kiểm được (không "nhanh", "đẹp", "hợp lý", "hỗ trợ") · có lý do · có ca âm ·
+nói *cái gì* chứ không nói *làm thế nào* (không "dropdown", "gọi API"). Câu phủ định trên văn bản tự do đổi thành
+"hiển thị đúng MSG-…". Lý do đầy đủ của chuẩn: `docs/research/2026-12-09-ba-doc-standard/10-omni-ba-doc-standard.md`.
