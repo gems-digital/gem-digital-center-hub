@@ -4,17 +4,17 @@ Epic: A — Duyệt và khám phá sản phẩm · PO: chưa gán · Dev: chưa 
 Story map: `omni-web/product/story-map.md` (Epic A) · Ranh giới: gallery, hợp mệnh là US-A3b; lối liên hệ là US-B1/US-A3c
 
 ## Vấn đề [B] [PO]
+Đề xuất của người soạn; PO xác nhận hoặc sửa. Người soạn viết từ hiện trạng code và nhóm "khách mua quà" của brief.
 Chị Hà muốn mua quà, lướt /collections trên điện thoại và chạm vào "Vòng mật siêu ú" (VB-001) để xem kỹ hơn. Chị
 gặp ngay trang "Không tìm thấy trang này": mọi card ở Home và /collections đều dẫn tới `/products/[slug]`, nhưng
 trang đó chưa có. Trên điện thoại card chỉ có ảnh, tên, giá và nhãn "Có kiểm định"; muốn biết xuất xứ, kích thước,
 giấy kiểm định thì chị phải nhắn hỏi. Google cũng không có trang nào cho từng sản phẩm (sitemap chỉ có 2 địa chỉ).
-(Người soạn viết từ hiện trạng code; PO sửa câu chuyện cho đúng khách thật.)
 
 ## Kết quả & cách đo [B] [PO]
+Đề xuất của người soạn; PO xác nhận hoặc sửa.
 Khách mở được trang của từng sản phẩm đang bán và đọc thông số, xuất xứ, chứng nhận, giá mà không phải nhắn hỏi.
 Đo bằng: không còn card nào dẫn tới 404 (e2e chạm từng card ở /collections) · Google Search Console: số trang
-`/products/*` được index sau ‹cần PO: sau bao nhiêu tuần, đạt bao nhiêu phần trăm số sản phẩm công khai›.
-(Người soạn đề xuất mục tiêu và cách đo; PO quyết. Chưa đo bằng event được: `rg "gtag|dataLayer"` ở web = 0.)
+`/products/*` được index sau ‹cần PO: sau bao nhiêu tuần, đạt bao nhiêu phần trăm số sản phẩm công khai›. Chưa có event: `rg "gtag|dataLayer"` = 0.
 
 ## Không làm [B] [PO]
 Đề xuất của người soạn; PO xác nhận hoặc sửa.
