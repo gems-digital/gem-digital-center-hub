@@ -1,0 +1,60 @@
+# Render every ```mermaid block in the Markdown files a PR changes, and fail
+# on a parse error — GitHub's preview shows a broken diagram only to whoever
+# opens the file. Same check locally: node scripts/mermaid-check.mjs <files…>
+name: mermaid
+
+on:
+  pull_request:
+    paths:
+      - "**.md"
+      - "scripts/mermaid-check*.mjs"
+      - ".github/workflows/mermaid.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mermaid-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Pinned major: a new Mermaid major can reject syntax GitHub still renders.
+      MMDC: npx --yes --package=@mermaid-js/mermaid-cli@11 mmdc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test the block extractor
+        run: node --test scripts/mermaid-check.test.mjs
+
+      - name: List changed Markdown files
+        id: changed
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git diff --name-only -z --diff-filter=d "$BASE_SHA" HEAD -- '*.md' > "$RUNNER_TEMP/changed-md"
+          count=$(tr -cd '\0' < "$RUNNER_TEMP/changed-md" | wc -c)
+          echo "Changed Markdown files: $count"
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+
+      - name: Install mermaid-cli
+        if: steps.changed.outputs.count != '0'
+        run: |
+          # GitHub's Ubuntu image blocks Chrome's user-namespace sandbox.
+          echo '{"args":["--no-sandbox"]}' > "$RUNNER_TEMP/puppeteer.json"
+          $MMDC --version
+
+      - name: Render Mermaid blocks
+        if: steps.changed.outputs.count != '0'
+        run: |
+          xargs -0 node scripts/mermaid-check.mjs --puppeteer-config "$RUNNER_TEMP/puppeteer.json" \
+            < "$RUNNER_TEMP/changed-md"

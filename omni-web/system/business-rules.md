@@ -1,0 +1,77 @@
+# Business rules — hiện trạng
+
+Danh mục rule nghiệp vụ **đang chạy trong code hôm nay** (as-built), không phải ý định. Mỗi rule có: ID, một câu
+phát biểu không nhắc UI, lý do / nguồn, chỗ hiện thực (`repo:path:symbol`) và test đang giữ nó (`file › tên test`).
+
+- **Chỉ đổi qua hub gate** (`/omni-gem-sdlc:hub-update`, PR hub có người duyệt). Rule mới nằm ở README của spec với
+  trạng thái `đề xuất`; chỉ chuyển vào đây **sau khi ship**, kèm test. Spec trích rule có sẵn bằng ID, trạng thái
+  `có sẵn`, không chép lại câu.
+- Code và test là nguồn chân lý: file này lệch code thì sửa file này (hoặc mở issue nếu code sai).
+- ID `BR-<VÙNG>-nn` không tái sử dụng (`omni-web/specs/_templates/README.md`, mục ID và truy vết).
+- Đối chiếu lần cuối: 2026-12-11 · `web@793bcd3` · `api@0e3fa5f`. Tên field theo `web:docs/glossary.md`.
+
+Vùng: **CAT** catalog công khai · **FIL** lọc /collections · **SORT** thứ tự · **PRICE** giá · **CONTACT** lối
+liên hệ.
+
+## CAT — catalog công khai
+
+| ID | Phát biểu | Lý do / nguồn | Hiện thực | Test giữ |
+|---|---|---|---|---|
+| BR-CAT-01 | Sản phẩm có `published = false` không bao giờ có mặt trong dữ liệu công khai, kể cả trong số đếm của loại. | Bản nháp chưa sẵn sàng bán; `schema.prisma` (`published`) | `api:src/modules/content/catalog/products/products.repository.ts:ProductsRepository` · `api:src/modules/content/catalog/collections/collections.repository.ts:CollectionsRepository` | `api:test/products.public.e2e-spec.ts › never returns unpublished products` · `api:test/collections.public.e2e-spec.ts › counts only published products` |
+| BR-CAT-02 | Một loại có `published = false` được coi như không có loại: sản phẩm của nó vẫn công khai nhưng không mang loại đó. | Ẩn một loại phải ẩn nó ở mọi nơi, nếu không sản phẩm mang nhãn loại mà không lọc ra được | `api:src/modules/content/catalog/products/products.mapper.ts:toCollectionRef` | `api:src/modules/content/catalog/products/products.mapper.spec.ts › hides the category of an unpublished collection` |
+| BR-CAT-03 | Nhóm sản phẩm nổi bật chỉ gồm sản phẩm đã publish **và** có `featured = true`. | US-A1 | `api:src/modules/content/catalog/products/products.repository.ts:findFeatured` | `api:test/products.public.e2e-spec.ts › never returns unpublished or non-featured products` · `web:lib/content/mock-adapter.test.ts › filters on featured rather than slicing the catalog` |
+
+## FIL — lọc /collections
+
+Lọc chạy ở web trên toàn bộ catalog đã tải (`getCachedCatalog`); api có bộ lọc loại riêng, cùng luật, cho các nơi
+gọi theo `?collection=`.
+
+| ID | Phát biểu | Lý do / nguồn | Hiện thực | Test giữ |
+|---|---|---|---|---|
+| BR-FIL-01 | Kết quả lọc là **giao** của loại, mệnh và khung giá; tiêu chí vắng hoặc để trống không giới hạn gì. | US-A2 AC1, AC2 | `web:lib/content/collection-filter.ts:filterProducts` | `web:lib/content/collection-filter.test.ts › intersects the two filters rather than unioning them` · `web:lib/content/collection-filter.test.ts › returns the whole catalog, in order, when neither filter is set` · `web:lib/content/collection-filter.test.ts › filterProducts, by budget › intersects with the other two filters` |
+| BR-FIL-02 | Giá trị lọc không khớp loại, mệnh hay khung giá nào cho danh sách **rỗng**, không bao giờ cho toàn bộ catalog. | Lọc "mở" khi sai khiến khách tưởng bộ lọc hỏng; US-A2 AC3 | `web:lib/content/collection-filter.ts:filterProducts` · `api:src/modules/content/catalog/products/dto/products-query.dto.ts:toCollectionFilter` | `web:lib/content/collection-filter.test.ts › fails closed on a filter nothing can match, instead of showing everything` · `web:lib/content/collection-filter.test.ts › fails closed on a band that does not exist` · `api:test/products.public.e2e-spec.ts › returns an empty list for an unknown collection` |
+| BR-FIL-03 | Giá trị lọc so khớp sau khi bỏ khoảng trắng hai đầu và không phân biệt hoa thường. | Link chia sẻ / gõ tay vẫn đúng; web và api phải cùng một cách | `web:lib/content/collection-filter.ts:normalizeCollectionSlug` · `api:src/modules/content/catalog/products/dto/products-query.dto.ts:toCollectionFilter` | `web:lib/content/collection-filter.test.ts › trims and lowercases, like the API's own query DTO` · `api:src/modules/content/catalog/products/dto/products-query.dto.spec.ts › accepts a well-formed slug, trimmed and lowercased` |
+| BR-FIL-04 | Khung giá tính **cả hai đầu** (`minVnd ≤ priceVnd ≤ maxVnd`); hai khung kề nhau không chung biên. | Đọc đúng như nhãn ("500k – 1 triệu" gồm 1.000.000₫); một giá chỉ thuộc một khung | `web:lib/content/budgets.ts:BUDGET_BANDS` · `web:lib/content/collection-filter.ts:inBand` | `web:lib/content/collection-filter.test.ts › reads a band's lower bound as inclusive too` · `web:lib/content/collection-filter.test.ts › reads a band's upper bound as inclusive, the way its label does` |
+| BR-FIL-05 | Sản phẩm không công bố giá (xem BR-PRICE-01) không thuộc khung giá nào. | Lọc theo ngân sách không được trả lời bằng "liên hệ để biết giá", và không được lộ khoảng giá đang giấu | `web:lib/content/collection-filter.ts:inBand` | `web:lib/content/collection-filter.test.ts › puts a product with no price in no band at all` · `web:lib/content/collection-filter.test.ts › excludes a product that withholds its price even though it has one` |
+| BR-FIL-06 | Sản phẩm không thuộc loại nào chỉ xuất hiện khi không lọc theo loại ("Tất cả"), và không được tính vào số đếm của loại nào. | `collection` nullable: sản phẩm nháp, chưa gán loại (`schema.prisma`) | `web:lib/content/collection-filter.ts:filterProducts` · `web:lib/content/collection-filter.ts:countByCategory` | `web:lib/content/collection-filter.test.ts › excludes a product with no category from every category filter` · `web:lib/content/collection-filter.test.ts › leaves a product with no category out, since it counts under Tất cả` |
+
+Khung giá hiện có (`BUDGET_BANDS`): `duoi-500k` 0–499.999 · `500k-1tr` 500.000–1.000.000 · `1-3tr`
+1.000.001–3.000.000 · `3-5tr` 3.000.001–5.000.000 (VND). Trên 5 triệu chỉ thấy khi không lọc ngân sách.
+
+## SORT — thứ tự
+
+| ID | Phát biểu | Lý do / nguồn | Hiện thực | Test giữ |
+|---|---|---|---|---|
+| BR-SORT-01 | Thứ tự mặc định là thứ tự do người quản lý xếp: `sortOrder` tăng dần, cùng `sortOrder` thì mới tạo trước. | Catalog được giám tuyển; web không tự sắp lại | `api:src/modules/content/catalog/products/products.repository.ts:ProductsRepository` · `web:lib/content/product-sort.ts:sortProducts` | `web:lib/content/product-sort.test.ts › leaves the curated order alone for the default` · `api:test/products.public.e2e-spec.ts › honours limit and keeps the curated sortOrder` |
+| BR-SORT-02 | Khi sắp theo giá, sản phẩm không công bố giá luôn đứng cuối ở cả hai chiều, giữ thứ tự mặc định giữa chúng. | Không mở đầu "giá thấp → cao" bằng sản phẩm không có giá | `web:lib/content/product-sort.ts:sortProducts` | `web:lib/content/product-sort.test.ts › keeps a product with no price last in both directions` · `web:lib/content/product-sort.test.ts › keeps the curated order among equal prices` |
+| BR-SORT-03 | Kiểu sắp xếp không nhận ra được thay bằng thứ tự mặc định (khác lọc: không trả rỗng). | Không có "không sản phẩm nào khớp thứ tự này" | `web:lib/content/product-sort.ts:normalizeSortSlug` | `web:lib/content/product-sort.test.ts › falls back to the curated order, rather than failing closed` |
+
+## PRICE — giá
+
+| ID | Phát biểu | Lý do / nguồn | Hiện thực | Test giữ |
+|---|---|---|---|---|
+| BR-PRICE-01 | Giá chỉ được công bố khi `contactForPrice` không phải `true` **và** `priceVnd` có số; mọi trường hợp khác hiện "Liên hệ để biết giá". | ADR-002 (giá có thể giấu theo từng sản phẩm) | `web:lib/utils/formatters.ts:priceLabel` | `web:components/product/ProductCard.test.tsx › shows the formatted price when the product has one` · `web:components/product/ProductCard.test.tsx › falls back to the contact label when there is no price` · `web:components/product/ProductCard.test.tsx › honours contactForPrice even when a price exists` |
+
+### [Bảng quyết định] BR-PRICE-01
+**Câu hỏi:** Tổ hợp `contactForPrice` × `priceVnd` nào thì công bố giá?
+
+| Điều kiện ↓ / Cột → | R1 | R2 | R3 |
+|---|---|---|---|
+| `contactForPrice` | `true` | `false` hoặc `null` | `false` hoặc `null` |
+| `priceVnd` | bất kỳ | `null` | có số |
+| **Kết quả** | "Liên hệ để biết giá" | "Liên hệ để biết giá" | giá VND (vd `890.000₫`) |
+
+Chưa có trong code: ngưỡng `SiteConfig` cho `contactForPrice = null` (ADR-002) — hôm nay `null` xử lý như `false`.
+Khoảng trống test: BR-PRICE-01 chỉ được giữ qua component, chưa có test trực tiếp cho `priceLabel`.
+
+## CONTACT — lối liên hệ (Messenger, ADR-002)
+
+| ID | Phát biểu | Lý do / nguồn | Hiện thực | Test giữ |
+|---|---|---|---|---|
+| BR-CONTACT-01 | Lối liên hệ đặt trong ngữ cảnh một sản phẩm mang mã sản phẩm (`code`) làm `ref`. | ADR-002; nhân viên biết khách hỏi sản phẩm nào | `web:lib/config/facebook.ts:buildMessengerUrl` | `web:lib/config/facebook.test.ts › carries the product code as ref (US-B1)` · `web:lib/config/facebook.test.ts › encodes a space as %20, not +` |
+| BR-CONTACT-02 | Lối liên hệ chung, không gắn ngữ cảnh, không mang `ref`. | ADR-002 | `web:app/layout.tsx:RootLayout` · `web:lib/config/facebook.ts:buildMessengerUrl` | `web:components/funnel/ContactFloatingWidget.test.tsx › opens a real Messenger thread instead of going nowhere` · `web:lib/config/facebook.test.ts › builds a bare deep link when there is no product` · `web:lib/config/facebook.test.ts › omits ref rather than sending an empty one` |
+| BR-CONTACT-05 | Lối liên hệ từ một kết quả lọc rỗng mang tiêu chí lọc làm `ref`, chỉ gồm ký tự Meta cho phép. | US-A2 AC3; "Không ngõ cụt" (`product/dod.md`) | `web:components/collections/EmptyStateFunnel.tsx:EmptyStateFunnel` · `web:lib/config/facebook.ts:toMessengerRef` | `web:components/collections/CollectionsBoard.test.tsx › offers Messenger and a way back instead of an empty grid` · `web:lib/config/facebook.test.ts › folds Vietnamese prose into the charset Meta documents for ref` |
+
+- BR-CONTACT-01 mới có ở hàm: hôm nay **chưa** nơi nào gọi kèm mã (trang chi tiết là US-A3a, nút là US-B1).
+- BR-CONTACT-03, 04 đã được spec US-B1 dùng cho rule `đề xuất` (chưa ship) nên bỏ trống ở đây.
+- Meta chỉ chuyển `ref` vào inbox cho hội thoại **mới**: `ref` là gợi ý cho nhân viên, không phải lời hứa với khách.
