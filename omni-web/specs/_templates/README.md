@@ -15,6 +15,19 @@ Biểu đồ: [`../diagram-kit.md`](../diagram-kit.md). Vượt giới hạn dò
 Hub giữ **CÁI GÌ** (vấn đề, rule, ví dụ, impact đã duyệt). **LÀM THẾ NÀO** (chia PR, chọn loại test, contract)
 nằm ở `research.md` / `plan.md` của plugin `omni-gem-sdlc` — không chép lại ở đây.
 
+## Công cụ (plugin `omni-gem-sdlc`)
+
+- **Soạn spec**: `/omni-gem-sdlc:spec start "<ý tưởng>" | start US-<ID> | resume | review | open | po | amend | status`,
+  chạy từ repo sản phẩm; nháp nằm trong worktree `<hub>/.worktrees/<id>/`, checkout hub của bạn không bị switch.
+- **Kiểm**: `omni-task spec-check US-<ID>` đọc luật từ chính các template này (đổi template = đổi luật; mốc mất thì
+  báo `template-drift`). `omni-task spec-po US-<ID>` in các mục [PO] thành text thuần để gửi PO.
+- **Duyệt = DoR**: người merge PR hub. `omni-task dor US-<ID>` chỉ đạt khi spec trên hub `main` không còn lỗi chặn,
+  trạng thái `đã duyệt`, và commit đặt "đã duyệt" cùng mọi commit sau đó trên folder spec đều đến qua PR **đã merge**.
+- **Truy vết**: `omni-task ac-coverage` so AC của spec với AC-ID trong **tên** test (comment, test skip không tính);
+  `omni-task id-check` báo mọi `US-`/`AC-`/`BR-`/`Q-`/`MSG-`/`F-`/`ADR-` mà thay đổi trích nhưng hub không có.
+- **Ship**: `omni-task spec-ship US-<ID>` liệt kê rule `đề xuất` và MSG cần chuyển (kèm ID trùng), `hub-scribe` chuyển
+  chúng vào `system/business-rules.md` và `features/F-*` trong một PR hub nháp; `task done` đặt "đã ship".
+
 ## Vòng đời
 
 | Bước | Ra gì | Ai soạn | Xong khi |
@@ -23,7 +36,7 @@ nằm ở `research.md` / `plan.md` của plugin `omni-gem-sdlc` — không ché
 | Nghiệp vụ | README: Rule, Ví dụ = AC, Màn hình, Thông điệp, Nghiệm thu | Dev dẫn buổi ngồi chung (~45'); AI nháp ví dụ từ rule đã có | Rule một câu, không nhắc UI · mỗi rule có ca âm · mọi câu hỏi có owner |
 | Hệ thống | `impact.md` | AI research (`rg`, LSP), dev sửa | Hàng bị đụng có bằng chứng · có dòng "Đã kiểm, không đụng" |
 | Solution | `solution.md` (+ ADR nếu khó đảo ngược) | Dev, AI nháp | Đã chọn phương án, ghi ≥ 1 phương án bị loại |
-| **Duyệt = Definition of Ready** | PR hub được approve | PO duyệt README · tech lead duyệt impact | Không còn câu hỏi `Chặn = Có` |
+| **Duyệt = Definition of Ready** | PR hub được người merge (merge = duyệt) | PO duyệt README · tech lead duyệt impact | Không còn câu hỏi `Chặn = Có` |
 | Code | Code, test, PR | `/omni-gem-sdlc:task` | DoD · mỗi AC có test mang AC-ID |
 | Hub gate | `features/F-*`, rule đề xuất → `business-rules` | `/omni-gem-sdlc:hub-update` | README chuyển "đã ship" |
 

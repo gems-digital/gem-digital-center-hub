@@ -14,7 +14,7 @@ Mỗi hình trả lời **một câu hỏi**. Không viết được câu hỏi 
 | E | Dữ liệu nào mới hoặc đổi? | `erDiagram` delta (≤ ~7 entity) | Đổi `schema.prisma` |
 | F | Từ màn hình này đi được tới đâu, kể cả rỗng/lỗi? | Screen flow (`flowchart LR`) | ≥ 3 màn hình hoặc trạng thái UI |
 | G | Tổ hợp điều kiện nào cho kết quả nào? | **Bảng quyết định** | ≥ 2 điều kiện kết hợp |
-| H | Thay đổi này đụng những gì đang có? | Blast radius (kèm bảng impact, không thay bảng) | ≥ 4 hạng mục bị đụng |
+| H | Thay đổi này đụng những gì đang có? | Blast radius (kèm bảng impact, không thay bảng) | Tuỳ chọn, khi ≥ 4 hạng mục bị đụng **và** `impact.md` còn chỗ trong 60 dòng; bảng impact là bắt buộc, hình thì không |
 | I | Field X đi qua những lớp nào? | Field lineage (`flowchart LR`) | Field xuyên Prisma → DTO → Zod → UI |
 
 **Không dùng:** use case diagram, class diagram, C4 Component, cây component, cây thư mục, DFD (trừ khi review
@@ -87,7 +87,7 @@ stateDiagram-v2
 | `priceVnd` | bất kỳ | `null` | có số |
 | **Hiển thị** | "Liên hệ để biết giá" | "Liên hệ để biết giá" | giá VND |
 
-**H — Blast radius**
+**H — Blast radius** (tuỳ chọn: chỉ vẽ khi `impact.md` còn chỗ trong ngân sách 60 dòng; thiếu chỗ thì bỏ hình, giữ bảng)
 
 ```mermaid
 flowchart LR
