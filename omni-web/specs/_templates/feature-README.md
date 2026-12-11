@@ -9,14 +9,17 @@ Xoá các comment hướng dẫn này khi viết xong.
 -->
 
 ## Vấn đề [B] [PO]
-<!-- ≤ 6 dòng. Một câu chuyện cụ thể: ai, đang làm gì, vướng ở đâu, hậu quả. -->
+<!-- ≤ 6 dòng. Một câu chuyện cụ thể: ai, đang làm gì, vướng ở đâu, hậu quả.
+     Do AI nháp thì mang dấu đề xuất như mục Không làm. -->
 
 ## Kết quả & cách đo [B] [PO]
-<!-- ≤ 4 dòng. "Khách làm được X. Đo bằng: <event / số liệu / quan sát cụ thể>." -->
+<!-- ≤ 4 dòng. "Khách làm được X. Đo bằng: <event / số liệu / quan sát cụ thể>."
+     Do AI nháp thì mang dấu đề xuất như mục Không làm. -->
 
 ## Không làm [B] [PO]
 <!-- ≥ 2 dòng. Ca dùng cố ý bỏ ngoài phạm vi, nêu cụ thể. Chặn AI tự mở rộng phạm vi.
-     AI soạn mục này thì ghi "Đề xuất của người soạn; PO xác nhận hoặc sửa." cho tới khi PO duyệt. -->
+     AI soạn mục này (hoặc Vấn đề, Kết quả & cách đo) thì ghi "Đề xuất của người soạn; PO xác nhận hoặc sửa."
+     ở đầu mục đó cho tới khi PO duyệt; spec-check báo từng mục còn dấu, và chặn từ "chờ duyệt". -->
 
 ## Hành vi giữ nguyên [B] [Test] [Dev]
 <!-- Điều đang chạy không được đổi → `<file test> › <tên test>` hoặc một AC âm trong bảng ví dụ. -->
