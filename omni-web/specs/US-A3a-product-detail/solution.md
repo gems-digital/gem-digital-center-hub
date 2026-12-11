@@ -8,7 +8,7 @@ Các phương án dưới do người soạn nêu từ code; ‹cần TL: xác n
 
 | Phương án | Ưu | Nhược | Chọn? |
 |---|---|---|---|
-| A. Endpoint mới `GET /public/products/:slug` trả DTO chi tiết (các field của `ProductSummaryDto` + thông tin chi tiết); 404 khi không có sản phẩm công khai | Danh sách giữ nhẹ; api quyết 404 theo BR-CAT-01 ở một chỗ; cache theo `CACHE_TAGS.product` | Thêm một DTO và một schema Zod phải giữ khớp; route `:slug` đụng `featured` | đề xuất chọn |
+| A. Endpoint mới `GET /public/products/:slug` trả DTO chi tiết (field của `ProductSummaryDto`, `priceVnd` theo Q-A3a-11, + thông tin chi tiết); 404 khi không có sản phẩm công khai | Danh sách giữ nhẹ; api quyết 404 theo BR-CAT-01; cache theo `CACHE_TAGS.product` | Thêm một DTO và một schema Zod phải giữ khớp; route `:slug` đụng `featured` | đề xuất chọn |
 | B. Thêm field chi tiết vào `ProductSummaryDto`, web tìm slug trong `getCachedCatalog` | Không thêm endpoint | Mọi card tải thêm dữ liệu chi tiết; catalog chỉ lấy 100 SP (`DEFAULT_PRODUCT_LIMIT`), SP thứ 101 thành 404 | đề xuất loại |
 | C. Web đọc PostgreSQL trực tiếp | Ít bước mạng | Trái ADR-001: chỉ `omnigem-api` chạm DB | loại (ADR-001) |
 
@@ -17,10 +17,10 @@ Việc đã chốt là KHÔNG làm: web đọc DB trực tiếp (ADR-001). Ngư�
 Điểm phụ, nháp theo phương án A (TL xác nhận cùng lúc):
 - `generateStaticParams` lấy slug từ `getCachedCatalog`. Next 16 với Cache Components buộc trả **≥ 1** slug
   (`web:node_modules/next/dist/docs/app/api-reference/functions/generate-static-params.md`): catalog rỗng làm build lỗi.
-  SP ngoài danh sách (mới publish, ngoài 100 SP đầu) render ở lần mở đầu tiên.
+  SP ngoài 100 SP đầu render ở lần mở đầu; sitemap đọc cùng catalog thì cũng dừng ở 100 (BR-DETAIL-04).
 - Dữ liệu cache như `getCachedCatalog`: `"use cache"`, `cacheLife("catalog")`, `cacheTag(CACHE_TAGS.product(slug))`.
   Kết quả "không có" cũng bị cache: SP vừa publish có thể 404 tới 30' khi chưa có webhook (US-F1).
-- `notFound()` phải chạy trước khi shell được stream; gọi trong một `Suspense` thì trang trả HTTP 200 kèm noindex.
+- `notFound()` gọi trong một `Suspense` thì trang trả HTTP 200 kèm noindex; 404 thật hay không là Q-A3a-10.
 - Api 404 → `notFound()`; api 5xx hay quá 2s (`TIMEOUT_MS`) → ném lỗi, không `notFound()`, để api sập không làm Google
   gỡ trang. Lúc build thì ném lỗi như `CollectionsPage`. Khách thấy gì khi lỗi: Q-A3a-5.
 - Route `featured` khai trước `:slug` trong `ProductsPublicController`; khi đó SP có slug `featured` không mở được:
@@ -43,7 +43,7 @@ sequenceDiagram
   end
   alt Có sản phẩm công khai
     A-->>W: 200, DTO chi tiết
-    W-->>K: HTML, metadata, JSON-LD (cache 30', tag product)
+    W-->>K: HTML, metadata, JSON-LD nếu Q-A3a-4 giữ (cache 30')
   else Không có, hoặc published = false
     A-->>W: 404
     W-->>K: 404 có lối ra (AC-A3a-02, 03)
