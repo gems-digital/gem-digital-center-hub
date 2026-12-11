@@ -6,7 +6,7 @@
 thật, agent chỉ mở link khi liên quan tới việc đang làm. Hai loại tài liệu:
 **Dự định** (`prd`, `adr`, `story`, `design`, `tasks`, `glossary`, `guide` — brief, ADR, story map và spec
 là ý định có ngày, không coi là hiện trạng) và
-**Hiện trạng** (`feature`, `omni-web/features/*.md` — mô tả code đang chạy).
+**Hiện trạng** (`feature`, `omni-web/features/*.md` và `omni-web/system/*.md` — mô tả code đang chạy).
 Dòng mới do `hub-scribe` thêm qua PR hub có người duyệt, không tự gieo hàng loạt.
 
 Feature mới (story large) viết theo `omni-web/specs/_templates/README.md`: một folder
@@ -24,6 +24,8 @@ code). Story có folder spec thì cột Tài liệu trỏ vào folder đó.
 | US-A4 | story | Brand & Certification (chưa làm) | omni-web/product/story-map.md#epic-a--duyệt-và-khám-phá-sản-phẩm | |
 | ADR-001 | adr | Backend topology: một `omnigem-api` gộp + RBAC | omni-web/design/adr/ADR-001-backend-topology.md | |
 | ADR-002 | adr | Messenger-first & cấu hình động `SiteConfig` | omni-web/design/adr/ADR-002-contact-channel-and-dynamic-config.md | web:lib/config/facebook.ts |
+| BUSINESS-RULES | feature | Business rules đang chạy (BR-ID, code hiện thực, test giữ) | omni-web/system/business-rules.md | |
+| CONTEXT | feature | Context hệ thống + ai chạm DB (ADR-001) | omni-web/system/context.md | |
 | SPEC-STD | guide | Chuẩn tài liệu feature (spec, impact, diagram kit) | omni-web/specs/_templates/README.md | |
 | glossary-web | glossary | Glossary (thuật ngữ web) | | web:docs/glossary.md |
 | contract-dto | design | DTO là nguồn chuẩn của Zod schema web | | api:src/modules/content/catalog/products/dto, api:src/modules/content/catalog/collections/dto |
