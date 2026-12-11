@@ -1,6 +1,6 @@
 # omni-gem-sdlc 0.2.0 — Thiết kế BA harness
 
-Trạng thái: **DỰ THẢO r2** — 2026-12-11 (đã xử lý phản biện, xem Phụ lục). Người quyết định: Leonard (tech lead).
+Trạng thái: **DỰ THẢO r3** — 2026-12-11 (đã xử lý phản biện, xem Phụ lục; r3: phần r2 hoãn làm luôn trong 0.2.0, §6.8–6.9, §12). Người quyết định: Leonard (tech lead).
 Phạm vi: story `omnigem-web`. Đã đọc với: plugin `origin/main@5978ecd` · hub `origin/main@98056be` · pilot US-B1
 `origin/docs/us-b1-spec@1627aa8` (PR hub #8, draft) · web `5da9746`. Nền: thiết kế 0.1.0
 (`2026-12-08-omni-gem-sdlc-design.md`), chuẩn `omni-web/specs/_templates/README.md` (+ nghiên cứu `10`, `11`).
@@ -88,7 +88,7 @@ spec open: commit trong worktree → (hỏi) push → PR draft, body có bảng 
    ▼
 omni-task dor US-B1 (origin/main + commit → PR đã MERGED)  ──►  /omni-gem-sdlc:task start US-B1 (cảnh báo nếu chưa)
    ▼
-research (chỉ ghi phần lệch so với impact @hubSha) → plan → implement → open → done        [0.2.1: AC → test]
+research (chỉ ghi phần lệch so với impact @hubSha) → plan → implement → open → done   [AC → test §6.8 · ship §6.9]
 ```
 
 ## 6. Thiết kế chi tiết
@@ -291,18 +291,44 @@ không có guard; hàng rào thật là `requireReviewer` + branch protection kh
 | `forget` (CLI) | Thêm dọn `.omni/specs/<ID>` + worktree (§6.2) |
 | `pre-tool-use.mjs` | Guard merge (§6.6), trước bước nạp config |
 
-Không đổi trong 0.2.0: `plan`, `implement`, `reviewer`, `hub-scribe`, SessionStart.
+Bản r2 để `plan`, `implement`, `reviewer`, `hub-scribe` không đổi trong 0.2.0. Người dùng yêu cầu làm đủ harness,
+nên §6.8 (trước để 0.2.1) và §6.9 (trước để "sau", §12) vào luôn 0.2.0 và sửa các file đó. SessionStart vẫn không
+đổi. Thêm vào bảng trên: `task resume`/`done` chạy `dor <ID> --update-task` để `task.spec` theo spec trên `main`
+(amend, hoặc spec merge sau khi start).
 
-### 6.8 Để 0.2.1: chuỗi AC → test
+### 6.8 Chuỗi AC → test (0.2.0)
 
-- `omni-task ac-coverage <ID> [--base <ref>] [--repo web|api]`: AC lấy từ spec @`hubSha` của task; quét **mọi repo
-  có trong impact** (`web:`/`api:` → đường dẫn từ config `repos`, mặc định `{web: ".", api: "../omnigem-api"}`).
-  File test = `git ls-files -co --exclude-standard` khớp `*.test.*`/`*.spec.*`, regex `(?<![\w-])AC-<story>-\d{2}\b`.
-  Mọi lần xuất hiện đều tính phủ (kể cả `// TODO AC-B1-04`) — ghi rõ trong README; reviewer bắt phần còn lại.
-  Trả `{covered, missing, unknownInTests, touched}`.
-- `plan` + `templates/plan.md`: mục `## AC → test` (AC · PR · file test · tên); "Cách nghiệm thu" thành demo PR.
-- `implement`: test mang AC-ID; trailer `Refs: US-…, AC-…`. `reviewer`: chạy `ac-coverage`; High khi AC của PR chưa
-  có test, diff làm điều "Không làm", diff sửa/xoá test trong "Hành vi giữ nguyên". `done`: mỗi AC có test.
+- `omni-task ac-coverage [--task] [--spec <ID|path>] [--repo <tên>]... [--base <ref>] [--hub-ref <ref>]`: AC lấy từ
+  spec ở `--hub-ref`, không thì ở `hubSha` của task (không fetch), không nữa thì như `spec-check`; đường dẫn folder
+  không cần checkout hub. Quét **repo mà bảng impact trích** (`web:`/`api:` → đường dẫn từ config `repos`), hoặc
+  `--repo`. File test = `git ls-files -co --exclude-standard` khớp `*.test.*`/`*.spec.*`/`*-spec.*` hoặc dưới `e2e/`.
+  Chỉ AC-ID trong **tên** `it`/`test`/`describe` tính phủ; comment (`// TODO AC-B1-04`), test `.skip`/`.todo`/`.fixme`
+  và test trong khối `describe.skip`/`xdescribe` vào `hits` với kind `mention`/`skipped`, không tính. Trả
+  `{spec, repos, want, have, missing, extra, parked, pending, hits, complete}`, thêm `inDiff` khi có `--base`.
+- `omni-task id-check [--base <ref>] [<file>...]`: mọi `US-`/`AC-`/`BR-`/`ADR-`/`Q-`/`MSG-`/`F-` và mục `HLD`/`PRD`
+  trong dòng thêm phải có trong hub (`origin/<default>` hoặc `hubSha` của task); trả `dangling[]`.
+- `plan` + `templates/plan.md`: mục `## AC → test` (AC-ID · test file › tên · loại · PR), điền từ `ac-coverage`;
+  hàng `—` chờ `Q-` là parked. `approve-plan` từ chối plan thiếu AC, thiếu tên test (`TODO`, `?`, `‹cần …›` không
+  tính) hoặc thiếu hàng parked.
+- `implement`: test mang AC-ID; trailer `Refs: US-…, AC-…`. `reviewer` (vẫn chỉ đọc) nhận JSON `ac-coverage` +
+  `id-check` từ `task open`; High khi AC của PR chưa có test, diff làm điều "Không làm", diff sửa/xoá test trong
+  "Hành vi giữ nguyên"; Medium khi ID treo. `done`: `dor --update-task` rồi `ac-coverage` `missing: []`.
+
+### 6.9 Cổng hub khi ship (0.2.0)
+
+- `omni-task hub-worktree`: `hub-scribe` viết trong `<hub>/.worktrees/<id>-as-built/` (branch của hub PR đang mở,
+  hoặc `docs/<id>-as-built[-n]` từ `origin/<default>`), không switch/stash checkout hub (phản biện mục 5). Worktree
+  bị xoá tay: chỉ gỡ đúng mục git của nó, không `git worktree prune`.
+- `omni-task spec-ship <ID> --base <base> --hub-ref <branch> [--final]` (chỉ đọc): rule `đề xuất` cần chuyển vào
+  `system/business-rules.md` kèm AC và test giữ; `shippedHere` chỉ đúng khi có bằng chứng của PR — test của một AC
+  của rule được thêm (`shippedBy: test`) hoặc dòng code không phải comment/tài liệu/memory/test trích ID (`code`).
+  MSG: nguyên câu chữ trên một dòng code, `{slot}` là biểu thức. `br-clash`, `br-pending`, `msg-pending`,
+  `catalogue-missing` (nhánh mặc định chưa có catalogue mà có rule cần chuyển) là `problems`. `--final`: rule
+  `đề xuất` chưa vào catalogue là `rule-unshipped`, `ready: false`.
+- `hub-scribe` chỉ chuyển rule `shippedHere: true`; không chuyển gì khi `catalogue-missing`. Sau đó `scribe-dispatch`
+  chạy lại `spec-ship`: rule mới vào `moved` mà không có bằng chứng → hỏi người dùng gỡ hay giữ trước khi ghi nhận.
+  Bước cuối (`task done`) chỉ dispatch khi `--final` cho `ready: true`; khi đó README spec, story map, INDEX thành
+  `đã ship`.
 
 ## 7. Danh sách file (plugin 0.2.0)
 
@@ -318,6 +344,8 @@ Không đổi trong 0.2.0: `plan`, `implement`, `reviewer`, `hub-scribe`, Sessio
 | `skills/{task,research}/SKILL.md` | Sửa |
 | `test/manifests.test.mjs`, `README.md`, `CHANGELOG.md`, `package.json`, `.claude-plugin/{plugin,marketplace}.json` | Sửa |
 | `test/{markdown,spec-template,spec-check,dor,spec-cli,merge-guard}.test.mjs`, `test/fixtures/{hub-templates,specs,web-tree}/…` | Mới |
+| `lib/trace.mjs`, `lib/ship.mjs` (thuần), `scripts/task-cli/{trace,ship}.mjs` (ac-coverage, id-check, spec-ship, hub-worktree), `test/{trace,trace-cli,ship,ship-cli}.test.mjs` (§6.8, §6.9) | Mới |
+| `skills/{plan,implement,hub-update}/…`, `skills/hub-update/scribe-dispatch.md`, `agents/{reviewer,hub-scribe}.md`, `templates/plan.md`, `scripts/task-cli/lifecycle.mjs` (`approve-plan`, `forget`) | Sửa |
 
 Thứ tự dựng: markdown + spec-template + spec-check + fixture pilot → hub-ref + dor → spec-start/status/po → guard →
 `task start`/`forget`/`research` → skill + agent → manifests, docs, version.
@@ -352,7 +380,7 @@ Thứ tự dựng: markdown + spec-template + spec-check + fixture pilot → hub
 ## 9. Phát hành
 
 Version 0.2.0 ở `package.json`, `plugin.json`, `marketplace.json`; tag `v0.2.0`. CHANGELOG "0.2.0 — BA harness"
-(skill, agent, 5 lệnh CLI, DoR theo merge, guard merge, §6.7). README thêm "Quy trình BA" (6 dòng, trỏ chuẩn hub),
+(skill, agent, 5 lệnh CLI, DoR theo merge, guard merge, §6.7, chuỗi AC → test §6.8, cổng hub khi ship §6.9). README thêm "Quy trình BA" (6 dòng, trỏ chuẩn hub),
 bố cục `<hub>/.worktrees/`, giới hạn guard. Repo web chỉ đổi `ref` plugin bằng một PR chore sau tag (không đổi
 `additionalDirectories`).
 
@@ -372,7 +400,7 @@ bố cục `<hub>/.worktrees/`, giới hạn guard. Repo web chỉ đổi `ref` 
 ## 11. Đối chiếu phản-mục-tiêu
 
 - **A1**: small không spec, không thêm dòng PR; large 2 file, ngân sách từ template; nháp trước + một lô câu hỏi;
-  một lần duyệt (merge PR hub = DoR); `task start` chỉ cảnh báo; 5 lệnh CLI mới.
+  một lần duyệt (merge PR hub = DoR); `task start` chỉ cảnh báo; 5 lệnh CLI cho BA, thêm 4 cho §6.8–6.9.
 - **A2**: SKILL ≤ 120 dòng (test); luật kiểm được nằm trong code, **nội dung luật** nằm ở template hub.
 - **A3**: không hook mới, không dòng SessionStart mới; PreToolUse chỉ lên tiếng khi chặn merge/approve.
 - **A4**: AI chỉ nháp; giá trị của người là placeholder tới khi người nói, ghi trong PR; người merge.
@@ -380,10 +408,9 @@ bố cục `<hub>/.worktrees/`, giới hạn guard. Repo web chỉ đổi `ref` 
 
 ## 12. Ngoài phạm vi (hoãn có lý do)
 
-- **0.2.1**: `ac-coverage`, `## AC → test`, reviewer/implement/done (§6.8).
-- **Sau**: `id-check` (ID treo trong code; `unknownInTests` của `ac-coverage` đã che ca chính); `hub-scribe mode:
-  ship` + chuyển `hub-scribe` sang worktree (cùng `hub-ref`), hai việc làm chung một đợt; dòng SessionStart "spec
-  đang soạn".
+- **Đã làm trong 0.2.0** (r2 hoãn, người dùng yêu cầu làm đủ): `ac-coverage`, `## AC → test`, reviewer/implement/
+  done (§6.8); `id-check`; ship mode của `hub-scribe` cùng việc chuyển nó sang worktree (§6.9).
+- **Sau**: dòng SessionStart "spec đang soạn"; SessionStart tự gỡ worktree as-built khi dọn memory task.
 - **Track hub riêng** (không cần cho DoR): `system/business-rules.md`, `system/context.md`, CI Mermaid, `.github/`;
   đề xuất template: thêm `D = dùng lại` vào chú thích T/S/X, cho dấu đề xuất "Không làm" thành chữ hiện.
 - Sinh `data-dictionary.md`/ERD, `interfaces.md`; epic one-pager; `nfr.md`/`events.md`; ma trận quyền; CI hub chạy
@@ -431,4 +458,5 @@ config), `hub-scribe.md` bước 2–3/10, `impact.md:19-23`, pilot README:17–
 | Cắt | Cảnh báo 18 hạng mục để reviewer | **Bác một phần**: giữ ở mức W với khớp nhãn (không từ khoá) — rẻ và bắt đúng lỗ `Hệ ngoài` của pilot mà reviewer cũng dễ bỏ sót |
 | Lát | 0.2.0 / 0.2.1 / sau | **Nhận** nguyên lát đề xuất (§6.7, §6.8, §12) |
 | Thấp | manifests; `.omni/specs` theo checkout; TODO tính phủ | **Nhận** cả ba: test guard, resolve về checkout chính, ghi tài liệu ở 0.2.1 |
+| Cập nhật | Hàng 5, 16, "Cắt" (id-check, ship mode), "Lát" | Quyết định hoãn ở r2 là lịch sử: phần hoãn làm luôn trong 0.2.0 (§6.8, §6.9). Hàng "Thấp" — "TODO tính phủ" đổi: chỉ tên test tính phủ, comment và test skip không tính |
 | Ghi chú | Phản biện có đoạn khớp mẫu chỉ thị `settings-json` (harness đã vô hiệu thẻ) | Không có chỉ thị nào được làm theo; nội dung chỉ dùng làm phản biện. Thiết kế không yêu cầu đổi `settings.json` |
