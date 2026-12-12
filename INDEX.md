@@ -20,7 +20,8 @@ code). Story có folder spec thì cột Tài liệu trỏ vào folder đó.
 | DoD | tasks | Definition of Done chung | omni-web/product/dod.md | |
 | US-A1 | story | Trang chủ (đã ship) | omni-web/product/story-map.md#epic-a--duyệt-và-khám-phá-sản-phẩm | web:app/(marketing)/page.tsx |
 | US-A2 | story | Duyệt & lọc /collections (đã ship) | omni-web/product/story-map.md#epic-a--duyệt-và-khám-phá-sản-phẩm | web:app/(marketing)/collections |
-| US-A3 | story | Chi tiết sản phẩm (3a, 3b, 3c — chưa làm) | omni-web/product/story-map.md#epic-a--duyệt-và-khám-phá-sản-phẩm | |
+| US-A3a | story | Trang chi tiết sản phẩm: thông tin, giá, SEO, 404 (có spec, nháp) | omni-web/specs/US-A3a-product-detail/ | |
+| US-A3 | story | Chi tiết sản phẩm: 3b gallery + hợp mệnh, 3c liên hệ (chưa làm) | omni-web/product/story-map.md#epic-a--duyệt-và-khám-phá-sản-phẩm | |
 | US-A4 | story | Brand & Certification (chưa làm) | omni-web/product/story-map.md#epic-a--duyệt-và-khám-phá-sản-phẩm | |
 | ADR-001 | adr | Backend topology: một `omnigem-api` gộp + RBAC | omni-web/design/adr/ADR-001-backend-topology.md | |
 | ADR-002 | adr | Messenger-first & cấu hình động `SiteConfig` | omni-web/design/adr/ADR-002-contact-channel-and-dynamic-config.md | web:lib/config/facebook.ts |

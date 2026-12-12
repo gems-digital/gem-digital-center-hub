@@ -15,7 +15,7 @@ Trạng thái: **đã ship** · **có spec** (nháp/chờ duyệt/đã duyệt) 
 |---|---|---|---|
 | US-A1 | Trang chủ: hero + sản phẩm nổi bật dẫn tới trang chi tiết | đã ship | web:app/(marketing)/page.tsx |
 | US-A2 | /collections: lọc theo danh mục, mệnh, ngân sách; sắp xếp; trạng thái rỗng có lối liên hệ | đã ship | web:app/(marketing)/collections |
-| US-A3a | Trang chi tiết đọc được: thông số, xuất xứ, chứng nhận, giá hoặc "liên hệ", SEO; slug sai → 404 có lối ra | chưa làm | |
+| US-A3a | Trang chi tiết đọc được: thông số, xuất xứ, chứng nhận, giá hoặc "liên hệ", SEO; slug sai → 404 có lối ra | có spec (nháp) | omni-web/specs/US-A3a-product-detail/ |
 | US-A3b | Gallery ảnh/video có zoom; khối hợp mệnh theo năm sinh (tính ở trình duyệt) | chưa làm | |
 | US-A3c | Lối liên hệ trên trang chi tiết, social proof, event analytics | chưa làm — **trùng US-B1**, xem Q-B1-1 | |
 | US-A4 | /brand-story: nguồn gốc, kiểm định lab, trang chứng nhận | chưa làm | |
