@@ -45,10 +45,10 @@ Khách mở được trang của từng sản phẩm đang bán và đọc thôn
 - Sitemap vẫn có Home và /collections: chưa có test, giữ bằng AC-A3a-10.
 
 ## Màn hình [T: có UI] [PO] [Dev]
-Chưa có ảnh: trang `/products/[slug]` chưa tồn tại, và hub lẫn repo web chưa có artboard cho trang này (Q-A3a-6).
-Vị trí (đề xuất): mobile một cột — ảnh cover, tên, giá, khối thông tin (mã: Q-A3a-12); desktop hai cột, ảnh bên trái ·
-Dạng: trang mới, có đường dẫn "Trang chủ / Sản phẩm / tên sản phẩm" như /collections · Dùng lại:
-`web:components/product/ProductCover.tsx`, `web:components/layout/Breadcrumb.tsx`, `web:lib/utils/formatters.ts:priceLabel`
+![Trang chi tiết VB-001, mobile 390 px (bản nháp trên canvas)](ui/Main.png)
+Chi tiết: [ui.md](ui.md) — 7 artboard (6 trạng thái mobile, 1 desktop), 13 vùng đánh số, canvas
+https://claude.ai/artifact/2TifqNGAqETvoEJD246HYV · Dùng lại: `web:components/product/ProductCover.tsx`,
+`web:components/layout/Breadcrumb.tsx`, `web:lib/utils/formatters.ts:priceLabel`
 
 ## Luồng [T: ≥ 2 bước có người hoặc hệ thống khác] [Dev]
 ### [Screen flow] Từ card tới trang chi tiết
@@ -68,7 +68,7 @@ flowchart LR
   classDef same fill:#f5f5f5,stroke:#999,stroke-dasharray:3 3,color:#1f2328
 ```
 
-*Chú thích:* xanh = mới; xám nét đứt = có sẵn, không đổi. Trang lỗi khi api sập là Q-A3a-5, chưa vẽ.
+*Chú thích:* xanh = mới; xám nét đứt = có sẵn, không đổi. Trang lỗi khi api sập là Q-A3a-5: canvas có khung đề xuất (`State-api-loi`), chưa có AC.
 
 ## Rules [B] [PO] [Dev]
 | ID | Phát biểu (1 câu, không nhắc UI) | Lý do / nguồn | Trạng thái |
