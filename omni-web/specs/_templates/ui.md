@@ -5,12 +5,13 @@
 Khách không thấy gì khác (component chỉ đổi logic): không tạo file này, ghi "Giao diện — <lý do>" vào dòng
 "Không áp dụng:" của README. Quy ước canvas và checklist review: ../ui-kit.md. Xoá các comment hướng dẫn khi viết xong.
 -->
-Canvas: <url canvas> · Phiên bản duyệt: <ngày hoặc id phiên bản> · DS: <url Design System> @ web:<sha>
+Canvas: <url canvas> · Phiên bản duyệt: <ngày ISO hoặc id phiên bản> · DS: <url Design System> @ web:<sha>
 
 ## Trạng thái [B] [PO] [Dev] [Test]
 <!-- ≤ 12 artboard; nhiều hơn thì cắt story. Một hàng mỗi artboard; trạng thái lấy từ AC có kết quả nhìn thấy khác.
      Mỗi viewport có một hàng "mặc định". Artboard = link tới canvas, chữ của link là tên file artboard bỏ .dc.html.
-     Từ "chờ duyệt": có ảnh ui/<tên>.png (≤ 300 KB) và "Phiên bản duyệt:". Đích: route thật, hoặc "fixture: <field đổi>".
+     Từ "chờ duyệt": có ảnh ui/<tên>.png (≤ 300 KB) và "Phiên bản duyệt:" là ngày ISO (2026-12-20) hoặc id phiên bản
+     (v3); "chưa", "nháp" bị chặn. Đích: route thật, hoặc "fixture: <field đổi>".
      Mọi AC của README nằm ở một hàng dưới đây hoặc ở dòng "AC không vẽ:" kèm lý do. -->
 | Artboard | Viewport | Trạng thái | AC | Đích (route · dữ liệu) |
 |---|---|---|---|---|

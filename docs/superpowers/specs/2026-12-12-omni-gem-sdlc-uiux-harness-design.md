@@ -147,12 +147,12 @@ trước** mỗi lần publish artifact, như với push. Bản làm việc củ
 
 | Lệnh | Làm gì |
 |---|---|
-| `start <ID>` | Cần worktree spec (`spec-status`). Đọc README (AC, rule, Q, MSG), `ui-kit.md`, DS (`README.md` + `tokens.json`) → **đề xuất ma trận** (artboard ↔ AC, "AC không vẽ") để người xác nhận **một lần** → `quickstart` intent `design`, tạo canvas (`title` = `US-<ID> — <tên>`), cài DS vào `project/ds/<dsFolder>/`, vẽ từng artboard theo SKILL của type → chép và điền `_templates/ui.md` → `ui-check`. Câu hỏi mới thành `Q-` |
+| `start <ID>` | Cần worktree spec (`spec-status`). Đọc README (AC, rule, Q, MSG), `ui-kit.md`, DS (`README.md` + `tokens.json`) → **đề xuất ma trận** (artboard ↔ AC, "AC không vẽ") để người xác nhận **một lần** → `quickstart` intent `design`, tạo canvas (`title` = `<ID> — <tên story>`, vd `US-A3a — Xem đủ thông tin…`), cài DS vào `project/ds/<dsFolder>/`, vẽ từng artboard theo SKILL của type → chép và điền `_templates/ui.md` → `ui-check`. Câu hỏi mới thành `Q-` |
 | `resume [<ID>]` | Đọc comment canvas (`ArtifactComments`) và comment PR → ánh xạ về artboard/vùng → sửa → **trả lời từng comment**: sửa gì, không sửa gì, vì sao [S26]. Giá trị người nói → bảng "Giá trị do người nói" |
 | `review` | `ui-check <ID> --canvas <dir>` → sửa lỗi cấu trúc → export PNG tạm (§10) → dispatch `omni-gem-sdlc:ui-reviewer` (`design`) → người chọn finding nào sửa |
 | `handoff` | PO và TL bảo xong → export PNG mỗi artboard của bảng Trạng thái vào `<spec>/ui/<artboard>.png` (≤ 300 KB) → ghi `Phiên bản duyệt:` → `ui-check` sạch → `spec open` commit `ui.md` và `ui/` cùng spec |
 | `qa` | Sau implement, trước `task open`: `ui-shots <ID> --base-url <url>` → dispatch `ui-reviewer` (`qa`) với cặp ảnh (đã duyệt: `git show <hubSha>:…/ui/*.png`; build: `.omni/tasks/<ID>/ui/`) và axe → bảng `Artboard · Ảnh build · Kết luận` vào Test plan của PR web. Lệch có chủ đích → `spec amend` |
-| `sync` | `ds-sync --out .omni/ds/ --against <tokens.json tải từ DS>` → báo drift và component đổi từ `meta.ref` → người đồng ý thì sửa README của component đổi, publish lên `design.systemUrl` (giữ `editing:"code"`, đặt `lastChange`) |
+| `sync` | `ds-sync --out .omni/ds/ --against <tokens.json tải từ DS>` → báo drift và component đổi từ `meta.ref` → người đồng ý thì sửa README của component đổi, biên dịch `tokens.css` (`ds-sync --css`: trang `editing:"code"` không tự sinh), publish lên `design.systemUrl` (giữ `editing:"code"`, `lastChange.via` = `GitHub · gems-digital/omnigem-web@<sha>`) |
 
 Luật soạn (đầu SKILL.md): không bịa giá trị PO · tìm component có sẵn trước khi vẽ mới · artboard là spec, không
 phải code (`implement` dùng `components/*` theo bảng Component, không chép `.dc.html`) · không tự đặt "duyệt".
@@ -185,7 +185,7 @@ giá trị không nguồn, trượt WCAG AA; `qa` thêm thiếu vùng, sai chữ
 | `ui-shots <ID> --base-url <url>` | `{shots:[{artboard, route, viewport, file}], skipped:[{artboard, reason}], axe:{violations[]} \| null, warnings[]}` |
 
 **`ui-check`** (`lib/ui-check.mjs`, thuần; phần không cần canvas chạy luôn trong `spec-check`): `Canvas:` là URL
-`claude.ai/(code/)?artifact/<id>` · từ `chờ duyệt`: `Phiên bản duyệt:` không rỗng và có `ui/<artboard>.png` · mỗi hàng
+`claude.ai/(code/)?artifact/<id>` · từ `chờ duyệt`: `Phiên bản duyệt:` là ngày ISO hoặc id phiên bản (không `chưa`/`nháp`) và có `ui/<artboard>.png` · mỗi hàng
 Trạng thái có link `<Canvas>#artboard-<tên>` đúng quy ước, viewport thuộc `design.viewports`, AC-ID có trong README ·
 **mọi AC-ID của README** nằm ở một hàng Trạng thái hoặc `AC không vẽ:` · mỗi viewport có `ideal` · hàng Vùng có
 Nguồn, BR/AC có thật, MSG có trong bảng Thông điệp · `repo:path:symbol` của bảng Component tồn tại (hàm của impact)
@@ -214,7 +214,7 @@ không thì `axe:null` + W. Không assert; không biết mock hay api → W "ả
 | `lib/dor.mjs` | **Không đổi** (đã chạy `spec-check --ref <hubSha>`) |
 | `spec-po` · `templates/spec-pr-body.md` | Thêm mục [PO] của `ui.md` và danh sách PNG · dòng `Giao diện:` + checklist "PO đã xem PNG/canvas" |
 | `skills/spec` | `start`: impact chạm UI → gợi ý `ui start`; `open`: stage cả `ui.md` và `ui/` theo path |
-| `skills/task` | `open`: story có `ui.md` và diff chạm `app/`, `components/` hoặc `styles/` → gợi ý `ui qa` trước reviewer, không chặn. `done`: DoD thêm "ui qa không còn High"; PR đụng token → nhắc `ui sync` |
+| `skills/task` | `open`: story có `ui.md` và diff chạm `app/`, `components/` hoặc `styles/` → chạy `ui qa` trước reviewer; `check-open` chặn body thiếu bảng `ui qa` hoặc dòng `UI QA: bỏ qua — <lý do>` (đổi sau review 2026-12-12: trước đó chỉ gợi ý, nên DoD "không còn High" đạt cả khi chưa chạy). `done`: DoD thêm "ui qa đã chạy và không còn High"; PR đụng token → nhắc `ui sync` |
 | `agents/reviewer.md` | Nhận kết quả `ui qa`; diff thêm component mà bảng Component không ghi → Medium |
 | `lib/config.mjs` | Khoá tuỳ chọn `design` |
 
@@ -270,7 +270,7 @@ vào PR #12. Web: PR chore (`design`, axe) sau tag.
 
 ## 11. Đối chiếu phản-mục-tiêu
 
-- **A1** chỉ story large có UI khách thấy; small dùng ảnh trước/sau; một canvas, một PR duyệt; `ui qa` chỉ gợi ý ·
+- **A1** chỉ story large có UI khách thấy; small dùng ảnh trước/sau; một canvas, một PR duyệt; `ui qa` bắt buộc khi PR đụng màn hình, bỏ qua phải ghi lý do ·
   **A2** skill ≤ 120 dòng (test), nội dung luật ở `ui-kit.md` và template hub · **A3** không hook, không dòng
   SessionStart mới · **A4** AI vẽ nháp, giá trị PO là `‹cần PO›`, duyệt = người merge, agent chỉ đọc.
 - **A5**: Node, `git`, `gh`, Playwright của repo web (thiếu thì bỏ qua có hướng dẫn), Artifact tool của Claude Code.
