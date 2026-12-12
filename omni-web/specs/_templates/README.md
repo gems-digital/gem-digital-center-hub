@@ -7,10 +7,12 @@ Mỗi story **large** có một folder `omni-web/specs/US-<ID>-<slug>/` gồm:
 | `README.md` | Mọi story large | 150 dòng | Feature là gì, vì sao, không làm gì, rule, ví dụ = AC, nghiệm thu thế nào |
 | `impact.md` | Mọi story large | 60 dòng | Đụng gì trong code và feature có sẵn, phải giữ nguyên gì |
 | `solution.md` | Chỉ khi có trigger (dưới) | 80 dòng | Chọn phương án nào, vì sao, sequence qua ranh giới |
-| `screen.png` / `.excalidraw.svg` | Có UI mới hoặc đổi | 1 ảnh | Thay đổi nằm ở đâu trên màn hình |
+| `ui.md` | Impact có `Route/màn hình` hoặc `Component/logic thuần` T/S | 60 dòng | Mỗi trạng thái ↔ artboard ↔ AC, mỗi vùng ↔ nguồn dữ liệu, component, responsive/a11y |
+| `ui/<artboard>.png` | Cùng `ui.md`, từ "chờ duyệt" | 300 KB mỗi ảnh | Bản design đã duyệt, xem được không cần quyền canvas |
+| `screen.png` / `.excalidraw.svg` | Đổi UI nhỏ, không có `ui.md` | 1 ảnh | Thay đổi nằm ở đâu trên màn hình |
 
-Template: [`feature-README.md`](feature-README.md) · [`impact.md`](impact.md) · [`solution.md`](solution.md).
-Biểu đồ: [`../diagram-kit.md`](../diagram-kit.md). Vượt giới hạn dòng thì **cắt story**, không viết dài thêm.
+Template: [`feature-README.md`](feature-README.md) · [`impact.md`](impact.md) · [`solution.md`](solution.md) ·
+[`ui.md`](ui.md). Biểu đồ: [`../diagram-kit.md`](../diagram-kit.md). Canvas: [`../ui-kit.md`](../ui-kit.md). Vượt giới hạn dòng thì **cắt story**, không viết dài thêm.
 
 Hub giữ **CÁI GÌ** (vấn đề, rule, ví dụ, impact đã duyệt). **LÀM THẾ NÀO** (chia PR, chọn loại test, contract)
 nằm ở `research.md` / `plan.md` của plugin `omni-gem-sdlc` — không chép lại ở đây.
@@ -25,6 +27,7 @@ nằm ở `research.md` / `plan.md` của plugin `omni-gem-sdlc` — không ché
   trạng thái `đã duyệt`, và commit đặt "đã duyệt" cùng mọi commit sau đó trên folder spec đều đến qua PR **đã merge**.
 - **Truy vết**: `omni-task ac-coverage` so AC của spec với AC-ID trong **tên** test (comment, test skip không tính);
   `omni-task id-check` báo mọi `US-`/`AC-`/`BR-`/`Q-`/`MSG-`/`F-`/`ADR-` mà thay đổi trích nhưng hub không có.
+- **Giao diện**: `/omni-gem-sdlc:ui start | resume | review | handoff | qa | sync` — xem mục UI/UX dưới.
 - **Ship**: `omni-task spec-ship US-<ID>` liệt kê rule `đề xuất` và MSG cần chuyển (kèm ID trùng), `hub-scribe` chuyển
   chúng vào `system/business-rules.md` và `features/F-*` trong một PR hub nháp; `task done` đặt "đã ship".
 
@@ -36,8 +39,9 @@ nằm ở `research.md` / `plan.md` của plugin `omni-gem-sdlc` — không ché
 | Nghiệp vụ | README: Rule, Ví dụ = AC, Màn hình, Thông điệp, Nghiệm thu | Dev dẫn buổi ngồi chung (~45'); AI nháp ví dụ từ rule đã có | Rule một câu, không nhắc UI · mỗi rule có ca âm · mọi câu hỏi có owner |
 | Hệ thống | `impact.md` | AI research (`rg`, LSP), dev sửa | Hàng bị đụng có bằng chứng · có dòng "Đã kiểm, không đụng" |
 | Solution | `solution.md` (+ ADR nếu khó đảo ngược) | Dev, AI nháp | Đã chọn phương án, ghi ≥ 1 phương án bị loại |
-| **Duyệt = Definition of Ready** | PR hub được người merge (merge = duyệt) | PO duyệt README · tech lead duyệt impact | Không còn câu hỏi `Chặn = Có` |
-| Code | Code, test, PR | `/omni-gem-sdlc:task` | DoD · mỗi AC có test mang AC-ID |
+| Giao diện | Canvas (Artifact "Design") + `ui.md` + `ui/*.png` | AI vẽ hi-fi bằng Design System; TL sửa bố cục; PO comment | Mọi AC có artboard hoặc lý do "không vẽ" · `ui-check` sạch · PO và TL đã xem |
+| **Duyệt = Definition of Ready** | PR hub được người merge (merge = duyệt) | PO duyệt README và câu chữ trên ảnh · tech lead duyệt impact và bố cục | Không còn câu hỏi `Chặn = Có` |
+| Code | Code, test, PR | `/omni-gem-sdlc:task` | DoD · mỗi AC có test mang AC-ID · `ui qa` không còn High |
 | Hub gate | `features/F-*`, rule đề xuất → `business-rules` | `/omni-gem-sdlc:hub-update` | README chuyển "đã ship" |
 
 **Cỡ việc** theo đúng tiêu chí của `task start`. *small* (bug, chore, CR nhỏ): không cần folder — GitHub issue
@@ -52,8 +56,23 @@ nằm ở `research.md` / `plan.md` của plugin `omni-gem-sdlc` — không ché
 |---|---|
 | Ca âm/biên suy ra từ rule **đã có** · hàng impact kèm bằng chứng · nháp diagram | Vấn đề, mục tiêu, ưu tiên · "Không làm" · hành vi giữ nguyên |
 | Data dictionary, danh mục endpoint (sinh bằng script) · `F-*` sau merge | Phát biểu rule và **giá trị** của nó · câu chữ cho khách (MSG) · trả lời mọi `Q-` |
+| Artboard hi-fi từ token và component có thật, dữ liệu seed · Design System sinh từ code | Câu chữ và giá trị trên ảnh (PO) · bố cục, component mới (TL) |
 
 Gặp chỗ mơ hồ khi đang code: AI **dừng**, thêm `Q-` vào README, người trả lời rồi sửa README qua PR hub.
+
+## UI/UX
+
+Story có màn hình mới hoặc đổi được **vẽ và duyệt trước khi code**, rồi bản build được **so với bản duyệt** trước PR
+web. Không cần designer: AI vẽ, TL quyết bố cục, PO quyết câu chữ và giá trị.
+
+- **Design System** (Artifact, chỉ đọc) sinh một chiều từ code `omnigem-web` (`omni-task ds-sync`); sửa token ở code
+  rồi `ui sync`. **Một canvas mỗi story** cài Design System đó; giá trị PO còn giữ hiện dạng `‹cần PO: …›`.
+- `ui.md` (template [`ui.md`](ui.md)) nối canvas với spec: trạng thái ↔ artboard ↔ AC (mọi AC có chỗ, hoặc ghi lý
+  do không vẽ), vùng ↔ field/seed/MSG/BR, component dùng lại / sửa / mới. `spec-check` đòi nó khi impact chạm màn
+  hình; khách không thấy gì khác thì `Giao diện — <lý do>` trên dòng "Không áp dụng".
+- **Duyệt**: PNG mỗi artboard vào `ui/` và cùng PR hub với README; người merge PR đó duyệt cả hai. Sau code,
+  `ui qa` chụp route thật ở 390 và 1440 px, quét axe và so theo số vùng. Quy ước canvas, checklist review:
+  [`../ui-kit.md`](../ui-kit.md).
 
 ## ID và truy vết
 
