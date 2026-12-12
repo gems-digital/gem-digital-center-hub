@@ -34,7 +34,9 @@ Commenter, TL/dev Editor; không có tài khoản claude.ai thì xem PNG trong P
 - **Fidelity**: hi-fi ngay, bằng token và component thật. Lo-fi chỉ khi có ≥ 2 phương án bố cục (page `Phương án`);
   prototype chỉ cho luồng ≥ 3 bước có thao tác (page `Luồng`).
 - **Dữ liệu**: chỉ seed (`api:prisma/seed.ts`) và fixture; giá trị PO còn giữ hiện đúng chỗ dạng
-  `‹cần PO: xuất xứ›`; không lorem, không "Sản phẩm 1"; ảnh là ảnh seed hoặc ô ảnh trống.
+  `‹cần PO: xuất xứ›`; mọi chữ trong `‹…›` là placeholder và chặn duyệt. Không lorem, không "Sản phẩm 1".
+- **Ảnh và logo**: file thật tải lên canvas (`/_blob/<id>`; logo là `web:public/logo-mark.png`) hoặc ô ảnh có nhãn
+  (`data-picture-slot`); không vẽ lại dấu. Link trên artboard là `#`: route nằm ở cột "Đích" của `ui.md`.
 - **Vùng**: mỗi khối có số (chấm số, hoặc `data-region="R<n>"`), cùng số trên mọi artboard, khớp bảng Vùng của
   `ui.md`. Review và design QA báo lệch theo số vùng.
 - **Note**: ≤ 5 note mỗi artboard, mỗi note một dòng, nhãn `[Hành vi]` `[Responsive]` `[A11y]` `[Nội dung]`
@@ -49,8 +51,9 @@ Commenter, TL/dev Editor; không có tài khoản claude.ai thì xem PNG trong P
    lý do thật.
 2. **Heuristic** (Nielsen): thấy được trạng thái; nói bằng lời của khách; nhất quán với trang đang có; tránh lỗi và
    có lối ra (404, api lỗi không được là ngõ cụt).
-3. **WCAG 2.2 AA**: chữ 4.5:1, chữ lớn và phần tử không phải chữ 3:1 (`element-kim` 2.34 và `element-tho` 2.97 không
-   dùng làm chữ; `border-strong` 1.42 không là dấu hiệu duy nhất của control); focus không bị widget liên hệ nổi che
+3. **WCAG 2.2 AA**: chữ 4.5:1, chữ lớn và phần tử không phải chữ 3:1 (trên `color-bg`: `element-kim` 2.34 và
+   `element-tho` 2.97 không dùng làm chữ, `border-strong` 1.42 không là dấu hiệu duy nhất của control; trên trắng là
+   2.5, 3.2 và 1.5, như README của Design System); focus không bị widget liên hệ nổi che
    (2.4.11); vùng chạm ≥ 24 px (2.5.8), chuẩn nhà 44 px; một h1, landmark, alt; reflow ở 320 px.
 4. **Nội dung**: mọi chữ khớp MSG của README, seed hoặc component có sẵn; giá trị của PO là `‹cần PO›`, không đoán.
 5. **390 px**: không cuộn ngang, không chữ bị cắt hay chồng.
@@ -60,8 +63,12 @@ Giới hạn vòng: 1 vòng AI review + 1 vòng PO; vòng 2 chỉ cho mục ch�
 
 ## Duyệt và sau khi code
 
-- `ui handoff`: PNG mỗi artboard của bảng Trạng thái vào `ui/<artboard>.png` (≤ 300 KB), ghi `Phiên bản duyệt:`,
+- `ui handoff`: PNG mỗi artboard của bảng Trạng thái vào `ui/<artboard>.png` (≤ 300 KB, cùng tỉ lệ 2x cho mọi
+  artboard), ghi `Phiên bản duyệt:` (ngày ISO hoặc id phiên bản),
   commit cùng spec trong **một** PR hub. Người merge PR đó duyệt cả spec lẫn design.
 - `ui qa` (sau `implement`, trước PR web): `omni-task ui-shots` chụp route thật ở 390 × 844 và 1440 × 900, quét axe;
   `ui-reviewer` so với PNG đã duyệt theo số vùng. Không so pixel: renderer khác nhau. Trạng thái chỉ dựng được bằng
-  fixture (`Đích: fixture: …`) để test component lo. Lệch có chủ đích → `spec amend`.
+  fixture (`Đích: fixture: …`) để test component lo; trang trả 5xx (build hỏng) không thành ảnh. Lệch có chủ đích →
+  `spec amend`. **Bắt buộc** với PR web đụng `app/`, `components/` hoặc `styles/` của story có `ui.md`: Test plan có
+  bảng `| Artboard | Ảnh build | Kết luận |`, hoặc dòng `UI QA: bỏ qua — <lý do>` người đồng ý (`check-open` chặn PR
+  thiếu cả hai).

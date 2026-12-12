@@ -41,7 +41,7 @@ nằm ở `research.md` / `plan.md` của plugin `omni-gem-sdlc` — không ché
 | Solution | `solution.md` (+ ADR nếu khó đảo ngược) | Dev, AI nháp | Đã chọn phương án, ghi ≥ 1 phương án bị loại |
 | Giao diện | Canvas (Artifact "Design") + `ui.md` + `ui/*.png` | AI vẽ hi-fi bằng Design System; TL sửa bố cục; PO comment | Mọi AC có artboard hoặc lý do "không vẽ" · `ui-check` sạch · PO và TL đã xem |
 | **Duyệt = Definition of Ready** | PR hub được người merge (merge = duyệt) | PO duyệt README và câu chữ trên ảnh · tech lead duyệt impact và bố cục | Không còn câu hỏi `Chặn = Có` |
-| Code | Code, test, PR | `/omni-gem-sdlc:task` | DoD · mỗi AC có test mang AC-ID · `ui qa` không còn High |
+| Code | Code, test, PR | `/omni-gem-sdlc:task` | DoD · mỗi AC có test mang AC-ID · `ui qa` đã chạy (hoặc bỏ qua có lý do), không còn High |
 | Hub gate | `features/F-*`, rule đề xuất → `business-rules` | `/omni-gem-sdlc:hub-update` | README chuyển "đã ship" |
 
 **Cỡ việc** theo đúng tiêu chí của `task start`. *small* (bug, chore, CR nhỏ): không cần folder — GitHub issue
