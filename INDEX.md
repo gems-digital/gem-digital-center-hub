@@ -26,7 +26,8 @@ code). Story có folder spec thì cột Tài liệu trỏ vào folder đó.
 | ADR-002 | adr | Messenger-first & cấu hình động `SiteConfig` | omni-web/design/adr/ADR-002-contact-channel-and-dynamic-config.md | web:lib/config/facebook.ts |
 | BUSINESS-RULES | feature | Business rules đang chạy (BR-ID, code hiện thực, test giữ) | omni-web/system/business-rules.md | |
 | CONTEXT | feature | Context hệ thống + ai chạm DB (ADR-001) | omni-web/system/context.md | |
-| SPEC-STD | guide | Chuẩn tài liệu feature (spec, impact, diagram kit) | omni-web/specs/_templates/README.md | |
+| SPEC-STD | guide | Chuẩn tài liệu feature (spec, impact, giao diện, diagram kit, UI kit) | omni-web/specs/_templates/README.md | |
+| DESIGN-SYSTEM | design | Omni Gem Design System (Artifact, sinh một chiều từ code, chỉ đọc; xin quyền xem: TL) — quy ước dùng: omni-web/specs/ui-kit.md | https://claude.ai/artifact/1iGXHV7ao483d38tivLYwn | web:styles/tokens.css, web:lib/config/fonts.ts, web:components |
 | glossary-web | glossary | Glossary (thuật ngữ web) | | web:docs/glossary.md |
 | contract-dto | design | DTO là nguồn chuẩn của Zod schema web | | api:src/modules/content/catalog/products/dto, api:src/modules/content/catalog/collections/dto |
 

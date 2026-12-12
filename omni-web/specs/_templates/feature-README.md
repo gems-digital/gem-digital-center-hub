@@ -25,10 +25,12 @@ Xoá các comment hướng dẫn này khi viết xong.
 <!-- Điều đang chạy không được đổi → `<file test> › <tên test>` hoặc một AC âm trong bảng ví dụ. -->
 
 ## Màn hình [T: có UI] [PO] [Dev]
-<!-- 1 ảnh chụp màn hình hiện tại, khoanh vùng thay đổi (hoặc .excalidraw.svg).
-     Trang chưa tồn tại: ghi "Chưa có ảnh: <lý do>" và mô tả vị trí bằng chữ. -->
-![](screen.png)
-Vị trí: <mobile …, desktop …> · Dạng: <nút / link / dòng chữ> · Dùng lại: `web:components/…`
+<!-- Story có ui.md (impact có "Route/màn hình" hoặc "Component/logic thuần" T/S, xem _templates/ui.md):
+     ảnh artboard mặc định mobile từ ui/ và "Chi tiết: ui.md"; không được còn "Chưa có ảnh".
+     Không có ui.md: 1 ảnh màn hình hiện tại khoanh vùng thay đổi (hoặc .excalidraw.svg); trang chưa tồn tại thì
+     "Chưa có ảnh: <lý do>" và mô tả vị trí bằng chữ. -->
+![](ui/<artboard mặc định mobile>.png)
+Chi tiết: [ui.md](ui.md) · Dùng lại: `web:components/…`
 
 ## Luồng [T: ≥ 2 bước có người hoặc hệ thống khác] [Dev]
 ### [Sequence] <phạm vi>
