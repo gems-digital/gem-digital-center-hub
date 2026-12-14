@@ -1,7 +1,7 @@
 # omni-gem-sdlc 0.4.0 — Thiết kế vòng đời tri thức sau merge
 
 Trạng thái: **DỰ THẢO r4** — 2026-12-14 (r2: xử lý phản biện r1, Phụ lục B; r3: TL chốt §12; r4: chỉnh theo plan 0.4.0,
-Phụ lục C). Người quyết định: Leonard (TL).
+Phụ lục C; TL duyệt toàn bộ §12 và các chỗ lệch của plan ở PR hub #14). Người quyết định: Leonard (TL).
 Phạm vi: tri thức của `omnigem-web` và `omnigem-api` sau khi code merge vào `main`. Đã đọc với: plugin
 `origin/main@8a2e276` (0.3.0) · hub `docs/language-convention@ac2cccb` (trên `main@ac15fc2`) · web
 `origin/main@10be462` · api `origin/main@6e5ac90`. Nền: thiết kế 0.1.0 (`2026-12-08-omni-gem-sdlc-design.md` §6.3–6.5,
@@ -335,15 +335,14 @@ Ngay, không chờ plugin: chuyển quyết định PO ở G7 vào hub **sau khi
 **TL đã chốt (2026-12-14)**
 1. **Gỡ tài liệu quá trình** (`impact`, `solution`, `ui`, ảnh) của spec đã ship khỏi `main`, giữ README (§6.4). — OK.
 2. **Bài học kỹ thuật ở repo sản phẩm**, tiếng Anh, ID dạng slug (§6.1). — OK.
-3. **CI đối soát chạy ở hub bằng GitHub App của org** (§6.6) — TL nhờ người thiết kế đề xuất; đây là đề xuất, chờ TL
-   duyệt cùng PR này.
+3. **CI đối soát chạy ở hub bằng GitHub App của org** (§6.6) — người thiết kế đề xuất, TL duyệt cùng PR hub #14.
 4. **Hub chuyển PRIVATE**; quyết định PO (G7) vào hub bình thường. TL tự đổi visibility.
 5. **Tri thức ở lại hub, không tách repo riêng.** Điều kiện xem lại: một nhóm người cần quyền đọc khác nhau giữa tri thức
    sản phẩm và phần còn lại của hub (`documents/`, `inventory-app/`); hoặc INDEX vượt ngân sách dù đã tách theo epic; hoặc
    luật bảo vệ branch/CI của tri thức sản phẩm xung đột với phần khác. `gem-kb` (dữ liệu nội dung về đá, phục vụ app/MCP)
    vẫn là repo riêng: khác người dùng, khác vòng đời.
 
-**Người thiết kế tự chốt (cần TL để mắt)**
+**Người thiết kế tự chốt, TL duyệt cùng PR hub #14**
 6. `drift` **không** chạy ở SessionStart; chỉ CLI, `research`, `kb-retro`, CI.
 7. `business-rules.md` đổi sang **mốc theo từng dòng** (cột thứ sáu), bỏ dòng "Đối chiếu lần cuối" chung (§6.3).
 
