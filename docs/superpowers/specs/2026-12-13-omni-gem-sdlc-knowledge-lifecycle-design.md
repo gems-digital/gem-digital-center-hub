@@ -1,6 +1,6 @@
 # omni-gem-sdlc 0.4.0 — Thiết kế vòng đời tri thức sau merge
 
-Trạng thái: **DỰ THẢO r2** — 2026-12-14 (đã xử lý phản biện r1, xem Phụ lục B). Người quyết định: Leonard (TL).
+Trạng thái: **DỰ THẢO r3** — 2026-12-14 (r2: xử lý phản biện r1, Phụ lục B; r3: TL chốt §12). Người quyết định: Leonard (TL).
 Phạm vi: tri thức của `omnigem-web` và `omnigem-api` sau khi code merge vào `main`. Đã đọc với: plugin
 `origin/main@8a2e276` (0.3.0) · hub `docs/language-convention@ac2cccb` (trên `main@ac15fc2`) · web
 `origin/main@10be462` · api `origin/main@6e5ac90`. Nền: thiết kế 0.1.0 (`2026-12-08-omni-gem-sdlc-design.md` §6.3–6.5,
@@ -52,8 +52,8 @@ lại mất đi cùng memory — là chủ đích", 0.1.0 §6.3). Hub mới có 
 ## 3. Ràng buộc và sự thật đã kiểm
 
 - Chỉ `claude`, `git`, `gh`, Node 22 (A5). CLI: thành công một dòng JSON `{ok:true,…}`, lỗi một dòng stderr, exit 1.
-- **Hub PUBLIC**; plugin, web, api PRIVATE (`gh repo view`, 2026-12-13). CI ở hub đọc web/api cần token; mọi thứ vào hub
-  là công khai (áp cho G7).
+- Hub PUBLIC lúc đọc (`gh repo view`, 2026-12-13); plugin, web, api PRIVATE. **TL chốt chuyển hub sang PRIVATE**
+  (§12.4) → cả bốn repo private: mọi CI đọc chéo repo (kể cả web/api đọc hub) đều cần token.
 - Docs hook Claude Code (đọc 2026-12-13): `PreCompact` exit 0 → **stdout thành chỉ dẫn cho bản tóm tắt**, exit 2 chặn
   compact; `SessionStart.source` ∈ `startup|resume|clear|compact|fork`. `PostCompact` không công bố field tóm tắt → không
   dùng. `session-start.mjs:285-286` đã đọc stdin, hiện chỉ dùng `cwd`; SessionStart chạy lại cả khi compact (kể cả dọn
@@ -218,12 +218,19 @@ hiện nay). `spec-check.checkRef`, `checkKeep` thành lớp bọc biến trạn
 | Ấm | skill, F-doc, `business-rules.md` | khi INDEX hoặc skill trỏ tới | F-doc theo template |
 | Lạnh | README spec đã ship, ADR đã thay, `lessons.md`, `git show` | khi được trỏ tới hoặc grep | — |
 
-### 6.6 CI hub (pha 2 — chờ quyết định §12.3)
+### 6.6 CI hub (pha 2)
 
-Workflow `knowledge-drift.yml` ở hub: `schedule` hằng đêm + `workflow_dispatch`, không chạy trên `pull_request`.
-Checkout hub, web, api, plugin bằng secret `KB_READ_TOKEN` (fine-grained, `contents: read` trên ba repo private), chạy
-`node <plugin>/scripts/task-cli.mjs drift --repos hub=.,web=…,api=… --md`, sửa body **một** issue nhãn `kb-drift` (mở khi
-có BROKEN/DANGLING/STALE, đóng khi sạch).
+Chạy **ở hub**, không ở web/api: chỉ hub thấy đủ anchor của cả hai repo và gom về một issue; khi bốn repo đều private,
+chạy ở web/api cũng cần token để đọc hub nên không rẻ hơn.
+
+- **Danh tính**: một **GitHub App của org** (`omni-kb-reader`), quyền `Contents: read` trên web, api, plugin và
+  `Issues: write` trên hub; workflow lấy token ngắn hạn bằng `actions/create-github-app-token`. Không dùng PAT: PAT gắn
+  với tài khoản một người (hiện mọi PR đều tác giả `trinhvandat`), hết hạn theo người, và rời team là CI chết.
+- **Workflow** `knowledge-drift.yml`: `schedule` hằng đêm + `workflow_dispatch`; không chạy trên `pull_request`.
+  Checkout hub, web, api, plugin (ref `main`, `fetch-depth: 0` vì `drift` cần `git log <sha>..`), chạy
+  `node <plugin>/scripts/task-cli.mjs drift --repos hub=.,web=…,api=… --md`, sửa body **một** issue nhãn `kb-drift` (mở
+  khi có BROKEN/DANGLING/STALE, đóng khi sạch). Không bao giờ ghi vào code hay tài liệu.
+- Pha sau (§11): web/api gửi `repository_dispatch` khi merge, cùng App, để báo trong vài phút thay vì qua đêm.
 
 ### 6.7 Skill `/omni-gem-sdlc:kb-retro` (K5)
 
@@ -286,7 +293,7 @@ bỏ`), `system/kb-retro-log.md` (mới), 0.1.0 §6.4 (tầng). **Web/api**: `do
 | 0.4.1 | §6.4, §6.7 (K3, K5) | 0.4.0 merge; TL chốt §12.1 |
 | CI | §6.6 | TL chốt §12.3; đợt 2 dựng CI api (G9) |
 
-Ngay, không chờ plugin: chuyển quyết định PO ở G7 vào hub **nếu** TL chốt §12.4.
+Ngay, không chờ plugin: chuyển quyết định PO ở G7 vào hub **sau khi** hub đã private (§12.4).
 
 ## 10. Rủi ro
 
@@ -296,7 +303,7 @@ Ngay, không chờ plugin: chuyển quyết định PO ở G7 vào hub **nếu**
 | STALE quá nhiều vì anchor rộng | STALE chỉ là "cần xác minh", không chặn; chuẩn đã yêu cầu file + symbol |
 | Gỡ tài liệu quá trình làm mất ngữ cảnh khi sửa story cũ | README giữ mọi bảng ID; bản đầy đủ qua `git show <sha>:` ghim trong README |
 | `lessons.md` phình | tầng lạnh; K5 chuyển `## Retired` |
-| Token CI trong repo public | chỉ `schedule`/`workflow_dispatch`; token chỉ đọc |
+| Quyền CI đọc chéo repo | GitHub App, token ngắn hạn, chỉ `Contents: read` (+ `Issues: write` ở hub); chỉ `schedule`/`workflow_dispatch` |
 | Nâng cấp làm task đang chạy đổi hành vi dọn | chuyển đổi theo `createdAt` (§6.2) |
 
 ## 11. Ngoài phạm vi (hoãn có lý do)
@@ -306,16 +313,22 @@ Ngay, không chờ plugin: chuyển quyết định PO ở G7 vào hub **nếu**
 - Bản tóm tắt dẫn xuất có `sourceChecksum` (kiểu CRUX): chỉ khi đo thấy tầng nóng chiếm phần lớn context.
 - Sinh contract từ OpenAPI, data dictionary/ERD: giữ ở đợt 3 / BA §12.
 
-## 12. Quyết định người thiết kế tự chốt (cần TL để mắt)
+## 12. Quyết định
 
-1. **Gỡ tài liệu quá trình** (`impact`, `solution`, `ui`, ảnh) của spec đã ship khỏi `main`, giữ README (§6.4).
-2. **Bài học kỹ thuật ở repo sản phẩm**, tiếng Anh, ID dạng slug (§6.1).
-3. **CI đọc chéo repo cần `KB_READ_TOKEN`** đặt trong hub public. Phương án khác: chạy `drift` trong CI web/api (private,
-   đọc hub public không cần token) — mỗi repo chỉ thấy anchor của mình.
-4. **Hub public** ⇒ quyết định PO về giá (G7) vào hub sẽ công khai. TL chọn: đưa vào hub, hay tách tri thức nhạy cảm
-   sang chỗ private (và `drift` bỏ qua chỗ đó).
-5. `drift` **không** chạy ở SessionStart; chỉ CLI, `research`, `kb-retro`, CI.
-6. `business-rules.md` đổi sang **mốc theo từng dòng** (cột thứ sáu), bỏ dòng "Đối chiếu lần cuối" chung (§6.3).
+**TL đã chốt (2026-12-14)**
+1. **Gỡ tài liệu quá trình** (`impact`, `solution`, `ui`, ảnh) của spec đã ship khỏi `main`, giữ README (§6.4). — OK.
+2. **Bài học kỹ thuật ở repo sản phẩm**, tiếng Anh, ID dạng slug (§6.1). — OK.
+3. **CI đối soát chạy ở hub bằng GitHub App của org** (§6.6) — TL nhờ người thiết kế đề xuất; đây là đề xuất, chờ TL
+   duyệt cùng PR này.
+4. **Hub chuyển PRIVATE**; quyết định PO (G7) vào hub bình thường. TL tự đổi visibility.
+5. **Tri thức ở lại hub, không tách repo riêng.** Điều kiện xem lại: một nhóm người cần quyền đọc khác nhau giữa tri thức
+   sản phẩm và phần còn lại của hub (`documents/`, `inventory-app/`); hoặc INDEX vượt ngân sách dù đã tách theo epic; hoặc
+   luật bảo vệ branch/CI của tri thức sản phẩm xung đột với phần khác. `gem-kb` (dữ liệu nội dung về đá, phục vụ app/MCP)
+   vẫn là repo riêng: khác người dùng, khác vòng đời.
+
+**Người thiết kế tự chốt (cần TL để mắt)**
+6. `drift` **không** chạy ở SessionStart; chỉ CLI, `research`, `kb-retro`, CI.
+7. `business-rules.md` đổi sang **mốc theo từng dòng** (cột thứ sáu), bỏ dòng "Đối chiếu lần cuối" chung (§6.3).
 
 ## Phụ lục A: nguồn
 
@@ -342,7 +355,7 @@ Ngay, không chờ plugin: chuyển quyết định PO ở G7 vào hub **nếu**
 | 3 | Blocker | Scribe không kiểm được "F-doc đã ở main"; `<sha>` không xác định | CLI tự kiểm trên `origin/<default>`; ghim sha hub lúc chạy |
 | 4 | Major | Bia mộ làm mất ID khỏi chỗ `ship.mjs` dò trùng → tái sử dụng ID | Giữ bảng ID trong README; ID ở `## Đã bỏ` coi là đã dùng |
 | 5 | Major | Hai dạng `verified-at` | Ngữ pháp `web@<sha> · api@<sha>`; dạng cũ → `UNVERIFIED-FORMAT` |
-| 6 | Major | Mốc chung của `business-rules.md` không ai cập nhật | Cột `Đối chiếu` theo từng dòng, scribe ghi (§12.6) |
+| 6 | Major | Mốc chung của `business-rules.md` không ai cập nhật | Cột `Đối chiếu` theo từng dòng, scribe ghi (§12.7) |
 | 7 | Major | `checkRef` đọc working tree, chỉ phát cảnh báo, không lo tên test | `lib/anchors.mjs` với `io` tiêm vào, trả trạng thái, gồm `checkKeep` |
 | 8 | Major | Không nói fetch và đường dẫn repo; CI hub không có `omni-sdlc.json` | §6.3: fetch một lần/repo, `--repos`, đọc `origin/<default>` |
 | 9 | Major | G5 đếm thiếu (ADR-002); quét `docs/**` sẽ báo chính các spec | G5 sửa thành 10 tham chiếu; loại `docs/**`, `omni-web/specs/**`, code fence |
