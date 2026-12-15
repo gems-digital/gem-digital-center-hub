@@ -2,7 +2,7 @@
 
 Trạng thái: **ACCEPTED** — 2026-10-15.
 Người quyết: Product Owner (business) + Solution Architect.
-Liên quan: `omni-web/prd/PRD.md` §1, §6a, §8.1/§8.6, Epic B (US-B1/B2); `omni-web/design/solution-design-customer-facing.md` §7.4; `omni-web/design/solution-design-epic-a-browse-discover.md` D11/D14; ADR-001.
+Liên quan: `git show f205ac0:omni-web/prd/PRD.md` §1, §6a, §8.1/§8.6, Epic B (US-B1/B2); `git show f205ac0:omni-web/design/solution-design-customer-facing.md` §7.4; `git show f205ac0:omni-web/design/solution-design-epic-a-browse-discover.md` D11/D14; ADR-001. (các tài liệu chapter-forge đã gỡ ở hub #9; bản cuối ở `f205ac0`.)
 
 ## Bối cảnh
 

@@ -2,7 +2,7 @@
 
 Trạng thái: **ACCEPTED** — 2026-10-15.
 Người quyết: Product Owner + Solution Architect.
-Liên quan: `omni-web/prd/PRD.md` §4.1, §8 (câu hỏi mở 3 & 7), `omni-web/design/hld.md` (B.6 SoD, A.2), `omni-web/design/solution-design-customer-facing.md`.
+Liên quan: `git show f205ac0:omni-web/prd/PRD.md` §4.1, §8 (câu hỏi mở 3 & 7), `git show f205ac0:omni-web/design/hld.md` (B.6 SoD, A.2), `git show f205ac0:omni-web/design/solution-design-customer-facing.md`. (các tài liệu chapter-forge đã gỡ ở hub #9; bản cuối ở `f205ac0`.)
 
 ## Bối cảnh
 
