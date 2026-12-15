@@ -187,9 +187,10 @@ Không quét `docs/**` của hub (spec, plan, nghiên cứu có ngày: dự đ�
 y hệt). `git show <sha>:<path>` là đường dẫn hợp lệ khi `<sha>` tồn tại.
 
 **Thuật toán (quy hoạch động theo mốc)**: "tài liệu X còn đúng?" tách thành bài toán con "anchor a còn đúng kể từ mốc
-s?". Gom anchor theo `(repo, s)`, chạy **một** `git log --format=%h <s>..origin/<default> -- <mọi path của nhóm>` mỗi
-nhóm; path không có commit thì giữ kết quả đã xác minh, không mở file. Chỉ path có commit mới đi tiếp kiểm symbol/tên
-test. Số lệnh git ∝ số nhóm mốc, không ∝ số anchor.
+s?". Gom anchor theo `(repo, s)`, chạy **một** `git diff --no-renames --name-only -z <s> origin/<default> -- <mọi path
+của nhóm>` mỗi nhóm (so nội dung, nên đúng cả khi mốc nằm trên branch đã bỏ hay bị force-push; mốc không phải commit →
+UNVERIFIED); path không đổi thì giữ kết quả đã xác minh, không mở file — nhưng path không còn tồn tại vẫn là BROKEN. Chỉ
+path đã đổi mới đi tiếp kiểm symbol/tên test. Số lệnh git ∝ số nhóm mốc, không ∝ số anchor.
 
 **`lib/anchors.mjs`** (mới): parse anchor; kiểm tồn tại path, symbol, tên test qua một `io` tiêm vào, **trả trạng thái**
 (không phát cảnh báo). Hai `io`: git (`origin/<default>`, cho `drift`) và working tree (cho `spec-check`, giữ hành vi
@@ -290,7 +291,7 @@ bỏ`), `system/kb-retro-log.md` (mới), 0.1.0 §6.4 (tầng). **Web/api**: `do
   `createdWith` → hành vi cũ. `forget` từ chối khi local còn dòng chưa phân loại và thiếu cờ.
 - `anchors`: path/symbol/tên test có-không với cả hai `io`; anchor dạng dòng chỉ kiểm path; `spec-check` cho đúng cảnh
   báo cũ (test hiện có không đổi).
-- `drift` (git giả): hai anchor cùng mốc → một `git log`; path không đổi → OK, không đọc file; đổi + symbol còn → STALE;
+- `drift` (git giả): hai anchor cùng mốc → một `git diff`; path không đổi → OK, không đọc file; đổi + symbol còn → STALE;
   mất → BROKEN; backtick tới file xoá → DANGLING; span glob/giữ chỗ → bỏ qua; trong code fence → bỏ qua; `docs/**` hub → bỏ qua; `git show <sha>:`
   có/không; thiếu mốc → UNVERIFIED; mốc dạng cũ → UNVERIFIED-FORMAT; INDEX 151 dòng → BUDGET; fetch lỗi → `fetched:false`;
   `--strict`.
@@ -407,3 +408,6 @@ Phản biện plan (2026-12-14) thêm sáu chỗ mang tính thiết kế, đã �
 | 12 | §6.1 `id-check` | chạy lại sau khi ghi `lessons.md`; dòng `L-` của repo kia đi PR chore ở repo đó |
 | 13 | §6.3 path | bỏ span glob chỉ với link/backtick; `GIT_LITERAL_PATHSPECS=1`; gốc repo và thư mục là tồn tại |
 | 14 | §6.3 mốc theo dòng | SHA repo kia do caller truyền cho scribe |
+
+Sau review code `feat/drift` (plugin #9): truy vấn theo nhóm đổi từ `git log <s>..` sang `git diff <s> origin/<default>`
+(§6.3) — `log` bỏ sót mốc ngoài `main` và thay đổi chỉ nằm trong merge commit.
