@@ -22,7 +22,7 @@ code). Story có folder spec thì cột Tài liệu trỏ vào folder đó.
 | US-A2 | story | Duyệt & lọc /collections (đã ship) | omni-web/product/story-map.md#epic-a--duyệt-và-khám-phá-sản-phẩm | web:app/(marketing)/collections |
 | US-A3 | story | Chi tiết sản phẩm (3a, 3b, 3c — chưa làm) | omni-web/product/story-map.md#epic-a--duyệt-và-khám-phá-sản-phẩm | |
 | US-A4 | story | Brand & Certification (chưa làm) | omni-web/product/story-map.md#epic-a--duyệt-và-khám-phá-sản-phẩm | |
-| US-I1 | story | Blog: danh sách bài và trang bài (có spec, đã duyệt; gộp US-I2) | omni-web/specs/US-I1-blog/ | |
+| US-I1 | story | Blog: danh sách bài và trang bài (có spec, đã duyệt; gộp US-I2) | omni-web/specs/US-I1-blog/ | web:app/(marketing)/blog/[slug]/page.tsx |
 | ADR-001 | adr | Backend topology: một `omnigem-api` gộp + RBAC | omni-web/design/adr/ADR-001-backend-topology.md | |
 | ADR-002 | adr | Messenger-first & cấu hình động `SiteConfig` | omni-web/design/adr/ADR-002-contact-channel-and-dynamic-config.md | web:lib/config/facebook.ts |
 | BUSINESS-RULES | feature | Business rules đang chạy (BR-ID, code hiện thực, test giữ) | omni-web/system/business-rules.md | |
@@ -34,4 +34,6 @@ code). Story có folder spec thì cột Tài liệu trỏ vào folder đó.
 
 ## Tính năng (hiện trạng)
 
-chưa có — sinh qua cổng hub.
+| ID | Loại | Tiêu đề | Tài liệu | Code |
+| --- | --- | --- | --- | --- |
+| F-blog | feature | Blog kiến thức đá — trang bài (PR 1 US-I1; danh sách `/blog` ở PR 2) | omni-web/features/F-blog.md | web:app/(marketing)/blog/[slug]/page.tsx |

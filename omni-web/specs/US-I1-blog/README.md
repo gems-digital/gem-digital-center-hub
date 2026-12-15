@@ -41,14 +41,14 @@ https://claude.ai/artifact/TvYC9bqfo74jibYPLhYbT9 · Dùng lại: `web:component
 ## Rules [B] [PO] [Dev]
 | ID | Phát biểu (1 câu, không nhắc UI) | Lý do / nguồn | Trạng thái |
 |---|---|---|---|
-| BR-BLOG-01 | Chỉ bài đã xuất bản có mặt trong danh sách, trong sitemap và có trang riêng; bài nháp thì không. | PRD cũ US-I1 AC1, US-I4 AC1 (`git show 38c5256:omni-web/prd/PRD.md`) | đề xuất |
+| BR-BLOG-01 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
 | BR-BLOG-02 | Danh sách xếp bài có ngày đăng mới nhất trước. | PRD cũ US-I1 AC1 | đề xuất |
-| BR-BLOG-03 | Mỗi bài đã xuất bản có một địa chỉ cố định theo `slug` của nó. | PRD cũ US-E2 AC1 ("URL ổn định"); header đã trỏ `/blog` | đề xuất |
-| BR-BLOG-04 | Mỗi bài có lối đi tiếp tới sản phẩm và tới Messenger. | PRD cũ US-I2 AC3; "Không ngõ cụt" (`product/dod.md`) | đề xuất |
+| BR-BLOG-03 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
+| BR-BLOG-04 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
 | BR-CONTACT-02 | Áp vào cuối bài: lối Messenger là lối chung, không mang `ref` (Q-I1-6). | `omni-web/system/business-rules.md` | có sẵn |
-| BR-BLOG-05 | Danh sách và mọi bài đã xuất bản được khai báo cho máy tìm kiếm. | PRD cũ US-I1 AC3, US-E2 AC1; brief: crawler đọc được | đề xuất |
-| BR-BLOG-06 | Bài chia sẻ lên mạng xã hội hiện tiêu đề, mô tả và ảnh của chính bài đó. | PRD cũ US-I2 AC4 | đề xuất |
-| BR-BLOG-07 | Ngày đăng, ngày cập nhật và tác giả khai báo cho máy tìm kiếm trùng với những gì khách thấy trên trang bài. | Google Search Central: publication-dates, structured-data/article; Q-I1-8 | đề xuất |
+| BR-BLOG-05 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
+| BR-BLOG-06 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
+| BR-BLOG-07 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
 
 ## Ví dụ = Acceptance criteria [B] [PO] [Test] [Dev]
 Fixture: `cach-do-size-vong-tay` đăng 2026-12-01, cập nhật 2026-12-12, 4 mục cấp 2 · `cach-phan-biet-ngoc-that` đăng
@@ -74,12 +74,12 @@ Fixture: `cach-do-size-vong-tay` đăng 2026-12-01, cập nhật 2026-12-12, 4 m
 ## Thông điệp [T: có chữ hiển thị] [PO]
 | MSG-ID | Câu chữ (PO duyệt) | Hiện ở đâu |
 |---|---|---|
-| MSG-BLOG-TITLE | Kiến thức đá | tiêu đề cấp 1 `/blog`, tab trình duyệt, đường dẫn |
+| MSG-BLOG-TITLE | đã ship → omni-web/features/F-blog.md | tiêu đề cấp 1 `/blog`, tab trình duyệt, đường dẫn |
 | MSG-BLOG-META | Kinh nghiệm chọn, đo size và phân biệt ngọc, đá tự nhiên thật, do OmniGem chia sẻ. | thẻ mô tả `/blog` |
-| MSG-BLOG-CTA | Tiêu đề "Tìm món hợp với bạn" · nút "Xem sản phẩm" · nút "Nhắn tin tư vấn" (Messenger) | cuối mỗi bài |
+| MSG-BLOG-CTA | đã ship → omni-web/features/F-blog.md | cuối mỗi bài |
 | MSG-BLOG-EMPTY | Bài viết đang được chuẩn bị. Trong lúc chờ, bạn xem sản phẩm của OmniGem nhé. · nút "Xem sản phẩm" | `/blog` khi rỗng |
-| MSG-BLOG-DATE | "Đăng ngày 01/12/2026" · "Cập nhật 12/12/2026" (ngày/tháng/năm, giờ Việt Nam) | trang bài, mục trong danh sách |
-| MSG-BLOG-TOC | Nội dung bài | đầu bài có từ 3 mục |
+| MSG-BLOG-DATE | đã ship → omni-web/features/F-blog.md | trang bài, mục trong danh sách |
+| MSG-BLOG-TOC | đã ship → omni-web/features/F-blog.md | đầu bài có từ 3 mục |
 
 ## Cách nghiệm thu [B] [PO]
 | Mở đâu | Làm gì | Thấy gì |

@@ -13,7 +13,7 @@ phát biểu không nhắc UI, lý do / nguồn, chỗ hiện thực (`repo:path
   `web:docs/glossary.md`.
 
 Vùng: **CAT** catalog công khai · **FIL** lọc /collections · **SORT** thứ tự · **PRICE** giá · **CONTACT** lối
-liên hệ.
+liên hệ · **BLOG** kiến thức đá.
 
 ## CAT — catalog công khai
 
@@ -77,3 +77,19 @@ Khoảng trống test: BR-PRICE-01 chỉ được giữ qua component, chưa có
 - BR-CONTACT-01 mới có ở hàm: hôm nay **chưa** nơi nào gọi kèm mã (trang chi tiết là US-A3a, nút là US-B1).
 - BR-CONTACT-03, 04 đã được spec US-B1 dùng cho rule `đề xuất` (chưa ship) nên bỏ trống ở đây.
 - Meta chỉ chuyển `ref` vào inbox cho hội thoại **mới**: `ref` là gợi ý cho nhân viên, không phải lời hứa với khách.
+
+## BLOG — kiến thức đá
+
+| ID | Phát biểu | Lý do / nguồn | Hiện thực | Test giữ | Đối chiếu |
+|---|---|---|---|---|---|
+| BR-BLOG-01 | Chỉ bài đã xuất bản có mặt trong danh sách, trong sitemap và có trang riêng; bài nháp thì không. | PRD cũ US-I1 AC1, US-I4 AC1; US-I1 | `web:proxy.ts:proxy` · `web:lib/content/blog/articles.ts:isPublished` | `web:proxy.test.ts › AC-I1-03: answers 404 for a draft article` | `web@ddf11a4` |
+| BR-BLOG-03 | Mỗi bài đã xuất bản có một địa chỉ cố định theo `slug` của nó. | PRD cũ US-E2 AC1 ("URL ổn định"); header đã trỏ `/blog`; US-I1 | `web:app/(marketing)/blog/[slug]/page.tsx:ArticlePage` · `web:lib/content/blog/articles.ts:findPublished` | `web:app/(marketing)/blog/[slug]/page.test.tsx › AC-I1-04: renders the article with trail, dates, author, cover and body` · `web:components/blog/ArticleBody.test.tsx › AC-I1-12: shows a table of contents only from three sections up` · `web:e2e/blog.spec.ts › AC-I1-05: an unknown article slug returns a real 404` | `web@ddf11a4` |
+| BR-BLOG-04 | Mỗi bài có lối đi tiếp tới sản phẩm và tới Messenger. | PRD cũ US-I2 AC3; "Không ngõ cụt" (`product/dod.md`); US-I1 | `web:app/(marketing)/blog/[slug]/page.tsx:ArticlePage` | `web:app/(marketing)/blog/[slug]/page.test.tsx › AC-I1-06: ends with links to /collections and a Messenger thread without ref` | `web@ddf11a4` |
+| BR-BLOG-05 | Danh sách và mọi bài đã xuất bản được khai báo cho máy tìm kiếm. | PRD cũ US-I1 AC3, US-E2 AC1; brief: crawler đọc được; US-I1 | `web:app/(marketing)/blog/[slug]/page.tsx:generateMetadata` | `web:app/(marketing)/blog/[slug]/page.test.tsx › AC-I1-08: takes its title and description from the article` | `web@ddf11a4` |
+| BR-BLOG-06 | Bài chia sẻ lên mạng xã hội hiện tiêu đề, mô tả và ảnh của chính bài đó. | PRD cũ US-I2 AC4; US-I1 | `web:app/(marketing)/blog/[slug]/page.tsx:generateMetadata` | `web:app/(marketing)/blog/[slug]/page.test.tsx › AC-I1-09: shares with the article's own OpenGraph image, type and url` | `web@ddf11a4` |
+| BR-BLOG-07 | Ngày đăng, ngày cập nhật và tác giả khai báo cho máy tìm kiếm trùng với những gì khách thấy trên trang bài. | Google Search Central: publication-dates, structured-data/article; Q-I1-8; US-I1 | `web:components/seo/ArticleJsonLd.tsx:ArticleJsonLd` | `web:app/(marketing)/blog/[slug]/page.test.tsx › AC-I1-11: shows no updated line when the article was never updated` · `web:components/seo/ArticleJsonLd.test.tsx › AC-I1-13: describes the article with the dates and author shown on the page` · `web:components/seo/ArticleJsonLd.test.tsx › AC-I1-14: gives no later dateModified for an article never updated` | `web@ddf11a4` |
+
+- BR-BLOG-01 và BR-BLOG-05 ở đây chỉ phần "trang riêng" / metadata của trang bài: phần danh sách và `sitemap.xml`
+  ship ở PR 2 của US-I1 (`omni-web/features/F-blog.md`, "Lệch so với dự định").
+- BR-BLOG-02 (thứ tự danh sách) chưa ship, còn ở README spec (`omni-web/specs/US-I1-blog/README.md`), trạng thái
+  `đề xuất`: PR này chưa có test cho AC-I1-01.
