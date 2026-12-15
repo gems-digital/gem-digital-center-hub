@@ -263,6 +263,15 @@ duyệt một lần mỗi máy — ghi trong README).
 hiện trạng **không gieo hàng loạt**; chúng ra đời dần khi task chạm vào tính năng (qua
 cổng hub), do `hub-scribe` soạn và người duyệt — tránh A4.
 
+**Tầng tri thức** (thêm ở 0.4.0, xem `2026-12-13-omni-gem-sdlc-knowledge-lifecycle-design.md` §6.5; `omni-task drift`
+kiểm ngân sách):
+
+| Tầng | Gồm | Nạp khi | Ngân sách |
+|---|---|---|---|
+| Nóng | `INDEX.md`, `AGENTS.md` | mọi session | 150 / 200 dòng; vượt thì tách INDEX theo epic |
+| Ấm | skill, F-doc, `business-rules.md` | khi INDEX hoặc skill trỏ tới | F-doc theo template |
+| Lạnh | README spec đã ship, ADR đã thay, `lessons.md`, `git show` | khi được trỏ tới hoặc grep | — |
+
 ### 6.5 Cổng hub
 
 Cổng hub áp dụng **theo từng PR code**. Một PR chỉ được mở khi có một trong hai:
