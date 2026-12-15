@@ -36,4 +36,4 @@ code). Story có folder spec thì cột Tài liệu trỏ vào folder đó.
 
 | ID | Loại | Tiêu đề | Tài liệu | Code |
 | --- | --- | --- | --- | --- |
-| F-blog | feature | Blog kiến thức đá — trang bài (PR 1 US-I1; danh sách `/blog` ở PR 2) | omni-web/features/F-blog.md | web:app/(marketing)/blog/[slug]/page.tsx |
+| F-blog | feature | Blog kiến thức đá — trang bài, danh sách `/blog` và sitemap (US-I1) | omni-web/features/F-blog.md | web:app/(marketing)/blog/[slug]/page.tsx |

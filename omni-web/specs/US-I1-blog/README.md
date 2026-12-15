@@ -42,7 +42,7 @@ https://claude.ai/artifact/TvYC9bqfo74jibYPLhYbT9 · Dùng lại: `web:component
 | ID | Phát biểu (1 câu, không nhắc UI) | Lý do / nguồn | Trạng thái |
 |---|---|---|---|
 | BR-BLOG-01 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
-| BR-BLOG-02 | Danh sách xếp bài có ngày đăng mới nhất trước. | PRD cũ US-I1 AC1 | đề xuất |
+| BR-BLOG-02 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
 | BR-BLOG-03 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
 | BR-BLOG-04 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
 | BR-CONTACT-02 | Áp vào cuối bài: lối Messenger là lối chung, không mang `ref` (Q-I1-6). | `omni-web/system/business-rules.md` | có sẵn |
@@ -75,9 +75,9 @@ Fixture: `cach-do-size-vong-tay` đăng 2026-12-01, cập nhật 2026-12-12, 4 m
 | MSG-ID | Câu chữ (PO duyệt) | Hiện ở đâu |
 |---|---|---|
 | MSG-BLOG-TITLE | đã ship → omni-web/features/F-blog.md | tiêu đề cấp 1 `/blog`, tab trình duyệt, đường dẫn |
-| MSG-BLOG-META | Kinh nghiệm chọn, đo size và phân biệt ngọc, đá tự nhiên thật, do OmniGem chia sẻ. | thẻ mô tả `/blog` |
+| MSG-BLOG-META | đã ship → omni-web/features/F-blog.md | thẻ mô tả `/blog` |
 | MSG-BLOG-CTA | đã ship → omni-web/features/F-blog.md | cuối mỗi bài |
-| MSG-BLOG-EMPTY | Bài viết đang được chuẩn bị. Trong lúc chờ, bạn xem sản phẩm của OmniGem nhé. · nút "Xem sản phẩm" | `/blog` khi rỗng |
+| MSG-BLOG-EMPTY | đã ship → omni-web/features/F-blog.md | `/blog` khi rỗng |
 | MSG-BLOG-DATE | đã ship → omni-web/features/F-blog.md | trang bài, mục trong danh sách |
 | MSG-BLOG-TOC | đã ship → omni-web/features/F-blog.md | đầu bài có từ 3 mục |
 

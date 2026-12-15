@@ -4,37 +4,46 @@
 
 ## Hành vi hiện tại
 
-PR 1 của US-I1 ship trang bài riêng `/blog/<slug>`, đọc từ các file markdown trong
-`content/blog/*.md` (hai bài mẫu). Danh sách `/blog`, trạng thái rỗng và `sitemap.xml`
-chưa ship — xem "Lệch so với dự định".
+US-I1 ship trang bài riêng `/blog/<slug>`, danh sách `/blog` và `sitemap.xml`, đọc
+từ các file markdown trong `content/blog/*.md` (hai bài mẫu).
 
 - Một slug không công khai (nháp hoặc không tồn tại) trả thẳng HTTP 404 — trang
   "Không tìm thấy trang này" với hai lối ra — nhờ `proxy.ts` chặn trước khi route
   render, vì `cacheComponents: true` khiến `notFound()` trong trang chỉ còn thêm
   `noindex` chứ không đổi mã trạng thái (quyết định ở `decisions.md` PR1).
-- Một bài đã xuất bản hiện: breadcrumb "Trang chủ / Kiến thức đá / <tên bài>" (lối
-  `/blog` vẫn 404 cho tới khi PR 2 merge, chấp nhận theo kế hoạch), tiêu đề, ngày
-  đăng (và ngày cập nhật nếu có), tác giả "Đội ngũ OmniGem", ảnh bìa, mục lục (khi
-  có từ 3 mục cấp 2), thân bài, khối cuối bài dẫn tới sản phẩm và Messenger.
+- Một bài đã xuất bản hiện: breadcrumb "Trang chủ / Kiến thức đá / <tên bài>", tiêu
+  đề, ngày đăng (và ngày cập nhật nếu có), tác giả "Đội ngũ OmniGem", ảnh bìa, mục
+  lục (khi có từ 3 mục cấp 2), thân bài, khối cuối bài dẫn tới sản phẩm và
+  Messenger.
 - Trang bài khai `<title>`, mô tả, canonical và OpenGraph (kiểu `article`, ảnh bìa
   riêng) lấy từ frontmatter của bài, không dùng mô tả mặc định của site.
 - Dữ liệu có cấu trúc `Article` (JSON-LD) đi kèm mỗi bài, cùng ngày và tác giả với
   những gì trang in ra.
+- `/blog` liệt kê mọi bài đã xuất bản, mới nhất trước (bài cùng ngày đăng thì xếp
+  theo slug); mỗi thẻ có ảnh bìa, ngày đăng, tiêu đề, đoạn trích (mô tả của bài),
+  chạm bất kỳ đâu trên thẻ cũng mở bài. Không bài nào đã xuất bản thì hiện trạng
+  thái rỗng thay vì danh sách trống.
+- `sitemap.xml` có `/blog` (kể cả khi chưa bài nào xuất bản) và địa chỉ của mọi
+  bài đã xuất bản, bên cạnh trang chủ và `/collections`; không có bài nháp.
+- Menu "Kiến thức đá" (`components/layout/Header.tsx`) trỏ `/blog` và từ nay luôn
+  tới danh sách, không còn 404.
 
 ## Luật nghiệp vụ
 
-- BR-BLOG-01 (một phần: trang riêng), BR-BLOG-03, BR-BLOG-04, BR-BLOG-05 (một phần:
-  OpenGraph của trang bài), BR-BLOG-06, BR-BLOG-07 — xem `omni-web/system/business-rules.md`
-  vùng BLOG.
+- BR-BLOG-01, BR-BLOG-02, BR-BLOG-03, BR-BLOG-04, BR-BLOG-05, BR-BLOG-06,
+  BR-BLOG-07 — xem `omni-web/system/business-rules.md` vùng BLOG.
 - BR-CONTACT-02 áp dụng ở khối cuối bài: lối Messenger không mang `ref`.
+- Danh sách không phân trang: một trang hiện mọi bài (Q-I1-3, chưa chốt ngưỡng).
 
 ## Thông điệp đang hiển thị
 
 | MSG-ID | câu chữ | ở đâu |
 |---|---|---|
-| MSG-BLOG-TITLE | Kiến thức đá | mục breadcrumb trỏ `/blog` trên trang bài (tiêu đề cấp 1 và tab của `/blog` ship ở PR 2) |
+| MSG-BLOG-TITLE | Kiến thức đá | breadcrumb trỏ `/blog` trên trang bài; tiêu đề cấp 1, tab trình duyệt và breadcrumb của `/blog` |
+| MSG-BLOG-META | Kinh nghiệm chọn, đo size và phân biệt ngọc, đá tự nhiên thật, do OmniGem chia sẻ. | thẻ mô tả `/blog` |
 | MSG-BLOG-CTA | "Tìm món hợp với bạn" · "Xem sản phẩm" · "Nhắn tin tư vấn" | khối cuối mỗi bài |
-| MSG-BLOG-DATE | "Đăng ngày 01/12/2026" · " · Cập nhật 12/12/2026" | dòng ngày đầu bài |
+| MSG-BLOG-EMPTY | Bài viết đang được chuẩn bị. Trong lúc chờ, bạn xem sản phẩm của OmniGem nhé. · nút "Xem sản phẩm" | `/blog` khi chưa bài nào xuất bản |
+| MSG-BLOG-DATE | "Đăng ngày 01/12/2026" · " · Cập nhật 12/12/2026" | dòng ngày đầu bài, dòng ngày trên mỗi thẻ danh sách |
 | MSG-BLOG-TOC | Nội dung bài | đầu bài, khi có từ 3 mục cấp 2 |
 
 ## Test giữ hành vi
@@ -51,6 +60,12 @@ chưa ship — xem "Lệch so với dự định".
 - `web:components/blog/ArticleBody.test.tsx › AC-I1-12: shows a table of contents only from three sections up`
 - `web:components/seo/ArticleJsonLd.test.tsx › AC-I1-13: describes the article with the dates and author shown on the page`
 - `web:components/seo/ArticleJsonLd.test.tsx › AC-I1-14: gives no later dateModified for an article never updated`
+- `web:app/(marketing)/blog/page.test.tsx › AC-I1-01: lists published articles newest first, each card linking to its article`
+- `web:app/(marketing)/blog/page.test.tsx › AC-I1-02: leaves a draft out of the list`
+- `web:app/(marketing)/blog/page.test.tsx › AC-I1-10: offers the way to products when no article is published`
+- `web:app/sitemap.test.ts › AC-I1-07: lists /blog and every published article, no draft`
+- `web:lib/content/blog/articles.test.ts › sortNewestFirst › puts the newest publication date first (BR-BLOG-02)`
+- `web:e2e/blog.spec.ts › the menu leads to the list, and a tap anywhere on a card opens the article`
 
 ## Vì sao
 
@@ -65,22 +80,23 @@ chưa ship — xem "Lệch so với dự định".
   một lần lướt, mục lục chỉ thêm việc.
 - Lối Messenger cuối bài không mang `ref` (BR-CONTACT-02): bài không gắn với một
   sản phẩm cụ thể, "Xem sản phẩm" trỏ `/collections` chung (tạm thời, chờ Q-I1-4).
+- Bài cùng ngày đăng xếp theo slug (`sortNewestFirst`), không theo thứ tự file hệ
+  thống liệt kê: kết quả không phụ thuộc vào cách `readdir` trả về.
+- `sitemap.xml` không đặt `lastModified` cho bất cứ mục nào: đọc giờ hiện tại lúc
+  prerender không ổn định dưới `cacheComponents`; một `updatedAt` thật sẽ tới từ
+  `omnigem-api` sau (US khác, chưa định).
+- Danh sách không phân trang (chưa chốt ngưỡng, Q-I1-3): một trang hiện mọi bài.
 
 ## Lệch so với dự định
 
-- BR-BLOG-01 nói "danh sách, sitemap và trang riêng" cho bài đã xuất bản, nhưng PR
-  này chỉ ship phần trang riêng (404 cho bài nháp/không tồn tại qua `proxy.ts`).
-  Phần danh sách và sitemap ship ở PR 2 của US-I1 (`/blog`, `app/sitemap.ts`), theo
-  đúng thứ tự trong `plan.md` (trang bài trước để PR 2 không tạo link chết).
-- BR-BLOG-05 nói "danh sách và mọi bài … khai báo cho máy tìm kiếm"; PR này chỉ
-  ship phần metadata/OpenGraph của trang bài. Sitemap (`app/sitemap.ts` thêm
-  `/blog` và các bài) ship ở PR 2.
-- Menu "Kiến thức đá" (`components/layout/Header.tsx`) đã trỏ `/blog` từ trước;
-  cho tới khi PR 2 merge, bấm vào đó vẫn ra 404 — rủi ro đã ghi nhận và chấp nhận
-  trong `plan.md`.
 - `ArticleJsonLd` đặt ở `components/seo/` thay vì `components/blog/` như
   `plan.md` bước 7 dự kiến, theo quy ước repo đặt JSON-LD cạnh nhau
   (`BreadcrumbJsonLd`) — quyết định lúc review, `decisions.md`.
+- Hai bài mẫu sống đang có cùng `publishedAt` 2026-12-15 (`content/blog/*.md`):
+  thứ tự hiện tại trên `/blog` là theo tie-break slug
+  (`cach-do-size-vong-tay` trước `cach-phan-biet-ngoc-that`), không phải theo
+  ngày khác nhau như fixture của test dùng — PO cần biết lúc nghiệm thu
+  (`decisions.md` PR2) nếu muốn thứ tự khác, bằng cách sửa ngày trong frontmatter.
 
 ## Tham chiếu code
 
@@ -92,8 +108,13 @@ chưa ship — xem "Lệch so với dự định".
 - `web:lib/content/blog/articles.ts:findPublished`
 - `web:lib/content/blog/articles.ts:tableOfContents`
 - `web:lib/content/blog/load.ts:listPublishedSlugsSync`
+- `web:lib/content/blog/cached.ts:getPublishedArticles`
+- `web:lib/content/blog/articles.ts:sortNewestFirst`
 - `web:lib/utils/formatters.ts:formatViDate`
+- `web:app/(marketing)/blog/page.tsx:BlogPage`
+- `web:components/blog/ArticleCard.tsx:ArticleCard`
+- `web:app/sitemap.ts:sitemap`
 
 ## verified-at
 
-web@ddf11a4
+web@4068e72
