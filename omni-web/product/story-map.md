@@ -35,7 +35,7 @@ Trạng thái: **đã ship** · **có spec** (nháp/chờ duyệt/đã duyệt) 
 | H — Dữ liệu cá nhân (Nghị định 13/2023) | US-H1 · US-H2 · US-H3 | Trang chính sách quyền riêng tư · bản ghi đồng ý truy xuất được · kênh thực hiện quyền của chủ thể dữ liệu |
 | D — Chatbot | US-D1 · US-D2 · US-D3 | Tư vấn theo mệnh · trả lời FAQ niềm tin · luôn có lối chuyển sang người thật |
 | E — SEO | US-E1 · US-E2 | Dữ liệu có cấu trúc và metadata · nội dung blog cho SEO |
-| I — Blog | US-I1 · US-I2 · US-I3 · US-I4 | Danh sách bài · trang bài · phân loại, bài liên quan · nhân viên tự xuất bản |
+| I — Blog | US-I1 · US-I3 · US-I4 | Danh sách bài và trang bài (US-I2 gộp vào US-I1, ID không dùng lại) · phân loại, bài liên quan · nhân viên tự xuất bản |
 | F — Quản lý nội dung | US-F1 | Nhân viên quản lý catalog qua CMS |
 | G — Analytics | US-G1 | Đo phễu: xem trang → liên hệ → gửi lead |
 
