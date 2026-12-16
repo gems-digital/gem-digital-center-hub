@@ -103,6 +103,12 @@ Con khai báo cha: AC ghi BR; test ghi AC (`it("AC-B1-01: …")`); code ghi BR *
   không ghi chú "reconcile" ở đầu file.
 - **Đổi hành vi đã ship**: change request = GitHub issue ≤ 20 dòng (đổi gì · vì sao · impact · ai duyệt).
   Lớn thì thành story mới. `features/F-*` sửa ở hub gate.
+- **Rule mới thay rule cũ**: ô Lý do / nguồn của rule `đề xuất` ghi token `[thay BR-<VÙNG>-nn]` (đúng dạng, trong
+  ngoặc vuông; chữ tự do như "không thay BR-…" không tính). Có hiệu lực khi rule mới ship: PR hub chuyển nó vào
+  `business-rules.md` thì chuyển luôn rule cũ xuống `## Đã bỏ`, giữ ID, ghi `thay bởi <BR mới> (<US-…>)`.
+- **Sau khi ship**: khi PR hub cuối của story đã merge, `/omni-gem-sdlc:spec retire <US-ID>` gỡ `impact.md`,
+  `solution.md`, `ui.md`, `ui/` khỏi cây hub. README giữ mọi bảng ID, thêm dòng `Hiện trạng:` (tài liệu feature) và
+  `Tài liệu quá trình:` trỏ `git show <sha>:<folder>/` — đọc bản cũ bằng lệnh đó. `spec amend` khôi phục folder.
 
 ## Checklist review rule và AC
 
