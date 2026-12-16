@@ -350,7 +350,7 @@ ghim `v0.4.1` (0.4.0: `spec-check` chặn DoR spec đã gỡ, amend không khôi
    web/api; với hub, `git show <sha>:` trong README đã gỡ vẫn bền vì `<sha>` lấy trên main.
 7. Thu hẹp phạm vi theo phản biện r1 (§11): bỏ đếm bài học, cảnh báo ID đã bỏ, máy ADR, PR đối chiếu riêng.
 
-**Người thiết kế tự chốt, TL duyệt cùng PR hub #0 (§9)**
+**Người thiết kế tự chốt, TL duyệt cùng PR hub #25 (§9)**
 8. `drift --touched` (đọc `HEAD`, không fetch, không mở repo kia; owner = dòng BR + F-doc, mức path; `renames`) — §6.1.
 9. `hubEdits` so với đầu nhánh trước dispatch; kiểm (a)–(c); scribe chỉ đổi phần mốc và path có trong `renames` — §6.1.
 10. Mốc bền lớp (b) `pin-marks` và (c) `UNVERIFIED` như STALE — §6.1.
