@@ -1,6 +1,6 @@
 # omni-gem-sdlc 0.4.1 — Đối chiếu lại rule bị chạm, gỡ spec đã ship, `kb-retro`
 
-Trạng thái: **DỰ THẢO r2** — 2026-12-16 (r2: xử lý phản biện r1, Phụ lục A). Người quyết định: Leonard (TL).
+Trạng thái: **DỰ THẢO r3** — 2026-12-16 (r2: xử lý phản biện r1, Phụ lục A; r3: TL chốt §12.6–12.13 ở PR hub #25). Người quyết định: Leonard (TL).
 Phạm vi: bản vá trên 0.4.0 — K3 (thay thế và gỡ) và K5 (nhịp xem lại) của thiết kế 0.4.0, cộng một lỗ hổng thấy khi dùng
 thật (mục 1). Đã đọc với: plugin `origin/main@8a1f8a9` (= tag `v0.4.0`) · hub `origin/main@1e84dea` (sau hub#24) · web
 `origin/main@65c7acc` · api `origin/main@4e3c86f`. Nền: thiết kế 0.4.0 (`2026-12-13-omni-gem-sdlc-knowledge-lifecycle-design.md`
@@ -345,12 +345,12 @@ ghim `v0.4.1` (0.4.0: `spec-check` chặn DoR spec đã gỡ, amend không khôi
 2. `spec-retire <ID>` theo 0.4.0 §6.4. 3. `## Đã bỏ` / `## Retired`; ADR `Thay bởi`/`Thay cho` + trạng thái.
 4. `kb-retro` theo 0.4.0 §6.7, nhắc sau 14 ngày, không thêm mạng, bỏ khi compact. 5. Ngoài phạm vi: CI (0.4.2), helpful/harmful.
 
-**TL quyết (chờ)**
-6. **web, api, hub chỉ cho merge commit** (tắt squash và rebase merge) — người thiết kế đề nghị. Nếu không: `pin-marks` gánh
+**TL quyết (chốt 2026-12-16, PR hub #25)**
+6. **web, api, hub chỉ cho merge commit** (tắt squash và rebase merge) — **TL đồng ý**; TL đổi thiết lập repo. `pin-marks` vẫn làm, cho PR đã merge trước khi đổi và phòng khi thiết lập bị bật lại. Nếu không: `pin-marks` gánh
    web/api; với hub, `git show <sha>:` trong README đã gỡ vẫn bền vì `<sha>` lấy trên main.
-7. Thu hẹp phạm vi theo phản biện r1 (§11): bỏ đếm bài học, cảnh báo ID đã bỏ, máy ADR, PR đối chiếu riêng.
+7. Thu hẹp phạm vi theo phản biện r1 (§11): bỏ đếm bài học, cảnh báo ID đã bỏ, máy ADR, PR đối chiếu riêng. — **TL đồng ý.**
 
-**Người thiết kế tự chốt, TL duyệt cùng PR hub #25 (§9)**
+**Người thiết kế tự chốt — TL đã duyệt ở PR hub #25 (§9)**
 8. `drift --touched` (đọc `HEAD`, không fetch, không mở repo kia; owner = dòng BR + F-doc, mức path; `renames`) — §6.1.
 9. `hubEdits` so với đầu nhánh trước dispatch; kiểm (a)–(c); scribe chỉ đổi phần mốc và path có trong `renames` — §6.1.
 10. Mốc bền lớp (b) `pin-marks` và (c) `UNVERIFIED` như STALE — §6.1.
