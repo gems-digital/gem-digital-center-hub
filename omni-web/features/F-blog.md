@@ -18,7 +18,9 @@ từ các file markdown trong `content/blog/*.md` (hai bài mẫu).
 - Trang bài khai `<title>`, mô tả, canonical và OpenGraph (kiểu `article`, ảnh bìa
   riêng) lấy từ frontmatter của bài, không dùng mô tả mặc định của site.
 - Dữ liệu có cấu trúc `Article` (JSON-LD) đi kèm mỗi bài, cùng ngày và tác giả với
-  những gì trang in ra.
+  những gì trang in ra; `datePublished`/`dateModified` ghi giờ và múi giờ Việt
+  Nam (`YYYY-MM-DDT00:00:00+07:00`), vì Google Rich Results Test báo ngày trần
+  (không giờ, không múi giờ) là không hợp lệ.
 - `/blog` liệt kê mọi bài đã xuất bản, mới nhất trước (bài cùng ngày đăng thì xếp
   theo slug); mỗi thẻ có ảnh bìa, ngày đăng, tiêu đề, đoạn trích (mô tả của bài),
   chạm bất kỳ đâu trên thẻ cũng mở bài. Không bài nào đã xuất bản thì hiện trạng
@@ -111,10 +113,11 @@ từ các file markdown trong `content/blog/*.md` (hai bài mẫu).
 - `web:lib/content/blog/cached.ts:getPublishedArticles`
 - `web:lib/content/blog/articles.ts:sortNewestFirst`
 - `web:lib/utils/formatters.ts:formatViDate`
+- `web:lib/utils/formatters.ts:toVnStartOfDay`
 - `web:app/(marketing)/blog/page.tsx:BlogPage`
 - `web:components/blog/ArticleCard.tsx:ArticleCard`
 - `web:app/sitemap.ts:sitemap`
 
 ## verified-at
 
-web@4068e72
+web@b6016d3
