@@ -1,5 +1,5 @@
 # US-I1 — Đọc bài kiến thức về đá trước khi chọn mua
-Trạng thái: đã duyệt (PR hub #19)
+Trạng thái: đã ship
 Epic: I — Blog · PO: chưa gán · Dev: chưa gán · Feature liên quan: chưa có `features/F-*`
 Story map: `omni-web/product/story-map.md` (Epic I; US-I2 gộp vào đây, PR story map `docs/us-i1-story-map`) ·
 Ranh giới: danh mục, bài liên quan là US-I3; tự xuất bản là US-I4; kế hoạch viết bài SEO là US-E2
