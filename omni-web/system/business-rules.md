@@ -6,8 +6,14 @@ phát biểu không nhắc UI, lý do / nguồn, chỗ hiện thực (`repo:path
 - **Chỉ đổi qua hub gate** (`/omni-gem-sdlc:hub-update`, PR hub có người duyệt). Rule mới nằm ở README của spec với
   trạng thái `đề xuất`; chỉ chuyển vào đây **sau khi ship**, kèm test. Spec trích rule có sẵn bằng ID, trạng thái
   `có sẵn`, không chép lại câu.
-- Code và test là nguồn chân lý: file này lệch code thì sửa file này (hoặc mở issue nếu code sai).
-- ID `BR-<VÙNG>-nn` không tái sử dụng (`omni-web/specs/_templates/README.md`, mục ID và truy vết).
+- Code và test là nguồn chân lý: file này lệch code thì **nêu trong PR hub** để TL/PO quyết sửa rule hay mở issue sửa
+  code; scribe không tự sửa phát biểu rule có sẵn.
+- Rule bỏ không xoá: chuyển nguyên dòng (giữ ID, giữ **Đối chiếu**) xuống bảng `## Đã bỏ` cuối file, cột cuối ghi
+  `bỏ vì <lý do>` hoặc `thay bởi <BR mới> (<US-…>)`. Vùng mới thêm **trên** `## Đã bỏ`.
+- Rule mới thay rule cũ: ô Lý do / nguồn của rule `đề xuất` trong README spec ghi token `[thay BR-<VÙNG>-nn]`; rule cũ
+  xuống `## Đã bỏ` trong chính PR hub chuyển rule mới vào (khi rule mới ship).
+- ID `BR-<VÙNG>-nn` không tái sử dụng, kể cả ID dưới `## Đã bỏ` (`omni-web/specs/_templates/README.md`, mục ID và
+  truy vết).
 - Cột **Đối chiếu** là mốc theo từng dòng (`web@<sha> · api@<sha>`, chỉ repo mà dòng trích): `hub-scribe` ghi khi chuyển
   rule vào, `omni-task drift` dùng nó để biết code ở dòng đó đổi từ khi đối chiếu chưa. Tên field theo
   `web:docs/glossary.md`.
@@ -89,3 +95,8 @@ Khoảng trống test: BR-PRICE-01 chỉ được giữ qua component, chưa có
 | BR-BLOG-05 | Danh sách và mọi bài đã xuất bản được khai báo cho máy tìm kiếm. | PRD cũ US-I1 AC3, US-E2 AC1; brief: crawler đọc được; US-I1 | `web:app/(marketing)/blog/[slug]/page.tsx:generateMetadata` · `web:app/sitemap.ts:sitemap` | `web:app/(marketing)/blog/[slug]/page.test.tsx › AC-I1-08: takes its title and description from the article` · `web:app/sitemap.test.ts › AC-I1-07: lists /blog and every published article, no draft` | `web@4068e72` |
 | BR-BLOG-06 | Bài chia sẻ lên mạng xã hội hiện tiêu đề, mô tả và ảnh của chính bài đó. | PRD cũ US-I2 AC4; US-I1 | `web:app/(marketing)/blog/[slug]/page.tsx:generateMetadata` | `web:app/(marketing)/blog/[slug]/page.test.tsx › AC-I1-09: shares with the article's own OpenGraph image, type and url` | `web@ddf11a4` |
 | BR-BLOG-07 | Ngày đăng, ngày cập nhật và tác giả khai báo cho máy tìm kiếm trùng với những gì khách thấy trên trang bài. | Google Search Central: publication-dates, structured-data/article; Q-I1-8; US-I1 | `web:components/seo/ArticleJsonLd.tsx:ArticleJsonLd` | `web:app/(marketing)/blog/[slug]/page.test.tsx › AC-I1-11: shows no updated line when the article was never updated` · `web:components/seo/ArticleJsonLd.test.tsx › AC-I1-13: describes the article with the dates and author shown on the page` · `web:components/seo/ArticleJsonLd.test.tsx › AC-I1-14: gives no later dateModified for an article never updated` | `web@65c7acc` |
+
+## Đã bỏ
+
+| ID | Phát biểu | Lý do / nguồn | Hiện thực | Test giữ | Đối chiếu | Bỏ vì / thay bởi |
+|---|---|---|---|---|---|---|
