@@ -1,6 +1,7 @@
 # omni-gem-sdlc 0.4.1 — Đối chiếu lại rule bị chạm, gỡ spec đã ship, `kb-retro`
 
-Trạng thái: **DỰ THẢO r3** — 2026-12-16 (r2: xử lý phản biện r1, Phụ lục A; r3: TL chốt §12.6–12.13 ở PR hub #25). Người quyết định: Leonard (TL).
+Trạng thái: **DỰ THẢO r4** — 2026-12-16 (r2: xử lý phản biện r1, Phụ lục A; r3: TL chốt §12.6–12.13 ở PR hub #25; r4: chỉnh theo
+plan 0.4.1 và phản biện plan, Phụ lục B — khi Phụ lục B khác thân spec, Phụ lục B thắng). Người quyết định: Leonard (TL).
 Phạm vi: bản vá trên 0.4.0 — K3 (thay thế và gỡ) và K5 (nhịp xem lại) của thiết kế 0.4.0, cộng một lỗ hổng thấy khi dùng
 thật (mục 1). Đã đọc với: plugin `origin/main@8a1f8a9` (= tag `v0.4.0`) · hub `origin/main@1e84dea` (sau hub#24) · web
 `origin/main@65c7acc` · api `origin/main@4e3c86f`. Nền: thiết kế 0.4.0 (`2026-12-13-omni-gem-sdlc-knowledge-lifecycle-design.md`
@@ -377,3 +378,23 @@ ghim `v0.4.1` (0.4.0: `spec-check` chặn DoR spec đã gỡ, amend không khôi
 | 12 | Minor | `_TEMPLATE.md` ADR không có link/backtick path → `drift` không báo, không cần loại trừ (§6.3) |
 | 13 | Minor | `--touched` không fetch, không mở repo kia (§6.1) |
 | — | Phán quyết | Nhận `--touched` ở `HEAD` + `owner`; commit local chỉ trong worktree plugin, ghi rõ là ngoại lệ (§6.2) |
+
+## Phụ lục B: chỉnh theo plan 0.4.1 (2026-12-16)
+
+Plan `docs/superpowers/plans/2026-12-16-omni-gem-sdlc-0.4.1.md` đọc code thật và qua một lượt phản biện độc lập
+(1 Blocker, 6 Major). Các thay đổi thiết kế dưới đây thay cho chỗ tương ứng ở §6; bằng chứng `file:line` ở mục "Lệch so với
+spec" của plan.
+
+- **D1** `owner` chỉ có trong output `drift --touched`; `drift` thường và `--only` không đổi (spec §6.1 nói thêm vào `AnchorRef`/`Finding`).
+- **D2** Với owner của `--touched`, symbol và tên test luôn kiểm ở `HEAD` dù path không đổi; kiểm (a) thêm: owner BROKEN trước dispatch phải giữ `Đối chiếu` cũ.
+- **D3** `pin-marks` khớp mốc với **mọi commit** của PR (`gh pr view --json commits`, sau fetch `pull/<n>/head`), pin khi `git diff --quiet <mốc> <merge> -- <paths>`.
+- **D4** Thứ tự: `hub-worktree` (kể cả `--branch` mở rộng hub PR) → `pin-marks <ID> --worktree <wt>` đọc/sửa tại chỗ → `hubBase` = `head` nó trả; không còn "pin-marks trước dispatch trên worktree riêng".
+- **D5** "Đã vào main": nhánh retire = dòng trỏ có trong lịch sử `<default>` (`git log -S`), chưa vào + PR mở → từ chối, không PR → cảnh báo; nhánh kb-retro "đang chờ" = có dòng ngày chưa có ở main, quét tối đa 10 nhánh.
+- **D6** `toRetire` chỉ sinh khi rule thay (`by`) ship trong chính PR (`toMove` `shippedHere: true`); còn lại `retireLater`; kiểm (b) ghép `retired` với `added` của `by`.
+- **D7** `spec-retire`, `pin-marks` chạy lại trên nhánh chưa push trả commit cũ (`reused: true`); CLI không bao giờ commit diff rỗng.
+- **D8** `hubStatus`: `fetch` → `rev-list` → `retro` (không còn "trước `rev-list`"), `rev-list` lỗi không trả sớm; khoá `retro` vắng khi null.
+- **D9** Kiểm (c): byte thô cho hàng ngoài owner, ô trim cho hàng owner; miễn heading vùng mới, header bảng mới, dòng `Vùng:`, `## Đã bỏ` mới tạo.
+- **D10** `spec-retire` từ chối khi fetch hub lỗi và khi tài liệu `omni-web/**` khác link vào folder; cảnh báo nhánh local chưa push chạm folder.
+- **D11** `kb-retro` reverify: scribe chỉ commit (không push, không bước 9); skill push và mở PR ở bước 5 sau dòng log; kiểm bằng `drift --hub-ref --hub-base` (không `--touched`); `kb-scan` một `git log` mỗi nhánh + một `gh pr list`.
+- **D12** `spec-retire` viết lại `[t](rel)` (t ≠ rel) thành `` t (`rel`, đã gỡ) ``; amend khôi phục bằng cách áp lại phép viết lên README@`<sha>`.
+- **D13** Phát hành: hub templates (#5) merge sau tag; `[thay BR-…]` đầu tiên chỉ sau khi web **và** api ghim 0.4.1 và #5 đã merge.
