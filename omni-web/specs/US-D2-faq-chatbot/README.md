@@ -59,7 +59,7 @@ Dùng lại: `web:components/funnel/ContactFloatingWidget.tsx`, `web:lib/config/
 | BR-CHAT-03 | Mọi phản hồi của bot, kể cả khi bot không trả lời được, đi kèm lối liên hệ người thật. | Story map Epic D "luôn có lối chuyển sang người thật"; `product/dod.md` "Không ngõ cụt" | đề xuất |
 | BR-CONTACT-02 | Áp vào nút Messenger nổi: vẫn là link chung không `ref`, kể cả khi khung Hỏi AI đang mở. | ADR-002 | có sẵn |
 | BR-CONTACT-06 | Lối liên hệ từ khung Hỏi AI mang `ref` = `hoi-ai`. | Nhân viên biết khách đến từ bot, như BR-CONTACT-05; Q-D2-5. Meta chỉ chuyển `ref` cho hội thoại mới | đề xuất |
-| BR-CHAT-04 | Mỗi khách hỏi tối đa 5 câu trong một ngày; quá thì nhận MSG-CHAT-LIMIT. | Mỗi câu hỏi tốn phí dịch vụ AI; ADR-001: trần chi phí thấp; Q-D2-4 (số tạm, cân đối lại theo chi phí) | đề xuất |
+| BR-CHAT-04 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
 | BR-CHAT-05 | Web và api không lưu nội dung khách gõ vào khung chat. | Brief: nội dung chat là dữ liệu cá nhân (Nghị định 13/2023); Q-D2-1 | đề xuất |
 | BR-CHAT-06 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
 

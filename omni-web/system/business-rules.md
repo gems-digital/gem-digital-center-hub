@@ -92,11 +92,13 @@ Khoảng trống test: BR-PRICE-01 chỉ được giữ qua component, chưa có
 
 ## CHAT — hỏi AI
 
-PR 1/3 của US-D2 (api `/pii/chat`); phần web (khung chat, trần 5 câu/khách BR-CHAT-04, link Messenger
-BR-CONTACT-06, không lưu nội dung nửa web BR-CHAT-05) chưa build, giữ `đề xuất` ở spec.
+PR 2/3 của US-D2 (api `/pii/chat` + web BFF `/api/chat`); phần web còn lại (khung chat, nút "Hỏi AI",
+lối Messenger BR-CONTACT-06, lối Messenger kèm mọi phản hồi BR-CHAT-03, không lưu nội dung nửa panel
+BR-CHAT-05) chưa build, giữ `đề xuất` ở spec tới PR 3 (`ask-ai-panel`).
 
 | ID | Phát biểu | Lý do / nguồn | Hiện thực | Test giữ | Đối chiếu |
 |---|---|---|---|---|---|
 | BR-CHAT-01 | Bot chỉ trả lời các chủ đề có trong bộ câu trả lời đã duyệt (MSG-CHAT-FAQ); câu hỏi ngoài các chủ đề đó nhận MSG-CHAT-OUT-OF-SCOPE. | Story map Epic D "trả lời FAQ niềm tin"; PRD cũ US-D2; US-D2 | `api:src/modules/pii/chat/chat-prompt.ts:buildChatPrompt` · `api:src/modules/pii/chat/chat-reply.ts:toChatResponse` | `api:src/modules/pii/chat/chat-faq.spec.ts › AC-D2-02: the certification item never claims every piece has a certificate` · `api:src/modules/pii/chat/chat-prompt.spec.ts › AC-D2-01: gives the model every MSG-CHAT-FAQ item and nothing else` · `api:src/modules/pii/chat/chat-reply.spec.ts › AC-D2-03: maps an out-of-scope reply to kind out_of_scope without model text` · `api:src/modules/pii/chat/chat-reply.spec.ts › AC-D2-04: drops whatever the model wrote, a price included, when the reply is out of scope` | `api@d77fd68` |
 | BR-CHAT-02 | Bot không nêu cam kết nào ngoài các cam kết có trong MSG-CHAT-FAQ. | PRD cũ US-D2 AC1: cam kết nhất quán giữa Fanpage, chatbot và web; Q-D2-2; US-D2 | `api:src/modules/pii/chat/chat-prompt.ts:buildChatPrompt` | `api:src/modules/pii/chat/chat-prompt.spec.ts › AC-D2-05: forbids promises beyond MSG-CHAT-FAQ` · `api:test/chat.pii.e2e-spec.ts › AC-D2-06: answers out_of_scope when the model flags a discount question` | `api@d77fd68` |
+| BR-CHAT-04 | Mỗi khách hỏi tối đa 5 câu trong một ngày; quá thì nhận MSG-CHAT-LIMIT. | Mỗi câu hỏi tốn phí dịch vụ AI; ADR-001: trần chi phí thấp; Q-D2-4 (số tạm, cân đối lại theo chi phí); US-D2 | `web:lib/chat/quota.ts` · `web:app/api/chat/route.ts:POST` | `web:lib/chat/quota.test.ts › AC-D2-10: allows the fifth question of the day and refuses the sixth` · `web:app/api/chat/route.test.ts › AC-D2-10: answers kind limit on the sixth question without calling the api` | `web@be89ffe` |
 | BR-CHAT-06 | Khách muốn được liên hệ lại nhận MSG-CHAT-CALLBACK. | Q-D2-1; lead là US-C1, US-D3 (Q-D2-8); US-D2 | `api:src/modules/pii/chat/chat-reply.ts:toChatResponse` | `api:src/modules/pii/chat/chat-reply.spec.ts › AC-D2-09: maps a callback reply to kind callback without model text` | `api@d77fd68` |
