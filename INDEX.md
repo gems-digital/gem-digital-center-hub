@@ -20,7 +20,8 @@ code). Story có folder spec thì cột Tài liệu trỏ vào folder đó.
 | DoD | tasks | Definition of Done chung | omni-web/product/dod.md | |
 | US-A1 | story | Trang chủ (đã ship) | omni-web/product/story-map.md#epic-a--duyệt-và-khám-phá-sản-phẩm | web:app/(marketing)/page.tsx |
 | US-A2 | story | Duyệt & lọc /collections (đã ship) | omni-web/product/story-map.md#epic-a--duyệt-và-khám-phá-sản-phẩm | web:app/(marketing)/collections |
-| US-A3 | story | Chi tiết sản phẩm (3a, 3b, 3c — chưa làm) | omni-web/product/story-map.md#epic-a--duyệt-và-khám-phá-sản-phẩm | |
+| US-A3a | story | Trang chi tiết sản phẩm: thông tin, giá, SEO, 404 (có spec, nháp) | omni-web/specs/US-A3a-product-detail/ | |
+| US-A3 | story | Chi tiết sản phẩm: 3b gallery + hợp mệnh, 3c liên hệ (chưa làm) | omni-web/product/story-map.md#epic-a--duyệt-và-khám-phá-sản-phẩm | |
 | US-A4 | story | Brand & Certification (chưa làm) | omni-web/product/story-map.md#epic-a--duyệt-và-khám-phá-sản-phẩm | |
 | US-D2 | story | Hỏi AI: trả lời FAQ niềm tin, luôn có lối Messenger (có spec, đã duyệt) | omni-web/specs/US-D2-faq-chatbot/ | |
 | US-I1 | story | Blog: danh sách bài và trang bài (đã ship; gộp US-I2) | omni-web/specs/US-I1-blog/ | web:app/(marketing)/blog/[slug]/page.tsx |
