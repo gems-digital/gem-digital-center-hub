@@ -5,20 +5,20 @@ Story map: `omni-web/product/story-map.md` (Epic D) · Ranh giới: tư vấn th
 lead là US-D3 (Q-D2-8); nguồn gốc, kiểm định trên trang là US-A4; giấy của từng sản phẩm là US-A3a
 
 ## Vấn đề [B] [PO]
-Đề xuất của người soạn; PO xác nhận hoặc sửa. Người soạn viết từ nhóm "khách mua quà" của brief, PRD cũ US-D2 và
+PO xác nhận qua Leonard (2026-12-17). Viết từ nhóm "khách mua quà" của brief, PRD cũ US-D2 và
 hiện trạng code.
 Chị Hà mua vòng ngọc làm quà, lướt web lúc 23 giờ, thấy "Đổi lỗi trong 7 ngày" trên trang chủ và muốn hỏi thêm: đá có
 thật không, giấy kiểm định của trung tâm nào, lỗi thế nào thì được đổi. Chị chạm nút "Hỏi AI" ở góc màn hình và không
 có gì xảy ra: nút đó cố ý chưa nối (`ContactFloatingWidget`). Lối còn lại là Messenger, chờ nhân viên đọc tin.
 
 ## Kết quả & cách đo [B] [PO]
-Đề xuất của người soạn; PO xác nhận hoặc sửa.
+PO xác nhận qua Leonard (2026-12-17).
 Khách hỏi được các câu niềm tin cơ bản và nhận câu trả lời ngay trên web, câu nào cũng kèm lối sang Messenger.
-Đo bằng: ‹cần PO: số lượt hỏi mỗi tuần, tỉ lệ câu ngoài phạm vi, hay số khách chạm sang Messenger từ khung chat?›.
+Đo bằng: mỗi tuần, số hội thoại Messenger mới mang `ref=hoi-ai` trong inbox Page (BR-CONTACT-06).
 Web chưa có event nào (`rg "gtag|dataLayer"` = 0); event phễu là Epic G.
 
 ## Không làm [B] [PO]
-Đề xuất của người soạn; PO xác nhận hoặc sửa.
+PO xác nhận qua Leonard (2026-12-17).
 - Không tư vấn theo mệnh hay ngày sinh: US-D1 (cần US-H2). Câu hỏi về mệnh nhận MSG-CHAT-OUT-OF-SCOPE.
 - Không trả lời về một sản phẩm cụ thể (giá, còn hàng, mã giấy của món): trang chi tiết, US-A3a.
 - Không hỏi, không giữ tên hay số điện thoại; khách muốn được gọi lại thì được mời sang Messenger (BR-CHAT-06). Form để
@@ -80,18 +80,18 @@ Dùng lại: `web:components/funnel/ContactFloatingWidget.tsx`, `web:lib/config/
 ## Thông điệp [T: có chữ hiển thị] [PO]
 | MSG-ID | Câu chữ (PO duyệt) | Hiện ở đâu |
 |---|---|---|
-| MSG-CHAT-ENTRY | ‹cần PO: tên khung; tạm dùng nhãn "Hỏi AI" có sẵn ở `ContactFloatingWidget`› | lối vào, tiêu đề khung chat |
-| MSG-CHAT-WELCOME | ‹cần PO: lời chào, nói bot trả lời được gì› | đầu khung chat |
-| MSG-CHAT-NOTICE | ‹cần PO: nhắc khách không gõ tên, số điện thoại; nội dung không được lưu (Q-D2-1)› | đầu khung chat, trước ô nhập |
-| MSG-CHAT-INPUT | ‹cần PO: chữ gợi ý trong ô câu hỏi› | ô nhập |
-| MSG-CHAT-WAITING | ‹cần PO: câu đọc cho trình đọc màn hình khi bot đang trả lời› | trạng thái đang trả lời |
-| MSG-CHAT-FAQ | ‹cần PO: bộ câu hỏi và câu trả lời nguồn (Q-D2-2)› | nguồn duy nhất bot dùng để trả lời |
-| MSG-CHAT-OUT-OF-SCOPE | ‹cần PO: câu báo bot chỉ trả lời về kiểm định, đổi trả, mời nhắn nhân viên› | thay câu trả lời |
-| MSG-CHAT-ERROR | ‹cần PO: câu báo bot đang bận, mời nhắn nhân viên› | thay câu trả lời |
-| MSG-CHAT-CALLBACK | ‹cần PO: mời nhắn Messenger để nhân viên liên hệ lại; bot không giữ số điện thoại› | thay câu trả lời |
-| MSG-CHAT-LIMIT | ‹cần PO: câu báo đã hết lượt hỏi, mời nhắn nhân viên› | thay câu trả lời |
-| MSG-CHAT-LIMIT-INPUT | ‹cần PO: chữ trong ô nhập đã khoá vì hết lượt› | ô nhập khi hết lượt |
-| MSG-CHAT-TOO-LONG | ‹cần PO: câu báo câu hỏi quá dài› | dưới ô nhập |
+| MSG-CHAT-ENTRY | Hỏi AI | lối vào, tiêu đề khung chat |
+| MSG-CHAT-WELCOME | Chào bạn, mình là trợ lý AI của OmniGem. Mình trả lời nhanh các câu về đá thật, giấy kiểm định và đổi trả. Cần tư vấn chọn món, bạn nhắn nhân viên qua Messenger nhé. | đầu khung chat |
+| MSG-CHAT-NOTICE | Đừng gõ tên, số điện thoại vào đây. Câu hỏi được gửi tới dịch vụ AI để trả lời, OmniGem không lưu lại. (Phải khớp điều khoản dữ liệu của dịch vụ AI chọn ở Q-D2-6.) | đầu khung chat, trước ô nhập |
+| MSG-CHAT-INPUT | Hỏi về giấy kiểm định, đổi trả… | ô nhập |
+| MSG-CHAT-WAITING | OmniGem đang trả lời | trạng thái đang trả lời |
+| MSG-CHAT-FAQ | (1) Đá thật: Đá và ngọc OmniGem bán là đá tự nhiên. Bạn được xem hàng rồi mới trả tiền. · (2) Giấy kiểm định: Món nào có giấy kiểm định thì thẻ sản phẩm ghi "Có kiểm định". Món giá thấp thường không kèm giấy, vì phí kiểm định khoảng 200–300 nghìn đồng. · (3) Đổi trả: Đổi trong 7 ngày nếu lỗi từ nhà sản xuất. Bạn được kiểm tra hàng khi nhận rồi mới trả tiền. · (4) Bảo hành: Xâu lại dây và đánh bóng miễn phí trọn đời. | nguồn duy nhất bot dùng để trả lời |
+| MSG-CHAT-OUT-OF-SCOPE | Mình chỉ trả lời được về đá thật, giấy kiểm định và đổi trả. Câu này bạn nhắn nhân viên OmniGem để được tư vấn nhé. | thay câu trả lời |
+| MSG-CHAT-ERROR | Trợ lý AI đang bận, chưa trả lời được. Bạn nhắn nhân viên OmniGem qua Messenger nhé. | thay câu trả lời |
+| MSG-CHAT-CALLBACK | Mình không lưu số điện thoại. Bạn nhắn OmniGem qua Messenger, nhân viên sẽ liên hệ lại với bạn. | thay câu trả lời |
+| MSG-CHAT-LIMIT | Hôm nay bạn đã hỏi đủ 5 câu. Cần hỏi thêm, bạn nhắn nhân viên OmniGem qua Messenger nhé. | thay câu trả lời |
+| MSG-CHAT-LIMIT-INPUT | Đã hết lượt hỏi hôm nay | ô nhập khi hết lượt |
+| MSG-CHAT-TOO-LONG | Câu hỏi dài quá, bạn rút gọn dưới ‹cần TL: 500?› ký tự nhé. | dưới ô nhập |
 
 ## Quyền [T; B nếu impact đụng "Role/quyền"] [PO] [Dev]
 | Vai trò \ Hành động | Xem | Tạo | Sửa | Xoá | Ghi log? |
