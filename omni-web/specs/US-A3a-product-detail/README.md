@@ -1,5 +1,5 @@
 # US-A3a — Xem đủ thông tin một sản phẩm trước khi hỏi mua
-Trạng thái: nháp
+Trạng thái: đã duyệt (PR hub #12)
 Epic: A — Duyệt và khám phá sản phẩm · PO: chưa gán · Dev: chưa gán · Feature liên quan: chưa có `features/F-*`
 Story map: `omni-web/product/story-map.md` (Epic A) · Ranh giới: gallery, hợp mệnh là US-A3b; lối liên hệ là US-B1/US-A3c
 
