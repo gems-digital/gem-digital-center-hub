@@ -1,5 +1,5 @@
 # US-D2 — Hỏi AI xem đá có thật, có giấy, đổi trả thế nào mà không phải chờ người trả lời
-Trạng thái: nháp
+Trạng thái: đã duyệt (PR hub #28)
 Epic: D — Chatbot · PO: chưa gán · Dev: chưa gán · Feature liên quan: chưa có `features/F-*`
 Story map: `omni-web/product/story-map.md` (Epic D) · Ranh giới: tư vấn theo mệnh là US-D1; chuyển cho nhân viên kèm
 lead là US-D3 (Q-D2-8); nguồn gốc, kiểm định trên trang là US-A4; giấy của từng sản phẩm là US-A3a

@@ -73,7 +73,7 @@ Endpoint chat mới ở api `/pii/chat` (TL, 2026-12-17) và schema ở `web:lib
 
 ## ADR [T]
 Chọn model và gửi nội dung khách gõ ra nước ngoài là quyết định khó đảo ngược (Nghị định 13/2023): cần
-`design/adr/ADR-003` trước khi code, do Leonard viết, AI soạn nháp. Bản miễn phí của Gemini API có thể dùng nội dung để
+[ADR-003](../../design/adr/ADR-003-chatbot-ai-provider.md), do Leonard viết, AI soạn nháp. Bản miễn phí của Gemini API có thể dùng nội dung để
 cải thiện sản phẩm, nên chọn bản trả phí; ADR-003 trích điều khoản hiện hành, MSG-CHAT-NOTICE phải khớp (TL, 2026-12-17).
 
 ## Chuyển đổi / rollout [T]

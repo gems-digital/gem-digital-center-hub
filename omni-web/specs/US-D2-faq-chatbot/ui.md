@@ -1,6 +1,6 @@
 # Giao diện — US-D2
 
-Canvas: https://claude.ai/artifact/FPaCcsNyuaAVgj5t1SaoxX · Phiên bản duyệt: chưa · DS: https://claude.ai/artifact/1iGXHV7ao483d38tivLYwn @ web:65c7acc
+Canvas: https://claude.ai/artifact/FPaCcsNyuaAVgj5t1SaoxX · Phiên bản duyệt: 2026-12-17 · DS: https://claude.ai/artifact/1iGXHV7ao483d38tivLYwn @ web:65c7acc
 
 ## Trạng thái [B] [PO] [Dev] [Test]
 | Artboard | Viewport | Trạng thái | AC | Đích (route · dữ liệu) |
