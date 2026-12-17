@@ -39,3 +39,4 @@ code). Story có folder spec thì cột Tài liệu trỏ vào folder đó.
 | ID | Loại | Tiêu đề | Tài liệu | Code |
 | --- | --- | --- | --- | --- |
 | F-blog | feature | Blog kiến thức đá — trang bài, danh sách `/blog` và sitemap (US-I1) | omni-web/features/F-blog.md | web:app/(marketing)/blog/[slug]/page.tsx |
+| F-faq-chatbot | feature | Hỏi AI: trả lời FAQ niềm tin, api `/pii/chat` (US-D2, PR 1/3) | omni-web/features/F-faq-chatbot.md | api:src/modules/pii/chat/chat.service.ts |

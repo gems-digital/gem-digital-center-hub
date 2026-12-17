@@ -13,7 +13,7 @@ phát biểu không nhắc UI, lý do / nguồn, chỗ hiện thực (`repo:path
   `web:docs/glossary.md`.
 
 Vùng: **CAT** catalog công khai · **FIL** lọc /collections · **SORT** thứ tự · **PRICE** giá · **CONTACT** lối
-liên hệ · **BLOG** kiến thức đá.
+liên hệ · **BLOG** kiến thức đá · **CHAT** hỏi AI.
 
 ## CAT — catalog công khai
 
@@ -89,3 +89,14 @@ Khoảng trống test: BR-PRICE-01 chỉ được giữ qua component, chưa có
 | BR-BLOG-05 | Danh sách và mọi bài đã xuất bản được khai báo cho máy tìm kiếm. | PRD cũ US-I1 AC3, US-E2 AC1; brief: crawler đọc được; US-I1 | `web:app/(marketing)/blog/[slug]/page.tsx:generateMetadata` · `web:app/sitemap.ts:sitemap` | `web:app/(marketing)/blog/[slug]/page.test.tsx › AC-I1-08: takes its title and description from the article` · `web:app/sitemap.test.ts › AC-I1-07: lists /blog and every published article, no draft` | `web@4068e72` |
 | BR-BLOG-06 | Bài chia sẻ lên mạng xã hội hiện tiêu đề, mô tả và ảnh của chính bài đó. | PRD cũ US-I2 AC4; US-I1 | `web:app/(marketing)/blog/[slug]/page.tsx:generateMetadata` | `web:app/(marketing)/blog/[slug]/page.test.tsx › AC-I1-09: shares with the article's own OpenGraph image, type and url` | `web@ddf11a4` |
 | BR-BLOG-07 | Ngày đăng, ngày cập nhật và tác giả khai báo cho máy tìm kiếm trùng với những gì khách thấy trên trang bài. | Google Search Central: publication-dates, structured-data/article; Q-I1-8; US-I1 | `web:components/seo/ArticleJsonLd.tsx:ArticleJsonLd` | `web:app/(marketing)/blog/[slug]/page.test.tsx › AC-I1-11: shows no updated line when the article was never updated` · `web:components/seo/ArticleJsonLd.test.tsx › AC-I1-13: describes the article with the dates and author shown on the page` · `web:components/seo/ArticleJsonLd.test.tsx › AC-I1-14: gives no later dateModified for an article never updated` | `web@65c7acc` |
+
+## CHAT — hỏi AI
+
+PR 1/3 của US-D2 (api `/pii/chat`); phần web (khung chat, trần 5 câu/khách BR-CHAT-04, link Messenger
+BR-CONTACT-06, không lưu nội dung nửa web BR-CHAT-05) chưa build, giữ `đề xuất` ở spec.
+
+| ID | Phát biểu | Lý do / nguồn | Hiện thực | Test giữ | Đối chiếu |
+|---|---|---|---|---|---|
+| BR-CHAT-01 | Bot chỉ trả lời các chủ đề có trong bộ câu trả lời đã duyệt (MSG-CHAT-FAQ); câu hỏi ngoài các chủ đề đó nhận MSG-CHAT-OUT-OF-SCOPE. | Story map Epic D "trả lời FAQ niềm tin"; PRD cũ US-D2; US-D2 | `api:src/modules/pii/chat/chat-prompt.ts:buildChatPrompt` · `api:src/modules/pii/chat/chat-reply.ts:toChatResponse` | `api:src/modules/pii/chat/chat-faq.spec.ts › AC-D2-02: the certification item never claims every piece has a certificate` · `api:src/modules/pii/chat/chat-prompt.spec.ts › AC-D2-01: gives the model every MSG-CHAT-FAQ item and nothing else` · `api:src/modules/pii/chat/chat-reply.spec.ts › AC-D2-03: maps an out-of-scope reply to kind out_of_scope without model text` · `api:src/modules/pii/chat/chat-reply.spec.ts › AC-D2-04: drops whatever the model wrote, a price included, when the reply is out of scope` | `api@d77fd68` |
+| BR-CHAT-02 | Bot không nêu cam kết nào ngoài các cam kết có trong MSG-CHAT-FAQ. | PRD cũ US-D2 AC1: cam kết nhất quán giữa Fanpage, chatbot và web; Q-D2-2; US-D2 | `api:src/modules/pii/chat/chat-prompt.ts:buildChatPrompt` | `api:src/modules/pii/chat/chat-prompt.spec.ts › AC-D2-05: forbids promises beyond MSG-CHAT-FAQ` · `api:test/chat.pii.e2e-spec.ts › AC-D2-06: answers out_of_scope when the model flags a discount question` | `api@d77fd68` |
+| BR-CHAT-06 | Khách muốn được liên hệ lại nhận MSG-CHAT-CALLBACK. | Q-D2-1; lead là US-C1, US-D3 (Q-D2-8); US-D2 | `api:src/modules/pii/chat/chat-reply.ts:toChatResponse` | `api:src/modules/pii/chat/chat-reply.spec.ts › AC-D2-09: maps a callback reply to kind callback without model text` | `api@d77fd68` |

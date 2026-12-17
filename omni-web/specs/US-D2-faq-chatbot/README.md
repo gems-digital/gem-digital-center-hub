@@ -54,14 +54,14 @@ Dùng lại: `web:components/funnel/ContactFloatingWidget.tsx`, `web:lib/config/
 ## Rules [B] [PO] [Dev]
 | ID | Phát biểu (1 câu, không nhắc UI) | Lý do / nguồn | Trạng thái |
 |---|---|---|---|
-| BR-CHAT-01 | Bot chỉ trả lời các chủ đề có trong bộ câu trả lời đã duyệt (MSG-CHAT-FAQ); câu hỏi ngoài các chủ đề đó nhận MSG-CHAT-OUT-OF-SCOPE. | Story map Epic D "trả lời FAQ niềm tin"; PRD cũ US-D2 | đề xuất |
-| BR-CHAT-02 | Bot không nêu cam kết nào ngoài các cam kết có trong MSG-CHAT-FAQ. | PRD cũ US-D2 AC1: cam kết nhất quán giữa Fanpage, chatbot và web; Q-D2-2 | đề xuất |
+| BR-CHAT-01 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
+| BR-CHAT-02 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
 | BR-CHAT-03 | Mọi phản hồi của bot, kể cả khi bot không trả lời được, đi kèm lối liên hệ người thật. | Story map Epic D "luôn có lối chuyển sang người thật"; `product/dod.md` "Không ngõ cụt" | đề xuất |
 | BR-CONTACT-02 | Áp vào nút Messenger nổi: vẫn là link chung không `ref`, kể cả khi khung Hỏi AI đang mở. | ADR-002 | có sẵn |
 | BR-CONTACT-06 | Lối liên hệ từ khung Hỏi AI mang `ref` = `hoi-ai`. | Nhân viên biết khách đến từ bot, như BR-CONTACT-05; Q-D2-5. Meta chỉ chuyển `ref` cho hội thoại mới | đề xuất |
 | BR-CHAT-04 | Mỗi khách hỏi tối đa 5 câu trong một ngày; quá thì nhận MSG-CHAT-LIMIT. | Mỗi câu hỏi tốn phí dịch vụ AI; ADR-001: trần chi phí thấp; Q-D2-4 (số tạm, cân đối lại theo chi phí) | đề xuất |
 | BR-CHAT-05 | Web và api không lưu nội dung khách gõ vào khung chat. | Brief: nội dung chat là dữ liệu cá nhân (Nghị định 13/2023); Q-D2-1 | đề xuất |
-| BR-CHAT-06 | Khách muốn được liên hệ lại nhận MSG-CHAT-CALLBACK. | Q-D2-1; lead là US-C1, US-D3 (Q-D2-8) | đề xuất |
+| BR-CHAT-06 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
 
 ## Ví dụ = Acceptance criteria [B] [PO] [Test] [Dev]
 | AC-ID | Rule | Bối cảnh | Đầu vào | Kết quả mong đợi |
@@ -85,7 +85,7 @@ Dùng lại: `web:components/funnel/ContactFloatingWidget.tsx`, `web:lib/config/
 | MSG-CHAT-NOTICE | Đừng gõ tên, số điện thoại vào đây. Câu hỏi được gửi tới dịch vụ AI để trả lời, OmniGem không lưu lại. (Phải khớp điều khoản dữ liệu của dịch vụ AI chọn ở Q-D2-6.) | đầu khung chat, trước ô nhập |
 | MSG-CHAT-INPUT | Hỏi về giấy kiểm định, đổi trả… | ô nhập |
 | MSG-CHAT-WAITING | OmniGem đang trả lời | trạng thái đang trả lời |
-| MSG-CHAT-FAQ | (1) Đá thật: Đá và ngọc OmniGem bán là đá tự nhiên. Bạn được xem hàng rồi mới trả tiền. · (2) Giấy kiểm định: Món nào có giấy kiểm định thì thẻ sản phẩm ghi "Có kiểm định". Món giá thấp thường không kèm giấy, vì phí kiểm định khoảng 200–300 nghìn đồng. · (3) Đổi trả: Đổi trong 7 ngày nếu lỗi từ nhà sản xuất. Bạn được kiểm tra hàng khi nhận rồi mới trả tiền. · (4) Bảo hành: Xâu lại dây và đánh bóng miễn phí trọn đời. | nguồn duy nhất bot dùng để trả lời |
+| MSG-CHAT-FAQ | đã ship → omni-web/features/F-faq-chatbot.md | nguồn duy nhất bot dùng để trả lời |
 | MSG-CHAT-OUT-OF-SCOPE | Mình chỉ trả lời được về đá thật, giấy kiểm định và đổi trả. Câu này bạn nhắn nhân viên OmniGem để được tư vấn nhé. | thay câu trả lời |
 | MSG-CHAT-ERROR | Trợ lý AI đang bận, chưa trả lời được. Bạn nhắn nhân viên OmniGem qua Messenger nhé. | thay câu trả lời |
 | MSG-CHAT-CALLBACK | Mình không lưu số điện thoại. Bạn nhắn OmniGem qua Messenger, nhân viên sẽ liên hệ lại với bạn. | thay câu trả lời |
