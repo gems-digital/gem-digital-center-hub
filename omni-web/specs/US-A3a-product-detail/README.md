@@ -34,6 +34,7 @@ Khách mở được trang của từng sản phẩm đang bán và đọc thôn
 - Nhóm nổi bật không đổi khi thêm route `:slug` (BR-CAT-03) → `api:test/products.public.e2e-spec.ts › never returns unpublished or non-featured products`
 - Loại đã ẩn thì SP không mang loại đó → `api:src/modules/content/catalog/products/products.mapper.spec.ts › hides the category of an unpublished collection`
 - Widget Messenger nổi vẫn mở hội thoại không kèm mã → `web:components/funnel/ContactFloatingWidget.test.tsx › opens a real Messenger thread instead of going nowhere`
+- Card không lộ cột nội bộ, kể cả `certificationRef` → `api:src/modules/content/catalog/products/products.mapper.spec.ts › toProductSummary › never leaks internal columns` (mã giấy chỉ ra ở DTO chi tiết mới, không thêm vào `toProductSummary`)
 - Địa chỉ `/products/*` không khớp hôm nay trả HTTP 404 thật: chưa có test, giữ bằng AC-A3a-02.
 - Sitemap giữ Home, /collections, /blog và mọi bài đã publish → `web:app/sitemap.test.ts › AC-I1-07: lists /blog and every published article, no draft`, `› lists each address once`, `› sets no lastModified, so the sitemap stays prerenderable` (entry sản phẩm cũng không đặt `lastModified`)
 - **Đổi có chủ đích**: `web:app/sitemap.test.ts › still lists /blog when no article is published` dùng `toEqual` khớp mảng chính xác; AC-A3a-10 thêm URL sản phẩm nên test này chuyển sang `arrayContaining`.
