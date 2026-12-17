@@ -88,6 +88,15 @@ Con khai báo cha: AC ghi BR; test ghi AC (`it("AC-B1-01: …")`); code ghi BR *
 (`// BR-CONTACT-01`); commit ghi trailer đủ ID (`Refs: US-B1, AC-B1-01, AC-B1-02`). Chiều ngược tra bằng
 `rg "AC-B1-\d{2}\b"` — luôn kèm `\d{2}\b`, vì `AC-A3` khớp cả `AC-A3a-…`. ID không tái sử dụng.
 
+## Ngôn ngữ
+
+- **Nghiệp vụ viết tiếng Việt có dấu**: spec, rule, AC, quyết định PO, `features/F-*`. Không bỏ dấu cho đỡ
+  token — "da", "đá", "dạ" thành một chữ.
+- **Định danh giữ nguyên, không dịch**: ID, `repo:path:symbol`, tên field, giá trị enum. Lần đầu một thuật ngữ
+  nghiệp vụ gặp code thì ghi kèm định danh: "mệnh (`menhTags`)". Bảng đối chiếu đầy đủ ở `glossary-web`.
+- **Mỗi file một ngôn ngữ, không giữ bản dịch song song** — hai bản là hai nguồn, sẽ lệch nhau.
+- Quy ước code và chỉ dẫn cho model (`AGENTS.md`, skill, agent) viết tiếng Anh.
+
 ## Sửa tài liệu
 
 - **Trước khi ship**: sửa thẳng tại chỗ qua PR hub có người approve, thêm một dòng Changelog. Không gạch xoá,

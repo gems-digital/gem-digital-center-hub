@@ -32,4 +32,4 @@
 
 ## verified-at
 
-<!-- Dạng <repo>@<sha> của commit đã đọc để viết tài liệu này, ví dụ omnigem-web@a1b2c3d -->
+<!-- Dạng web@<sha> · api@<sha> (chỉ repo mà tài liệu trích), sha đã đọc để viết tài liệu này, ví dụ web@a1b2c3d · api@0e3fa5f -->

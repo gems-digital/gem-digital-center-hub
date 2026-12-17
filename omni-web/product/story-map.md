@@ -15,7 +15,7 @@ Trạng thái: **đã ship** · **có spec** (nháp/chờ duyệt/đã duyệt) 
 |---|---|---|---|
 | US-A1 | Trang chủ: hero + sản phẩm nổi bật dẫn tới trang chi tiết | đã ship | web:app/(marketing)/page.tsx |
 | US-A2 | /collections: lọc theo danh mục, mệnh, ngân sách; sắp xếp; trạng thái rỗng có lối liên hệ | đã ship | web:app/(marketing)/collections |
-| US-A3a | Trang chi tiết đọc được: thông số, xuất xứ, chứng nhận, giá hoặc "liên hệ", SEO; slug sai → 404 có lối ra | có spec (nháp) | omni-web/specs/US-A3a-product-detail/ |
+| US-A3a | Trang chi tiết đọc được: thông số theo loại sản phẩm, chứng nhận, giá hoặc "liên hệ", SEO; slug sai → 404 có lối ra | có spec (nháp) | omni-web/specs/US-A3a-product-detail/ |
 | US-A3b | Gallery ảnh/video có zoom; khối hợp mệnh theo năm sinh (tính ở trình duyệt) | chưa làm | |
 | US-A3c | Lối liên hệ trên trang chi tiết, social proof, event analytics | chưa làm — **trùng US-B1**, xem Q-B1-1 | |
 | US-A4 | /brand-story: nguồn gốc, kiểm định lab, trang chứng nhận | chưa làm | |
@@ -33,9 +33,9 @@ Trạng thái: **đã ship** · **có spec** (nháp/chờ duyệt/đã duyệt) 
 |---|---|---|
 | C — Thu lead | US-C1 | Form tư vấn: tên, SĐT, ngày sinh, sản phẩm quan tâm → lưu vào CRM built-in |
 | H — Dữ liệu cá nhân (Nghị định 13/2023) | US-H1 · US-H2 · US-H3 | Trang chính sách quyền riêng tư · bản ghi đồng ý truy xuất được · kênh thực hiện quyền của chủ thể dữ liệu |
-| D — Chatbot | US-D1 · US-D2 · US-D3 | Tư vấn theo mệnh · trả lời FAQ niềm tin · luôn có lối chuyển sang người thật |
+| D — Chatbot | US-D1 · US-D2 (có spec (đã duyệt): omni-web/specs/US-D2-faq-chatbot/) · US-D3 | Tư vấn theo mệnh · trả lời FAQ niềm tin · luôn có lối chuyển sang người thật |
 | E — SEO | US-E1 · US-E2 | Dữ liệu có cấu trúc và metadata · nội dung blog cho SEO |
-| I — Blog | US-I1 · US-I2 · US-I3 · US-I4 | Danh sách bài · trang bài · phân loại, bài liên quan · nhân viên tự xuất bản |
+| I — Blog | US-I1 · US-I3 · US-I4 | Danh sách bài và trang bài (US-I2 gộp vào US-I1, ID không dùng lại) · phân loại, bài liên quan · nhân viên tự xuất bản |
 | F — Quản lý nội dung | US-F1 | Nhân viên quản lý catalog qua CMS |
 | G — Analytics | US-G1 | Đo phễu: xem trang → liên hệ → gửi lead |
 
