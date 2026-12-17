@@ -24,7 +24,7 @@ AC không vẽ: AC-D2-02 — cùng dạng Tra-loi, chỉ khác nội dung mục 
 | 4 | Ô nhập + nút gửi | ô câu hỏi viền `color-ink-soft`, nút gửi 48 px; khoá khi rỗng, đang chờ, hết lượt | component mới `AskAiPanel` | BR-CHAT-04, AC-D2-10 | MSG-CHAT-INPUT, MSG-CHAT-LIMIT-INPUT, MSG-CHAT-TOO-LONG |
 | 5 | Câu hỏi của khách | bong bóng phải, đúng chữ khách gõ (ví dụ lấy từ AC) | khách nhập | AC-D2-01, AC-D2-03, AC-D2-07 | — |
 | 6 | Câu trả lời | bong bóng bot; nội dung theo MSG-CHAT-FAQ; ba chấm khi đang chờ | api chat (model) | BR-CHAT-01, BR-CHAT-02, AC-D2-01, AC-D2-02 | MSG-CHAT-FAQ, MSG-CHAT-WAITING |
-| 7 | Lối Messenger dưới câu trả lời | link "Nhắn tin tư vấn" + icon Messenger, tab mới | `web:lib/config/facebook.ts:buildMessengerUrl` | BR-CHAT-03, BR-CONTACT-02, AC-D2-08 | — |
+| 7 | Lối Messenger dưới câu trả lời | link "Nhắn tin tư vấn" + icon Messenger, tab mới | `web:lib/config/facebook.ts:buildMessengerUrl` | BR-CHAT-03, BR-CONTACT-06, AC-D2-08 | — |
 | 8 | Phản hồi cố định | câu cố định + nút chính "Nhắn tin tư vấn" | MSG; link như R7 | BR-CHAT-01, BR-CHAT-03, BR-CHAT-04, BR-CHAT-06, AC-D2-03, AC-D2-07, AC-D2-09, AC-D2-10 | MSG-CHAT-OUT-OF-SCOPE, MSG-CHAT-CALLBACK, MSG-CHAT-ERROR, MSG-CHAT-LIMIT |
 | 9 | Khung nổi (từ 768 px) | rộng 400 px, cao min(640 px, 100dvh − 164 px), ngay trên widget; tin nhắn cuộn bên trong | component mới `AskAiPanel` | — | — |
 | 10 | Trang phía sau | trang đang xem, không đổi | `web:app/layout.tsx:RootLayout` | — | — |

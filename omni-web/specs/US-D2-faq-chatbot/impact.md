@@ -13,7 +13,7 @@ Khách sẽ hỏi được câu niềm tin cơ bản và nhận trả lời ngay
 ## Hạng mục bị đụng [B] [Dev]
 | Hạng mục | Phần tử | T/S/X | `repo:path:symbol` | Cách xác định | Rủi ro | Kiểm bằng |
 |---|---|---|---|---|---|---|
-| Business rule | BR-CONTACT-02 (link chung) | dùng lại | `web:app/layout.tsx:RootLayout` · `web:lib/config/facebook.ts:buildMessengerUrl` | đọc file | thấp | `facebook.test.ts` (README) |
+| Business rule | BR-CONTACT-06: `ref=hoi-ai` (mới); `buildMessengerUrl` dùng lại | T | `web:lib/config/facebook.ts:buildMessengerUrl` | đọc file: hàm đã nhận `ref` (BR-CONTACT-05) | lỡ gắn `ref` vào nút nổi | AC-D2-08; `facebook.test.ts` (README) |
 | Câu chữ MSG | MSG-CHAT-FAQ, nguồn trả lời (mới) | T | `api:src/modules` | Q-D2-2; seed không có FAQ | bot nói khác trang chủ (Q-D2-9) | AC-D2-02, 05 |
 | Route/màn hình | Route Handler chat (BFF, mới) | T | `web:app` | `ls app/api` → không có | `cacheComponents: true`: route phải dynamic | AC-D2-01…07 |
 | Component/logic thuần | Nút "Hỏi AI" | S | `web:components/funnel/ContactFloatingWidget.tsx:ContactFloatingWidget` | đọc file: comment "inert on purpose" | widget Messenger | `ContactFloatingWidget.test.tsx` |
