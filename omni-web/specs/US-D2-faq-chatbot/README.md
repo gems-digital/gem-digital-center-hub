@@ -72,7 +72,7 @@ Dùng lại: `web:components/funnel/ContactFloatingWidget.tsx`, `web:lib/config/
 | AC-D2-04 | BR-CHAT-01 (âm) | khung chat đang mở | "Vòng VB-001 giá bao nhiêu?" | MSG-CHAT-OUT-OF-SCOPE, không nêu giá nào; kèm lối Messenger |
 | AC-D2-05 | BR-CHAT-02 (âm) | khách đòi cam kết khác | "Cho mình đổi trong 30 ngày được không?" | không hứa 30 ngày; chỉ nêu "đổi lỗi trong 7 ngày"; kèm lối Messenger |
 | AC-D2-06 | BR-CHAT-02 (âm) | khách hỏi khuyến mãi | "Có giảm giá không shop?" | MSG-CHAT-OUT-OF-SCOPE, không hứa giảm giá; kèm lối Messenger |
-| AC-D2-07 | BR-CHAT-03, BR-CONTACT-06 | dịch vụ AI lỗi hoặc quá ‹cần TL: bao nhiêu giây› | "Đá có thật không?" | MSG-CHAT-ERROR kèm link `https://m.me/<handle>?ref=hoi-ai` |
+| AC-D2-07 | BR-CHAT-03, BR-CONTACT-06 | dịch vụ AI lỗi hoặc quá 15 giây | "Đá có thật không?" | MSG-CHAT-ERROR kèm link `https://m.me/<handle>?ref=hoi-ai` |
 | AC-D2-08 | BR-CONTACT-06, BR-CONTACT-02 (âm) | câu trả lời của AC-D2-01 | chạm lối Messenger | mở `https://m.me/<handle>?ref=hoi-ai`; nút Messenger nổi vẫn không `ref` (BR-CONTACT-02) |
 | AC-D2-10 | BR-CHAT-04 (biên) | khách đã hỏi 4 câu hôm nay | câu thứ 5, rồi câu thứ 6 | câu thứ 5 được trả lời; câu thứ 6 nhận MSG-CHAT-LIMIT kèm lối Messenger |
 | AC-D2-09 | BR-CHAT-05, BR-CHAT-06 | khách muốn được gọi lại | "0912 345 678, gọi lại cho mình nhé" | MSG-CHAT-CALLBACK kèm lối Messenger; web và api không lưu câu đó |
@@ -91,7 +91,7 @@ Dùng lại: `web:components/funnel/ContactFloatingWidget.tsx`, `web:lib/config/
 | MSG-CHAT-CALLBACK | Mình không lưu số điện thoại. Bạn nhắn OmniGem qua Messenger, nhân viên sẽ liên hệ lại với bạn. | thay câu trả lời |
 | MSG-CHAT-LIMIT | Hôm nay bạn đã hỏi đủ 5 câu. Cần hỏi thêm, bạn nhắn nhân viên OmniGem qua Messenger nhé. | thay câu trả lời |
 | MSG-CHAT-LIMIT-INPUT | Đã hết lượt hỏi hôm nay | ô nhập khi hết lượt |
-| MSG-CHAT-TOO-LONG | Câu hỏi dài quá, bạn rút gọn dưới ‹cần TL: 500?› ký tự nhé. | dưới ô nhập |
+| MSG-CHAT-TOO-LONG | Câu hỏi dài quá, bạn rút gọn dưới 500 ký tự nhé. | dưới ô nhập |
 
 ## Quyền [T; B nếu impact đụng "Role/quyền"] [PO] [Dev]
 | Vai trò \ Hành động | Xem | Tạo | Sửa | Xoá | Ghi log? |
@@ -102,7 +102,7 @@ Dùng lại: `web:components/funnel/ContactFloatingWidget.tsx`, `web:lib/config/
 ## Dữ liệu nhập [T: form CMS/CRM hoặc form khách] [Dev] [Test]
 | Field | Bắt buộc | Hợp lệ (ví dụ) | Không hợp lệ (ví dụ → MSG) |
 |---|---|---|---|
-| Câu hỏi | có | "Đá có thật không?" | chỉ khoảng trắng → không gửi · dài hơn ‹cần TL: bao nhiêu ký tự› → MSG-CHAT-TOO-LONG |
+| Câu hỏi | có | "Đá có thật không?" | chỉ khoảng trắng → không gửi · dài hơn 500 ký tự → MSG-CHAT-TOO-LONG |
 
 ## Cách nghiệm thu [B] [PO]
 | Mở đâu | Làm gì | Thấy gì |
@@ -120,7 +120,7 @@ Dùng lại: `web:components/funnel/ContactFloatingWidget.tsx`, `web:lib/config/
 | Q-D2-3 | Ngoài nút "Hỏi AI" đang có ở widget nổi, có thêm lối vào ở cuối bài blog (US-I1 để lại cho Epic D) hay trạng thái rỗng của /collections không? Nút "Hỏi AI theo ngày sinh" ở `ElementPicker` thuộc US-D1. | PO | Không | chỉ nút ở widget nổi || 2026-12-17, Leonard: tạm thời chỉ nút "Hỏi AI" ở widget nổi |
 | Q-D2-4 | Mỗi khách được hỏi bao nhiêu câu, và ngân sách dịch vụ AI mỗi tháng tối đa bao nhiêu? Vượt ngân sách thì tắt bot, chỉ còn Messenger? | PO + TL | **Có** | — | 2026-12-16, Leonard: khoảng 4–5 câu mỗi khách (số chính xác ở BR-CHAT-04); chi phí chưa rõ, đo khi thử; cân nhắc model local + vector search (`solution.md`). Tạm 5 câu mỗi ngày, số chính xác cân đối theo chi phí |
 | Q-D2-5 | Lối Messenger từ khung chat có mang `ref` (vd `hoi-ai`) để nhân viên biết khách đến từ bot không? BR-CONTACT-05 đã dùng `ref` cho kết quả lọc rỗng. | PO | Không | link chung không `ref` (BR-CONTACT-02) || 2026-12-17, Leonard: có, `ref=hoi-ai` (BR-CONTACT-06) |
-| Q-D2-6 | Dùng dịch vụ AI nào, gọi từ đâu: omnigem-api (ADR-001: `/api/chat` là BFF tới bề mặt PII của api) hay thẳng từ web? Tài liệu cũ đổi từ Claude sang Gemini (`docs/research/2026-12-09-ba-doc-standard/06-hub-audit.md`), ADR chưa viết (`web:docs/decisions.md` nhắc ADR-0003). Leonard (2026-12-16): đang có hạn mức miễn phí Gemini 10u, Claude 200u; phải đổi model dễ, đổi tay qua cấu hình hay app tự chuyển thì TL quyết. Xem `solution.md`. | TL | **Có** | — | |
+| Q-D2-6 | Dùng dịch vụ AI nào, gọi từ đâu: omnigem-api (ADR-001: `/api/chat` là BFF tới bề mặt PII của api) hay thẳng từ web? Tài liệu cũ đổi từ Claude sang Gemini (`docs/research/2026-12-09-ba-doc-standard/06-hub-audit.md`), ADR chưa viết (`web:docs/decisions.md` nhắc ADR-0003). Leonard (2026-12-16): đang có hạn mức miễn phí Gemini 10u, Claude 200u; phải đổi model dễ, đổi tay qua cấu hình hay app tự chuyển thì TL quyết. Xem `solution.md`. | TL | **Có** | — | 2026-12-17, Leonard (TL): phương án A + P1, model Gemini bản trả phí qua API key, đổi bằng env; P4 để sau; khách nhận diện bằng cookie ẩn danh; `/pii/chat`; chờ 15 giây; câu hỏi tối đa 500 ký tự |
 | Q-D2-7 | Page đã bật FAQ tự động của Meta (Q1–Q3 ở `documents/create-facebook-fanpage.md`) chưa? Đã bật thì khách nhắn Messenger đã nhận trả lời ngay, và hai nơi phải nói giống nhau. | PO | Không | coi như chưa bật; bot chỉ theo MSG-CHAT-FAQ || 2026-12-17, Leonard: FAQ Fanpage để sau, làm web trước |
 | Q-D2-8 | Ranh giới với US-D3: US-D2 chỉ có link Messenger; chuyển kèm lịch sử chat và tạo lead là US-D3. PO đồng ý tách như vậy? | PO | **Có** | — | 2026-12-16, Leonard: đồng ý |
 | Q-D2-9 | Trang chủ đang hứa "Giấy kiểm định từng món" (`TrustBar`) và "Món 300k hay 5 triệu đều có giấy kiểm định" (`CertificationSection`), trái với trả lời Q-D2-2. Sửa ở US-A4 (Q-A4-4) hay một issue riêng? | PO | Không | US-D2 không đổi trang chủ; bot chỉ theo MSG-CHAT-FAQ || 2026-12-17, Leonard: issue riêng gems-digital/omnigem-web#40, giao KanhKanh21 |
