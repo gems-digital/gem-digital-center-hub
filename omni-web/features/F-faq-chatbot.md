@@ -165,6 +165,10 @@ hồi của bot — US-D2 ship đủ cả ba PR.
   khách rút gọn câu thay vì gõ lại từ đầu (`decisions.md`, `[→ F]`).
 - Esc trên desktop chỉ trả focus về nút "Hỏi AI" khi focus trước đó đang ở trong khung: khách đã
   chuyển sang đọc trang giữ nguyên vị trí đang đọc (`decisions.md`, `[→ F]`).
+- MSG-CHAT-TOO-LONG dùng token màu mới `--color-danger` (`#b42318`, 6.6:1 trên trắng, 6.0:1 trên
+  `--color-bg`) thay vì `text-ink`: hệ thống thiết kế chưa có màu lỗi, TL (Leonard) quyết 2026-12-18 thêm
+  một token thay vì PO tự chọn màu ở review — trả lời câu `[→ ADR?]` còn mở của PR 3 (`decisions.md`,
+  `[→ F]`).
 
 ## Lệch so với dự định
 
@@ -208,7 +212,8 @@ hồi của bot — US-D2 ship đủ cả ba PR.
 - `web:components/funnel/ContactFloatingWidget.tsx:ContactFloatingWidget`
 - `web:lib/config/facebook.ts:buildContactUrls`
 - `web:app/layout.tsx:RootLayout`
+- `web:styles/tokens.css`
 
 ## verified-at
 
-web@1c7a365 · api@47cd203
+web@b154612 · api@47cd203
