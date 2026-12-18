@@ -23,7 +23,7 @@ code). Story có folder spec thì cột Tài liệu trỏ vào folder đó.
 | US-A3a | story | Trang chi tiết sản phẩm: thông tin, giá, SEO, 404 (có spec, đã duyệt) | omni-web/specs/US-A3a-product-detail/ | |
 | US-A3 | story | Chi tiết sản phẩm: 3b gallery + hợp mệnh, 3c liên hệ (chưa làm) | omni-web/product/story-map.md#epic-a--duyệt-và-khám-phá-sản-phẩm | |
 | US-A4 | story | Brand & Certification (chưa làm) | omni-web/product/story-map.md#epic-a--duyệt-và-khám-phá-sản-phẩm | |
-| US-D2 | story | Hỏi AI: trả lời FAQ niềm tin, luôn có lối Messenger (có spec, đã duyệt) | omni-web/specs/US-D2-faq-chatbot/ | |
+| US-D2 | story | Hỏi AI: trả lời FAQ niềm tin, luôn có lối Messenger (đã ship) | omni-web/specs/US-D2-faq-chatbot/ | web:components/funnel/AskAiPanel.tsx |
 | US-I1 | story | Blog: danh sách bài và trang bài (đã ship; gộp US-I2) | omni-web/specs/US-I1-blog/ | web:app/(marketing)/blog/[slug]/page.tsx |
 | ADR-001 | adr | Backend topology: một `omnigem-api` gộp + RBAC | omni-web/design/adr/ADR-001-backend-topology.md | |
 | ADR-002 | adr | Messenger-first & cấu hình động `SiteConfig` | omni-web/design/adr/ADR-002-contact-channel-and-dynamic-config.md | web:lib/config/facebook.ts |
@@ -40,3 +40,4 @@ code). Story có folder spec thì cột Tài liệu trỏ vào folder đó.
 | ID | Loại | Tiêu đề | Tài liệu | Code |
 | --- | --- | --- | --- | --- |
 | F-blog | feature | Blog kiến thức đá — trang bài, danh sách `/blog` và sitemap (US-I1) | omni-web/features/F-blog.md | web:app/(marketing)/blog/[slug]/page.tsx |
+| F-faq-chatbot | feature | Hỏi AI: trả lời FAQ niềm tin, api `/pii/chat` + web BFF `/api/chat` + khung chat web (US-D2, PR 3/3) | omni-web/features/F-faq-chatbot.md | web:components/funnel/AskAiPanel.tsx |
