@@ -2,9 +2,10 @@
 
 <!-- feature-id khớp phần "ID" trong INDEX.md -->
 
-PR 2/3 của US-D2. PR 1 (api) đã tả `/pii/chat`; PR này thêm web BFF `POST /api/chat` (trần 5
-câu/khách, giới hạn theo IP, chặn thân request quá lớn, tắt theo biến môi trường). Khung chat hiện
-trên trang, nút "Hỏi AI" và lối Messenger `ref=hoi-ai` — chưa làm, sẽ tới ở PR 3 (`ask-ai-panel`).
+PR 3/3 (`ask-ai-panel`) của US-D2. PR 1 (api) tả `/pii/chat`; PR 2 thêm web BFF `POST /api/chat`
+(trần 5 câu/khách, giới hạn theo IP, chặn thân request quá lớn, tắt theo biến môi trường). PR này
+thêm nút "Hỏi AI" ở widget nổi, khung chat `AskAiPanel` và lối Messenger `ref=hoi-ai` trên mọi phản
+hồi của bot — US-D2 ship đủ cả ba PR.
 
 ## Hành vi hiện tại
 
@@ -45,27 +46,48 @@ trên trang, nút "Hỏi AI" và lối Messenger `ref=hoi-ai` — chưa làm, s�
   đều quy về `kind: "error"` (502), không log câu hỏi hay nội dung lỗi.
 - Không nơi nào trong BFF ghi log câu hỏi hay câu trả lời (BR-CHAT-05, nửa web).
 
+### web UI `AskAiPanel` (PR 3, mới)
+
+- Nút "Hỏi AI" của widget nổi mở `AskAiPanel` chỉ khi chat bật theo môi trường (`chatEnabled`,
+  cả ba biến `OMNIGEM_API_URL`, `OMNIGEM_PII_TOKEN`, `CHAT_COOKIE_SECRET`); tắt thì nút giữ nguyên
+  dáng nhưng không làm gì (`ContactFloatingWidget`).
+- Dưới 768 px, khung chiếm toàn màn hình: `dialog` `aria-modal="true"`, focus bẫy trong khung, phần
+  còn lại của trang (kể cả widget nổi) mang `inert`. Từ 768 px, khung nổi 400×640 px (tối đa
+  `100dvh − 164px`) phía trên widget, không modal: Esc đóng được dù focus đang ở trang.
+  Đóng bằng X hoặc Esc trả focus về nút "Hỏi AI" khi focus trước đó ở trong khung.
+- Khung được portal vào `<body>`, mount một lần khi mở lần đầu rồi chỉ ẩn/hiện — hội thoại và
+  trạng thái hết lượt giữ nguyên suốt phiên xem trang.
+- Mọi phản hồi của bot (trả lời, ngoài phạm vi, lỗi, hết lượt, muốn gọi lại) đều kèm một lối
+  Messenger mang `ref=hoi-ai` (`buildContactUrls`, `CHAT_MESSENGER_REF`); nút Messenger nổi của
+  widget vẫn là link chung, không `ref` (BR-CONTACT-02).
+- Không ô nào của khung ghi log hay lưu nội dung khách gõ phía client; hội thoại chỉ tồn tại trong
+  state của component, mất khi tải lại trang (BR-CHAT-05, nửa web UI).
+
 ## Luật nghiệp vụ
 
-- BR-CHAT-01, BR-CHAT-02, BR-CHAT-04, BR-CHAT-06: xem `omni-web/system/business-rules.md` (vùng CHAT).
-  BR-CHAT-04 chuyển vào đó ở PR này.
+- BR-CHAT-01, BR-CHAT-02, BR-CHAT-03, BR-CHAT-04, BR-CHAT-05, BR-CHAT-06, BR-CONTACT-06: xem
+  `omni-web/system/business-rules.md` (vùng CHAT, CONTACT). BR-CHAT-03, BR-CHAT-05 và BR-CONTACT-06
+  chuyển vào đó ở PR này.
 - 429 của api là trần tổng `CHAT_DAILY_CAP` (mặc định 500), không gắn với khách cụ thể — khác hẳn 429
   của BFF, là trần 5 câu/khách/ngày (BR-CHAT-04).
 - `AI_TIMEOUT_MS` (api) mặc định 15000 ms; BFF chờ api 16000 ms.
-- BR-CHAT-03 (mọi phản hồi kèm lối Messenger) và BR-CONTACT-06 (`ref=hoi-ai`) chưa chuyển: PR này
-  không hiện UI nào, lối Messenger là panel của PR 3.
-- BR-CHAT-05 (web và api không lưu nội dung khách gõ): nửa api đã đúng từ PR 1; nửa web nay cũng đúng
-  (route và api-client không log gì) nhưng rule gộp cả hai vế nên vẫn giữ `đề xuất` tới khi panel
-  (PR 3) không còn chỗ nào log phía client.
 
 ## Thông điệp đang hiển thị
 
 | MSG-ID | câu chữ | ở đâu |
 |---|---|---|
 | MSG-CHAT-FAQ | (1) Đá thật: Đá và ngọc OmniGem bán là đá tự nhiên. Bạn được xem hàng rồi mới trả tiền. · (2) Giấy kiểm định: Món nào có giấy kiểm định thì thẻ sản phẩm ghi "Có kiểm định". Món giá thấp thường không kèm giấy, vì phí kiểm định khoảng 200–300 nghìn đồng. · (3) Đổi trả: Đổi trong 7 ngày nếu lỗi từ nhà sản xuất. Bạn được kiểm tra hàng khi nhận rồi mới trả tiền. · (4) Bảo hành: Xâu lại dây và đánh bóng miễn phí trọn đời. | nguồn duy nhất bot dùng để trả lời (`src/modules/pii/chat/chat-faq.ts:CHAT_FAQ`) |
-
-Các MSG khác của spec (MSG-CHAT-ENTRY, -WELCOME, -NOTICE, -INPUT, -WAITING, -OUT-OF-SCOPE, -ERROR,
--CALLBACK, -LIMIT, -LIMIT-INPUT, -TOO-LONG) là chữ hiển thị ở web, chưa build: giữ `đề xuất` ở spec.
+| MSG-CHAT-ENTRY | Hỏi AI | lối vào (widget nổi), tiêu đề khung chat |
+| MSG-CHAT-WELCOME | Chào bạn, mình là trợ lý AI của OmniGem. Mình trả lời nhanh các câu về đá thật, giấy kiểm định và đổi trả. Cần tư vấn chọn món, bạn nhắn nhân viên qua Messenger nhé. | bong bóng bot đầu tiên |
+| MSG-CHAT-NOTICE | Đừng gõ tên, số điện thoại vào đây. Câu hỏi được gửi tới dịch vụ AI để trả lời, OmniGem không lưu lại. | đầu khung chat, trước ô nhập — chữ hiển thị bỏ ghi chú trong ngoặc của spec, xem "Lệch so với dự định" |
+| MSG-CHAT-INPUT | Hỏi về giấy kiểm định, đổi trả… | placeholder ô nhập |
+| MSG-CHAT-WAITING | OmniGem đang trả lời | trạng thái đang chờ trả lời (`aria-live="polite"`) |
+| MSG-CHAT-OUT-OF-SCOPE | Mình chỉ trả lời được về đá thật, giấy kiểm định và đổi trả. Câu này bạn nhắn nhân viên OmniGem để được tư vấn nhé. | thay câu trả lời khi ngoài phạm vi |
+| MSG-CHAT-ERROR | Trợ lý AI đang bận, chưa trả lời được. Bạn nhắn nhân viên OmniGem qua Messenger nhé. | thay câu trả lời khi api lỗi/timeout |
+| MSG-CHAT-CALLBACK | Mình không lưu số điện thoại. Bạn nhắn OmniGem qua Messenger, nhân viên sẽ liên hệ lại với bạn. | thay câu trả lời khi khách muốn gọi lại |
+| MSG-CHAT-LIMIT | Hôm nay bạn đã hỏi đủ 5 câu. Cần hỏi thêm, bạn nhắn nhân viên OmniGem qua Messenger nhé. | thay câu trả lời khi hết lượt |
+| MSG-CHAT-LIMIT-INPUT | Đã hết lượt hỏi hôm nay | ô nhập khi hết lượt |
+| MSG-CHAT-TOO-LONG | Câu hỏi dài quá, bạn rút gọn dưới 500 ký tự nhé. | dưới ô nhập, `role="alert"` |
 
 ## Test giữ hành vi
 
@@ -90,6 +112,15 @@ Các MSG khác của spec (MSG-CHAT-ENTRY, -WELCOME, -NOTICE, -INPUT, -WAITING, 
 - `web:app/api/chat/route.test.ts › logs nothing, on success or failure` (BR-CHAT-05, nửa web)
 - `web:lib/chat/read-body.test.ts` (413 khi thân request vượt 4 KB trong lúc đọc)
 - `web:lib/chat/ip-limit.test.ts` (giới hạn theo IP, trần 10 000 IP theo dõi)
+- `web:components/funnel/AskAiPanel.test.tsx › AC-D2-07: shows MSG-CHAT-ERROR with a Messenger link carrying ref=hoi-ai`
+- `web:components/funnel/AskAiPanel.test.tsx › AC-D2-09: shows MSG-CHAT-CALLBACK with the Messenger button`
+- `web:components/funnel/ContactFloatingWidget.test.tsx › AC-D2-08: keeps the floating Messenger button without ref`
+- `web:lib/config/facebook.test.ts › CHAT_MESSENGER_REF › AC-D2-08: builds the chat Messenger link with ref=hoi-ai`
+- `web:lib/config/facebook.test.ts › buildContactUrls › AC-D2-08: gives the floating button the bare link and the chat its ref=hoi-ai link`
+- `api:test/chat.pii.e2e-spec.ts › AC-D2-07: answers 503 when the model fails or exceeds the timeout`
+- `api:src/modules/pii/chat/chat-reply.spec.ts › AC-D2-09: maps a callback reply to kind callback without model text`
+- `web:components/funnel/AskAiLauncher.test.tsx` (mở/đóng khung, focus về nút, `inert` dưới 768 px)
+- `web:components/funnel/ask-ai-chat.test.ts` (ánh xạ câu hỏi/trả lời, không ghi log)
 
 ## Vì sao
 
@@ -127,20 +158,23 @@ Các MSG khác của spec (MSG-CHAT-ENTRY, -WELCOME, -NOTICE, -INPUT, -WAITING, 
 - Giới hạn theo IP chỉ tin mục đầu tiên của `x-forwarded-for`, đúng khi phía trước là proxy ghi đè
   header (Vercel); review M1 ghi chú điều này ở `clientIp` và `.env.example` để không triển khai sai
   sau một load balancer khác (`decisions.md`, `[→ F]`).
+- `AskAiPanel` được portal vào `<body>`, mount một lần khi mở lần đầu rồi chỉ ẩn/hiện, không unmount:
+  phần còn lại của trang có thể làm `inert` khi khung là modal, và hội thoại cùng trạng thái hết
+  lượt giữ nguyên suốt phiên xem trang (`decisions.md`, `[→ F]`).
+- Sau một `too_long` từ server, câu hỏi rời khỏi nhật ký và quay lại ô nhập kèm MSG-CHAT-TOO-LONG:
+  khách rút gọn câu thay vì gõ lại từ đầu (`decisions.md`, `[→ F]`).
+- Esc trên desktop chỉ trả focus về nút "Hỏi AI" khi focus trước đó đang ở trong khung: khách đã
+  chuyển sang đọc trang giữ nguyên vị trí đang đọc (`decisions.md`, `[→ F]`).
 
 ## Lệch so với dự định
 
-- Spec AC-D2-07/BR-CHAT-03 nói "mọi phản hồi kèm lối Messenger" và BR-CONTACT-06 (`ref=hoi-ai`): BFF
-  hôm nay chỉ trả `{ kind: "error" }` (502), không có link Messenger nào — lối Messenger là nút của
-  panel, PR 3. BR-CHAT-03 và BR-CONTACT-06 vẫn giữ `đề xuất` ở spec dù spec-ship đánh dấu
-  "shippedHere" từ test web (quyết định phạm vi của Leonard: test AC-D2-07 ở PR này chỉ phủ
-  `{kind:"error"}` của BFF, không phủ lối Messenger thật trên UI).
-- Spec AC-D2-10/BR-CHAT-04 (5 câu/khách) nay đã đúng ở web BFF: BR-CHAT-04 chuyển vào
-  `business-rules.md` ở PR này. 429 của api vẫn là chuyện khác (`CHAT_DAILY_CAP`, trần tổng chi phí,
+- Spec AC-D2-10/BR-CHAT-04 (5 câu/khách) đã đúng ở web BFF từ PR 2: BR-CHAT-04 chuyển vào
+  `business-rules.md` ở PR đó. 429 của api vẫn là chuyện khác (`CHAT_DAILY_CAP`, trần tổng chi phí,
   đếm chung mọi khách) — không đổi so với PR 1.
-- Spec AC-D2-09/BR-CHAT-05 ("web và api không lưu nội dung"): nửa web nay cũng không log gì (route,
-  api-client, ip-limit — xem Test giữ hành vi), nhưng rule gộp chung cả web lẫn api và panel (PR 3)
-  là nơi khách thực sự gõ chữ; BR-CHAT-05 giữ `đề xuất` cho tới khi panel xong.
+- MSG-CHAT-NOTICE: spec ghi "Đừng gõ tên, số điện thoại vào đây. Câu hỏi được gửi tới dịch vụ AI để
+  trả lời, OmniGem không lưu lại. (Phải khớp điều khoản dữ liệu của dịch vụ AI chọn ở Q-D2-6.)";
+  code (`ask-ai-copy.ts`) bỏ câu trong ngoặc — đó là ghi chú cho đội chọn dịch vụ AI, không phải chữ
+  hiển thị cho khách, và các PNG đã duyệt không vẽ câu này (`decisions.md`, `[→ F]`).
 - `GEMINI_MODEL` cụ thể chưa chốt; bộ nhớ cap trong RAM (cả `CHAT_DAILY_CAP` của api lẫn giới hạn
   IP của BFF) chỉ đúng khi mỗi bên chạy một instance (đúng hiện nay) — nếu scale ngang, cả hai không
   còn là trần thật.
@@ -167,7 +201,14 @@ Các MSG khác của spec (MSG-CHAT-ENTRY, -WELCOME, -NOTICE, -INPUT, -WAITING, 
 - `web:lib/chat/question.ts:checkQuestion`
 - `web:lib/chat/api-client.ts:askApi`
 - `web:lib/config/env.ts:chatEnabled`
+- `web:components/funnel/AskAiPanel.tsx:AskAiPanel`
+- `web:components/funnel/AskAiLauncher.tsx:AskAiLauncher`
+- `web:components/funnel/ask-ai-chat.ts:askChat`
+- `web:components/funnel/ask-ai-copy.ts`
+- `web:components/funnel/ContactFloatingWidget.tsx:ContactFloatingWidget`
+- `web:lib/config/facebook.ts:buildContactUrls`
+- `web:app/layout.tsx:RootLayout`
 
 ## verified-at
 
-web@be89ffe · api@47cd203
+web@1c7a365 · api@47cd203

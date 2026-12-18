@@ -34,6 +34,7 @@ AC không vẽ: AC-D2-02 — cùng dạng Tra-loi, chỉ khác nội dung mục 
 | Component | Dùng | `repo:path:symbol` |
 |---|---|---|
 | AskAiPanel | mới | `web:components/funnel` |
+| AskAiLauncher | mới | `web:components/funnel/AskAiLauncher.tsx:AskAiLauncher` |
 | ContactFloatingWidget | sửa | `web:components/funnel/ContactFloatingWidget.tsx:ContactFloatingWidget` |
 | Button | dùng lại | `web:components/ui/Button` |
 | MessengerIcon | dùng lại | `web:components/icons/MessengerIcon.tsx:MessengerIcon` |

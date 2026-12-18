@@ -56,11 +56,11 @@ Dùng lại: `web:components/funnel/ContactFloatingWidget.tsx`, `web:lib/config/
 |---|---|---|---|
 | BR-CHAT-01 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
 | BR-CHAT-02 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
-| BR-CHAT-03 | Mọi phản hồi của bot, kể cả khi bot không trả lời được, đi kèm lối liên hệ người thật. | Story map Epic D "luôn có lối chuyển sang người thật"; `product/dod.md` "Không ngõ cụt" | đề xuất |
+| BR-CHAT-03 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
 | BR-CONTACT-02 | Áp vào nút Messenger nổi: vẫn là link chung không `ref`, kể cả khi khung Hỏi AI đang mở. | ADR-002 | có sẵn |
-| BR-CONTACT-06 | Lối liên hệ từ khung Hỏi AI mang `ref` = `hoi-ai`. | Nhân viên biết khách đến từ bot, như BR-CONTACT-05; Q-D2-5. Meta chỉ chuyển `ref` cho hội thoại mới | đề xuất |
+| BR-CONTACT-06 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
 | BR-CHAT-04 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
-| BR-CHAT-05 | Web và api không lưu nội dung khách gõ vào khung chat. | Brief: nội dung chat là dữ liệu cá nhân (Nghị định 13/2023); Q-D2-1 | đề xuất |
+| BR-CHAT-05 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
 | BR-CHAT-06 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
 
 ## Ví dụ = Acceptance criteria [B] [PO] [Test] [Dev]
@@ -80,18 +80,18 @@ Dùng lại: `web:components/funnel/ContactFloatingWidget.tsx`, `web:lib/config/
 ## Thông điệp [T: có chữ hiển thị] [PO]
 | MSG-ID | Câu chữ (PO duyệt) | Hiện ở đâu |
 |---|---|---|
-| MSG-CHAT-ENTRY | Hỏi AI | lối vào, tiêu đề khung chat |
-| MSG-CHAT-WELCOME | Chào bạn, mình là trợ lý AI của OmniGem. Mình trả lời nhanh các câu về đá thật, giấy kiểm định và đổi trả. Cần tư vấn chọn món, bạn nhắn nhân viên qua Messenger nhé. | đầu khung chat |
-| MSG-CHAT-NOTICE | Đừng gõ tên, số điện thoại vào đây. Câu hỏi được gửi tới dịch vụ AI để trả lời, OmniGem không lưu lại. (Phải khớp điều khoản dữ liệu của dịch vụ AI chọn ở Q-D2-6.) | đầu khung chat, trước ô nhập |
-| MSG-CHAT-INPUT | Hỏi về giấy kiểm định, đổi trả… | ô nhập |
-| MSG-CHAT-WAITING | OmniGem đang trả lời | trạng thái đang trả lời |
+| MSG-CHAT-ENTRY | đã ship → omni-web/features/F-faq-chatbot.md | lối vào, tiêu đề khung chat |
+| MSG-CHAT-WELCOME | đã ship → omni-web/features/F-faq-chatbot.md | đầu khung chat |
+| MSG-CHAT-NOTICE | đã ship → omni-web/features/F-faq-chatbot.md | đầu khung chat, trước ô nhập |
+| MSG-CHAT-INPUT | đã ship → omni-web/features/F-faq-chatbot.md | ô nhập |
+| MSG-CHAT-WAITING | đã ship → omni-web/features/F-faq-chatbot.md | trạng thái đang trả lời |
 | MSG-CHAT-FAQ | đã ship → omni-web/features/F-faq-chatbot.md | nguồn duy nhất bot dùng để trả lời |
-| MSG-CHAT-OUT-OF-SCOPE | Mình chỉ trả lời được về đá thật, giấy kiểm định và đổi trả. Câu này bạn nhắn nhân viên OmniGem để được tư vấn nhé. | thay câu trả lời |
-| MSG-CHAT-ERROR | Trợ lý AI đang bận, chưa trả lời được. Bạn nhắn nhân viên OmniGem qua Messenger nhé. | thay câu trả lời |
-| MSG-CHAT-CALLBACK | Mình không lưu số điện thoại. Bạn nhắn OmniGem qua Messenger, nhân viên sẽ liên hệ lại với bạn. | thay câu trả lời |
-| MSG-CHAT-LIMIT | Hôm nay bạn đã hỏi đủ 5 câu. Cần hỏi thêm, bạn nhắn nhân viên OmniGem qua Messenger nhé. | thay câu trả lời |
-| MSG-CHAT-LIMIT-INPUT | Đã hết lượt hỏi hôm nay | ô nhập khi hết lượt |
-| MSG-CHAT-TOO-LONG | Câu hỏi dài quá, bạn rút gọn dưới 500 ký tự nhé. | dưới ô nhập |
+| MSG-CHAT-OUT-OF-SCOPE | đã ship → omni-web/features/F-faq-chatbot.md | thay câu trả lời |
+| MSG-CHAT-ERROR | đã ship → omni-web/features/F-faq-chatbot.md | thay câu trả lời |
+| MSG-CHAT-CALLBACK | đã ship → omni-web/features/F-faq-chatbot.md | thay câu trả lời |
+| MSG-CHAT-LIMIT | đã ship → omni-web/features/F-faq-chatbot.md | thay câu trả lời |
+| MSG-CHAT-LIMIT-INPUT | đã ship → omni-web/features/F-faq-chatbot.md | ô nhập khi hết lượt |
+| MSG-CHAT-TOO-LONG | đã ship → omni-web/features/F-faq-chatbot.md | dưới ô nhập |
 
 ## Quyền [T; B nếu impact đụng "Role/quyền"] [PO] [Dev]
 | Vai trò \ Hành động | Xem | Tạo | Sửa | Xoá | Ghi log? |
