@@ -16,12 +16,12 @@ AC không vẽ: AC-H1-07, AC-H1-10 — lỗi lúc build hoặc khởi động, k
 |---|---|---|---|---|---|
 | R1 | Header | như mọi trang | `web:components/layout/Header.tsx` | — | — |
 | R2 | Breadcrumb | Trang chủ / Chính sách quyền riêng tư | `web:components/layout/Breadcrumb.tsx` | AC-H1-01 | MSG-PRIVACY-LINK |
-| R3 | H1, phiên bản | H1 = MSG-PRIVACY-LINK; mã phiên bản và ngày hiệu lực từ frontmatter | file chính sách (`solution.md` A); ‹cần PO: mã, ngày› | BR-PRIVACY-03, AC-H1-04 | MSG-PRIVACY-BODY |
+| R3 | H1, phiên bản | H1 = MSG-PRIVACY-LINK; mã phiên bản và ngày hiệu lực từ frontmatter | frontmatter file chính sách (`solution.md` A); điền khi release, dev hiện `[mã phiên bản]`, `[ngày hiệu lực]` | BR-PRIVACY-03, AC-H1-04 | MSG-PRIVACY-BODY |
 | R4 | Tóm tắt | 5 dòng đầu trang (báo cáo pháp lý 6a) | frontmatter `summary` của file chính sách | BR-PRIVACY-02 | MSG-PRIVACY-BODY |
 | R5 | Mục lục | 9 mục; hiện từ 3 mục như bài blog; nhãn "Nội dung bài" của component | `web:components/blog/ArticleBody.tsx` | — | — |
 | R6 | Nội dung | 9 mục theo khung README; "mục 1" là link tới heading mục 1 | thân file chính sách; `{{seller.*}}` thay bằng env trước `renderMarkdown` (`solution.md`) | BR-PRIVACY-02, 04; AC-H1-03, 05, 09 | MSG-PRIVACY-BODY |
 | R7 | Link footer | "Chính sách quyền riêng tư" trỏ trang thật | `web:components/layout/Footer.tsx:FOOTER_COLUMNS` | BR-PRIVACY-01, AC-H1-01 | MSG-PRIVACY-LINK |
-| R8 | Thông tin hộ kinh doanh | tên, MST, số, ngày, nơi cấp ĐKKD, địa chỉ, SĐT (`tel:`), email (`mailto:`); thay dải địa chỉ cuối footer; Hotline cột Kết nối cùng env SĐT | env (Q-H1-9); nhãn ‹cần PO› | BR-SELLER-01, AC-H1-08 | MSG-SELLER-INFO |
+| R8 | Thông tin hộ kinh doanh | tên, MST, số, ngày, nơi cấp ĐKKD, địa chỉ, SĐT (`tel:`), email (`mailto:`); thay dải địa chỉ cuối footer; Hotline cột Kết nối cùng env SĐT | cấu hình hộ kinh doanh (env, Q-H1-9), điền khi release; dev hiện `[Tên hộ kinh doanh]`…; nhãn: MSG-SELLER-INFO | BR-SELLER-01, AC-H1-08 | MSG-SELLER-INFO |
 | R9 | Widget nổi | chỉ nút Messenger khi cờ Hỏi AI tắt | `web:components/funnel/ContactFloatingWidget.tsx` (web#47) | BR-PRIVACY-05, AC-H1-06 | — |
 | R10 | Thông báo Hỏi AI | MSG-CHAT-NOTICE giữ nguyên trong `<p>`; link chính sách là phần tử riêng ngay dưới, mở tab mới | `web:components/funnel/ask-ai-copy.ts` | BR-PRIVACY-01, AC-H1-02 | MSG-CHAT-NOTICE, MSG-PRIVACY-LINK |
 

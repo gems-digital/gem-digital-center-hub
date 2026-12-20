@@ -78,7 +78,7 @@ MSG-CHAT-NOTICE khi Hỏi AI bật; khối thông tin hộ kinh doanh ở footer
 |---|---|---|
 | MSG-PRIVACY-LINK | Chính sách quyền riêng tư | footer (câu chữ đang có ở `Footer.tsx`), link trong khung chat |
 | MSG-PRIVACY-BODY | Khung dưới đây; câu chữ do chủ hộ duyệt (Q-H1-1) | trang chính sách |
-| MSG-SELLER-INFO | ‹cần PO: nhãn các dòng, gợi ý "Hộ kinh doanh · Mã số thuế · Giấy ĐKKD số … cấp ngày … tại … · Địa chỉ · Điện thoại · Email"›; giá trị đọc từ env | footer mọi trang; "Hotline" ở cột Kết nối đọc cùng env SĐT |
+| MSG-SELLER-INFO | ‹cần PO: nhãn các dòng, gợi ý "Hộ kinh doanh · Mã số thuế · Giấy ĐKKD số … cấp ngày … tại … · Địa chỉ · Điện thoại · Email"›; giá trị là cấu hình hộ kinh doanh (env), điền khi release, dev hiện chữ giữ chỗ `[…]` | footer mọi trang; "Hotline" ở cột Kết nối đọc cùng env SĐT |
 | MSG-CHAT-NOTICE | Giữ câu đã ship, thêm link MSG-PRIVACY-LINK; câu chữ theo Luật AI đổi ở bản bật Hỏi AI | đầu khung Hỏi AI (đã ship ở F-faq-chatbot) |
 
 ### Khung MSG-PRIVACY-BODY (bản đầu, Hỏi AI và form tắt)
@@ -116,7 +116,7 @@ Tóm tắt đầu trang lấy từ frontmatter (`summary`), không nằm trong t
 | Q-H1-2 | Chính sách mô tả dữ liệu web đang thu hay cả dữ liệu sắp thu? | PO | **Có** | — | 2026-12-19, Leonard: chỉ mô tả cái đang chạy (BR-PRIVACY-04) |
 | Q-H1-3 | Nội dung và phiên bản lưu ở đâu? Xem `solution.md`. | TL | **Có** | — | 2026-12-19, Leonard (TL): file markdown trước (phương án A) |
 | Q-H1-4 | URL trang và có vào sitemap không? | PO | Không | `/chinh-sach-quyen-rieng-tu`, có trong sitemap | 2026-12-19, Leonard: đồng ý `/chinh-sach-quyen-rieng-tu`, có trong sitemap |
-| Q-H1-5 | Bên kiểm soát dữ liệu là ai, khách liên hệ về dữ liệu qua đâu? | PO | **Có** | — | 2026-12-19, Leonard: hộ kinh doanh có cửa hàng; tên, địa chỉ, liên hệ đặt ở env, điền khi deploy (Q-H1-9) |
+| Q-H1-5 | Bên kiểm soát dữ liệu là ai, khách liên hệ về dữ liệu qua đâu? | PO | **Có** | — | 2026-12-19, Leonard: hộ kinh doanh có cửa hàng; tên, địa chỉ, liên hệ đặt ở env, điền khi deploy (Q-H1-9). 2026-12-20: toàn bộ thông tin hộ kinh doanh, mã phiên bản và ngày hiệu lực là cấu hình, điền khi release; dev không cần giá trị thật |
 | Q-H1-6 | Hồ sơ đánh giá tác động (DPIA) và hồ sơ chuyển dữ liệu ra nước ngoài (CTIA): ai làm, hạn nào? Báo cáo: hộ kinh doanh miễn DPIA; CTIA chưa rõ có được miễn, cho cả Gemini lẫn log ở Singapore (hub#34 câu 1). | PO | Không | ngoài US-H1; chờ hub#34; lập CTIA trước khi bật Hỏi AI | |
 | Q-H1-7 | Tắt Hỏi AI ở production tới khi có chính sách mô tả nó? | PO + TL | Không | cờ Hỏi AI tắt ở production | 2026-12-20, Leonard: Hỏi AI và form lead sau cờ, tắt ở production tới khi xong privacy (BR-PRIVACY-05) |
 | Q-H1-8 | Hosting chuyển sang Contabo: đặt ở vùng nào? Hay VPS đặt tại Việt Nam để không có luồng dữ liệu ra nước ngoài (báo cáo 6c, Luật ANM)? | TL | **Có** | — | 2026-12-20, Leonard: không dùng Vercel; Contabo đặt tại Singapore (web#48; câu CTIA ở hub#34) |
