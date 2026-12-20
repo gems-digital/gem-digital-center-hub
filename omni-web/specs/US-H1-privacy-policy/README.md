@@ -40,10 +40,9 @@ Khách đọc được, từ mọi trang, OmniGem thu gì, để làm gì, gửi
 - Footer chưa có test: link mới giữ bằng AC-H1-01.
 
 ## Màn hình [T: có UI] [PO] [Dev]
-Chưa có ảnh: trang chưa tồn tại; vẽ bằng `/omni-gem-sdlc:ui start US-H1`.
-Vị trí: trang mới `/chinh-sach-quyen-rieng-tu` (Q-H1-4), link từ footer mọi trang và từ MSG-CHAT-NOTICE khi Hỏi AI bật;
-khối thông tin hộ kinh doanh ở footer mọi trang (Q-H1-11).
-Dùng lại: `web:components/layout/Footer.tsx`, `web:components/funnel/ask-ai-copy.ts`
+![Trang chính sách, 390](ui/Main.png)
+Chi tiết: `ui.md` (canvas, 3 artboard). Trang mới `/chinh-sach-quyen-rieng-tu` (Q-H1-4), link từ footer mọi trang và từ
+MSG-CHAT-NOTICE khi Hỏi AI bật; khối thông tin hộ kinh doanh ở footer mọi trang (Q-H1-11).
 
 ## Rules [B] [PO] [Dev]
 | ID | Phát biểu (1 câu, không nhắc UI) | Lý do / nguồn | Trạng thái |
