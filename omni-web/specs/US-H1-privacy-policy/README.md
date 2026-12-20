@@ -5,20 +5,18 @@ Story map: `omni-web/product/story-map.md` (Epic H) · Ranh giới: bản ghi đ
 US-H3; đồng ý cho analytics là Epic G · Căn cứ và nghiên cứu pháp lý: `documents/phap-ly/bao-cao-bvdlcn-2026-12.md` (PR hub #33)
 
 ## Vấn đề [B] [PO]
-Đề xuất của người soạn; PO xác nhận hoặc sửa. Viết từ PRD cũ US-H1, ADR-002, ADR-003, báo cáo pháp lý và hiện trạng code.
+Viết từ PRD cũ US-H1, ADR-002, ADR-003, báo cáo pháp lý và hiện trạng code.
 Chị Hà chạm "Chính sách quyền riêng tư" ở footer và không có gì xảy ra: link là `#` (`web:components/layout/Footer.tsx`).
 Không trang nào nói web ghi gì về chị, ai giữ, và việc bấm "Nhắn tin" đưa chị (kèm tiêu chí lọc, BR-CONTACT-05) sang Meta (ADR-002).
 Hỏi AI (ADR-003) và form tư vấn (US-C1) gửi hoặc lưu dữ liệu cá nhân, nên chỉ bật ở production khi đã có bản chính sách
 mô tả chúng (BR-PRIVACY-05). US-H2, US-C1, US-D1 và US-D3 đều cần một bản chính sách có mã phiên bản để trỏ tới.
 
 ## Kết quả & cách đo [B] [PO]
-Đề xuất của người soạn; PO xác nhận hoặc sửa.
 Khách đọc được, từ mọi trang, OmniGem thu gì, để làm gì, gửi cho ai và liên hệ ai về dữ liệu của mình.
 Đo bằng: link chính sách không còn trỏ `#` (`rg 'Chính sách quyền riêng tư", href: "#"' components/layout/Footer.tsx` = 0) · production không gọi
 `/api/chat` được khi bản chính sách đang hiệu lực chưa mô tả Hỏi AI (AC-H1-06) · chủ hộ duyệt nội dung (Q-H1-1).
 
 ## Không làm [B] [PO]
-Đề xuất của người soạn; PO xác nhận hoặc sửa.
 - Không làm cờ bật, tắt Hỏi AI: web#47 (phải merge trước production). Không bật Hỏi AI ở production; bản chính sách mô tả
   Hỏi AI (Google Gemini) là phiên bản sau, cùng các điều kiện ở mục 7 báo cáo pháp lý, trừ hai chỗ đã chốt khác: chủ hộ
   duyệt thay luật sư (Q-H1-1), hosting Contabo thay Vercel (Q-H1-8).
@@ -41,7 +39,7 @@ Khách đọc được, từ mọi trang, OmniGem thu gì, để làm gì, gửi
 - Sitemap vẫn có /blog và mọi bài đã xuất bản, mỗi địa chỉ một lần → `web:app/sitemap.test.ts › sitemap › AC-I1-07: lists /blog and every published article, no draft`
   · `web:app/sitemap.test.ts › sitemap › lists each address once`
 - Trang 404 giữ các lối ra → `web:app/not-found.test.tsx › NotFound › points each CTA at the route it is meant to reach`
-- Không trang nào cuộn ngang ở 360–1440 px: `web:e2e/layout.spec.ts` (tên test sinh từ template literal, không trích được nguyên văn)
+- Không trang nào cuộn ngang ở 360–1440 px; trang mới thêm vào danh sách → `web:e2e/layout.spec.ts › does not scroll sideways at` (tên sinh theo trang và bề rộng)
 - Footer chưa có test: link mới giữ bằng AC-H1-01.
 
 ## Màn hình [T: có UI] [PO] [Dev]
