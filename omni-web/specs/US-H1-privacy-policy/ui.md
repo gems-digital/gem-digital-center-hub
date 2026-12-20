@@ -1,6 +1,6 @@
 # Giao diện — US-H1
 
-Canvas: https://claude.ai/artifact/SgD1MwVRfASVVDrViPRU6e · Phiên bản duyệt: chưa · DS: https://claude.ai/artifact/1iGXHV7ao483d38tivLYwn @ web:6968ac3
+Canvas: https://claude.ai/artifact/SgD1MwVRfASVVDrViPRU6e · Phiên bản duyệt: 1797782211-c448 · DS: https://claude.ai/artifact/1iGXHV7ao483d38tivLYwn @ web:6968ac3
 
 ## Trạng thái [B] [PO] [Dev] [Test]
 | Artboard | Viewport | Trạng thái | AC | Đích (route · dữ liệu) |

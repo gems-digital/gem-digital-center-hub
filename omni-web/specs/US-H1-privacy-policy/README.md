@@ -1,5 +1,5 @@
 # US-H1 — Đọc được OmniGem làm gì với thông tin của mình trước khi gửi
-Trạng thái: nháp
+Trạng thái: chờ duyệt
 Epic: H — Dữ liệu cá nhân · PO: chưa gán · Dev: chưa gán · Feature liên quan: `features/F-faq-chatbot.md`
 Story map: `omni-web/product/story-map.md` (Epic H) · Ranh giới: bản ghi đồng ý là US-H2; kênh xem, sửa, xoá dữ liệu là
 US-H3; đồng ý cho analytics là Epic G · Căn cứ và nghiên cứu pháp lý: `documents/phap-ly/bao-cao-bvdlcn-2026-12.md` (PR hub #33)
