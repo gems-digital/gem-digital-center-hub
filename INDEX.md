@@ -24,6 +24,7 @@ code). Story có folder spec thì cột Tài liệu trỏ vào folder đó.
 | US-A3 | story | Chi tiết sản phẩm: 3b gallery + hợp mệnh, 3c liên hệ (chưa làm) | omni-web/product/story-map.md#epic-a--duyệt-và-khám-phá-sản-phẩm | |
 | US-A4 | story | Brand & Certification (chưa làm) | omni-web/product/story-map.md#epic-a--duyệt-và-khám-phá-sản-phẩm | |
 | US-D2 | story | Hỏi AI: trả lời FAQ niềm tin, luôn có lối Messenger (đã ship) | omni-web/specs/US-D2-faq-chatbot/ | web:components/funnel/AskAiPanel.tsx |
+| US-H1 | story | Trang chính sách quyền riêng tư và thông tin hộ kinh doanh (có spec, nháp) | omni-web/specs/US-H1-privacy-policy/ | |
 | US-I1 | story | Blog: danh sách bài và trang bài (đã ship; gộp US-I2) | omni-web/specs/US-I1-blog/ | web:app/(marketing)/blog/[slug]/page.tsx |
 | ADR-001 | adr | Backend topology: một `omnigem-api` gộp + RBAC | omni-web/design/adr/ADR-001-backend-topology.md | |
 | ADR-002 | adr | Messenger-first & cấu hình động `SiteConfig` | omni-web/design/adr/ADR-002-contact-channel-and-dynamic-config.md | web:lib/config/facebook.ts |

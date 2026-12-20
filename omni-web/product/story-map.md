@@ -32,7 +32,7 @@ Trạng thái: **đã ship** · **có spec** (nháp/chờ duyệt/đã duyệt) 
 | Epic | Story | Mục tiêu |
 |---|---|---|
 | C — Thu lead | US-C1 | Form tư vấn: tên, SĐT, ngày sinh, sản phẩm quan tâm → lưu vào CRM built-in |
-| H — Dữ liệu cá nhân (Nghị định 13/2023) | US-H1 · US-H2 · US-H3 | Trang chính sách quyền riêng tư · bản ghi đồng ý truy xuất được · kênh thực hiện quyền của chủ thể dữ liệu |
+| H — Dữ liệu cá nhân (Nghị định 13/2023) | US-H1 (có spec (nháp): omni-web/specs/US-H1-privacy-policy/) · US-H2 · US-H3 | Trang chính sách quyền riêng tư · bản ghi đồng ý truy xuất được · kênh thực hiện quyền của chủ thể dữ liệu |
 | D — Chatbot | US-D1 · US-D2 (đã ship: omni-web/features/F-faq-chatbot.md) · US-D3 | Tư vấn theo mệnh · trả lời FAQ niềm tin · luôn có lối chuyển sang người thật |
 | E — SEO | US-E1 · US-E2 | Dữ liệu có cấu trúc và metadata · nội dung blog cho SEO |
 | I — Blog | US-I1 · US-I3 · US-I4 | Danh sách bài và trang bài (US-I2 gộp vào US-I1, ID không dùng lại) · phân loại, bài liên quan · nhân viên tự xuất bản |
