@@ -11,6 +11,9 @@ nào"? (Q-H1-3)
 | C — Viết thẳng câu chữ trong component TSX | Nhanh nhất | Không có mã phiên bản tách khỏi code; nội dung pháp lý lẫn vào markup; người không đọc code không duyệt được | loại |
 
 Chốt (Leonard, TL, 2026-12-19): A. Thông tin bên kiểm soát dữ liệu đọc từ env lúc deploy, không ghi trong file markdown (Q-H1-5).
+Cách ghép: frontmatter mang `version`, `effectiveDate`, `covers` (tính năng đã mô tả) và `summary` (R4, render bằng
+`PolicySummary`). Thân bài có chỗ giữ `{{seller.*}}`; server thay bằng env trước `renderMarkdown`, nên mục 1 vẫn là
+heading của thân bài và có trong mục lục của `ArticleBody`. Loader đọc một file riêng, không đi qua `content/blog`.
 
 Việc đã chốt là KHÔNG làm: không lưu gì về người đọc trang · không script bên thứ ba trên trang chính sách · không
 dịch sang tiếng Anh ở bản đầu.
@@ -23,7 +26,8 @@ dịch sang tiếng Anh ở bản đầu.
 | E — Cờ env riêng mỗi tính năng (`FEATURE_ASK_AI`, sau này `FEATURE_LEAD_FORM`), mặc định tắt; `chatEnabled` = cờ ∧ 3 env | Rõ ràng, đọc được trong cấu hình deploy; test được | Vẫn có thể bật khi chính sách chưa mô tả | chọn (Leonard 2026-12-20, web#47) |
 | F — Như E, cộng frontmatter chính sách liệt kê tính năng đã mô tả (`covers: [hoi-ai]`); build production lỗi nếu cờ bật mà bản hiệu lực không liệt kê | BR-PRIVACY-05 do máy giữ (AC-H1-07) | Thêm một kiểm tra lúc build; frontmatter phải giữ đúng | chọn cùng E (Leonard 2026-12-20); làm trong US-H1 vì cần file chính sách |
 
-Kiểm F đặt ở `web:lib/config/env.ts`, cùng chỗ đọc env, nên lỗi hiện cả khi build lẫn khi khởi động.
+Kiểm F chạy khi `DEPLOY_ENV=production` (web#48), trong `instrumentation.ts` `register()` để `next start` dừng, và gọi
+lại lúc build. Staging, CI và dev bỏ qua. `FEATURE_ASK_AI` phải cùng giá trị ở build và lúc chạy.
 
 ## Chuyển đổi / rollout [T]
 Phương án A: một PR web; ship cùng lúc trang và link footer, link trong khung chat (AC-H1-01, 02), để không có lúc link
