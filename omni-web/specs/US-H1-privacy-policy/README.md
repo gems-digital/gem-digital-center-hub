@@ -78,7 +78,7 @@ MSG-CHAT-NOTICE khi Hỏi AI bật; khối thông tin hộ kinh doanh ở footer
 |---|---|---|
 | MSG-PRIVACY-LINK | Chính sách quyền riêng tư | footer (câu chữ đang có ở `Footer.tsx`), link trong khung chat |
 | MSG-PRIVACY-BODY | Khung dưới đây; câu chữ do chủ hộ duyệt (Q-H1-1) | trang chính sách |
-| MSG-SELLER-INFO | ‹cần PO: nhãn các dòng, gợi ý "Hộ kinh doanh · Mã số thuế · Giấy ĐKKD số … cấp ngày … tại … · Địa chỉ · Điện thoại · Email"›; giá trị là cấu hình hộ kinh doanh (env), điền khi release, dev hiện chữ giữ chỗ `[…]` | footer mọi trang; "Hotline" ở cột Kết nối đọc cùng env SĐT |
+| MSG-SELLER-INFO | Nhãn: "Hộ kinh doanh" · "Mã số thuế" · "Giấy ĐKKD số … cấp ngày … tại …" · "Địa chỉ" · "Điện thoại" · "Email"; giá trị là cấu hình hộ kinh doanh (env), điền khi release, dev hiện chữ giữ chỗ `[…]` | footer mọi trang; "Hotline" ở cột Kết nối đọc cùng env SĐT |
 | MSG-CHAT-NOTICE | Giữ câu đã ship, thêm link MSG-PRIVACY-LINK; câu chữ theo Luật AI đổi ở bản bật Hỏi AI | đầu khung Hỏi AI (đã ship ở F-faq-chatbot) |
 
 ### Khung MSG-PRIVACY-BODY (bản đầu, Hỏi AI và form tắt)
