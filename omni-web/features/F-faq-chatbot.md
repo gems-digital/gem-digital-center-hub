@@ -7,6 +7,10 @@ PR 3/3 (`ask-ai-panel`) của US-D2. PR 1 (api) tả `/pii/chat`; PR 2 thêm web
 thêm nút "Hỏi AI" ở widget nổi, khung chat `AskAiPanel` và lối Messenger `ref=hoi-ai` trên mọi phản
 hồi của bot — US-D2 ship đủ cả ba PR.
 
+GH-47 (sau US-D2) thêm cờ môi trường `FEATURE_ASK_AI`: production giữ chat tắt cho tới khi
+`BR-PRIVACY-05`/US-H1 (chính sách riêng tư tả AI) ship, dù các biến `OMNIGEM_API_URL`,
+`OMNIGEM_PII_TOKEN`, `CHAT_COOKIE_SECRET` đã có sẵn cho US-C1.
+
 ## Hành vi hiện tại
 
 ### api (PR 1, không đổi ở PR này)
@@ -25,8 +29,12 @@ hồi của bot — US-D2 ship đủ cả ba PR.
 
 ### web BFF `POST /api/chat` (PR 2, mới)
 
-- Chat tắt theo môi trường: thiếu bất kỳ biến nào trong `OMNIGEM_API_URL`, `OMNIGEM_PII_TOKEN`,
-  `CHAT_COOKIE_SECRET` → mọi request vào `/api/chat` nhận 404, không đọc thân request.
+- Chat tắt theo môi trường: cần cờ `FEATURE_ASK_AI` đúng chuỗi `"true"` (giá trị khác, kể cả
+  `"TRUE"`/`"1"`/`"yes"`/rỗng, đều tính là tắt) **và** đủ cả ba biến `OMNIGEM_API_URL`,
+  `OMNIGEM_PII_TOKEN`, `CHAT_COOKIE_SECRET` — thiếu một trong bốn thì mọi request vào `/api/chat`
+  nhận 404, không đọc thân request, không đặt cookie quota. Cờ phải cùng giá trị ở lúc build và lúc
+  chạy: nút "Hỏi AI" nằm trong shell được prerender ở build time, còn `/api/chat` đọc cờ theo từng
+  request runtime.
 - Thứ tự kiểm tra là thứ tự chi phí: thân request quá 4 KB trong lúc đang đọc → 413 (`reason:
   "too_long"`), không đợi đọc hết rồi mới từ chối; câu hỏi rỗng hoặc trên 500 ký tự → 400
   (`reason: "empty"`/`"too_long"`); vượt giới hạn theo IP hoặc gọi api lỗi/timeout/trả sai định dạng
@@ -48,9 +56,12 @@ hồi của bot — US-D2 ship đủ cả ba PR.
 
 ### web UI `AskAiPanel` (PR 3, mới)
 
-- Nút "Hỏi AI" của widget nổi mở `AskAiPanel` chỉ khi chat bật theo môi trường (`chatEnabled`,
-  cả ba biến `OMNIGEM_API_URL`, `OMNIGEM_PII_TOKEN`, `CHAT_COOKIE_SECRET`); tắt thì nút giữ nguyên
-  dáng nhưng không làm gì (`ContactFloatingWidget`).
+- Nút "Hỏi AI" của widget nổi mở `AskAiPanel` chỉ khi chat bật theo môi trường (`chatEnabled`);
+  tắt thì nút **không được render** (`ContactFloatingWidget`) — khác với bản trước GH-47, nút khi
+  đó vẫn giữ dáng nhưng không bấm được. Chỉ còn nút Messenger ở widget nổi.
+- Nút "Chưa biết mệnh? Hỏi AI theo ngày sinh" của `ElementPicker` (trang chủ, md trở lên) cũng ẩn
+  hoàn toàn khi `chatEnabled` tắt, qua prop `askAiEnabled` trang chủ truyền vào; bật thì nút vẫn là
+  chỗ giữ chỗ không bấm được, chờ US-D1.
 - Dưới 768 px, khung chiếm toàn màn hình: `dialog` `aria-modal="true"`, focus bẫy trong khung, phần
   còn lại của trang (kể cả widget nổi) mang `inert`. Từ 768 px, khung nổi 400×640 px (tối đa
   `100dvh − 164px`) phía trên widget, không modal: Esc đóng được dù focus đang ở trang.
@@ -121,6 +132,10 @@ hồi của bot — US-D2 ship đủ cả ba PR.
 - `api:src/modules/pii/chat/chat-reply.spec.ts › AC-D2-09: maps a callback reply to kind callback without model text`
 - `web:components/funnel/AskAiLauncher.test.tsx` (mở/đóng khung, focus về nút, `inert` dưới 768 px)
 - `web:components/funnel/ask-ai-chat.test.ts` (ánh xạ câu hỏi/trả lời, không ghi log)
+- `web:lib/config/env.test.ts › chatEnabled › AC-H1-06: is off when the chat variables are all set but FEATURE_ASK_AI is not` (và `is off when FEATURE_ASK_AI is %j`, GH-47)
+- `web:components/funnel/ContactFloatingWidget.test.tsx › ContactFloatingWidget › AC-H1-06: renders no Hỏi AI button when the chat is off, only Messenger` (GH-47)
+- `web:components/home/ElementPicker.test.tsx › ElementPicker › AC-H1-06: renders no Hỏi AI button when the chat is off` (GH-47)
+- `web:app/api/chat/route.test.ts › POST /api/chat — switched off › AC-H1-06: sets no cookie when the chat is off` (GH-47)
 
 ## Vì sao
 
@@ -169,6 +184,10 @@ hồi của bot — US-D2 ship đủ cả ba PR.
   `--color-bg`) thay vì `text-ink`: hệ thống thiết kế chưa có màu lỗi, TL (Leonard) quyết 2026-12-18 thêm
   một token thay vì PO tự chọn màu ở review — trả lời câu `[→ ADR?]` còn mở của PR 3 (`decisions.md`,
   `[→ F]`).
+- `FEATURE_ASK_AI` (GH-47) là cờ riêng, tách khỏi ba biến bí mật của chat: `OMNIGEM_PII_TOKEN` và
+  các biến khác US-C1 cũng cần, nên một môi trường đã có đủ bí mật (ví dụ để chuẩn bị US-C1) vẫn có
+  thể giữ "Hỏi AI" tắt cho tới khi chính sách riêng tư mô tả AI (BR-PRIVACY-05, US-H1 giải pháp mục
+  E) (`decisions.md`, GH-47).
 
 ## Lệch so với dự định
 
@@ -182,6 +201,10 @@ hồi của bot — US-D2 ship đủ cả ba PR.
 - `GEMINI_MODEL` cụ thể chưa chốt; bộ nhớ cap trong RAM (cả `CHAT_DAILY_CAP` của api lẫn giới hạn
   IP của BFF) chỉ đúng khi mỗi bên chạy một instance (đúng hiện nay) — nếu scale ngang, cả hai không
   còn là trần thật.
+- Rollout US-D2 (`solution.md:80`, và dòng 28/52 cũ của tài liệu này) ghi nút "Hỏi AI" khi chat tắt
+  giữ nguyên dáng nhưng không bấm được, "để khớp canvas". GH-47 đổi thành ẩn hẳn nút (widget nổi và
+  `ElementPicker`) khi tắt: BR-PRIVACY-05/AC-H1-06 của US-H1 (đã duyệt) đòi production không có lối
+  vào AI nào cả — một nút chết vẫn là một lối vào, dù không làm gì (`decisions.md`, GH-47).
 
 ## Tham chiếu code
 
@@ -205,6 +228,8 @@ hồi của bot — US-D2 ship đủ cả ba PR.
 - `web:lib/chat/question.ts:checkQuestion`
 - `web:lib/chat/api-client.ts:askApi`
 - `web:lib/config/env.ts:chatEnabled`
+- `web:components/home/ElementPicker.tsx:ElementPicker`
+- `web:app/(marketing)/page.tsx:Home`
 - `web:components/funnel/AskAiPanel.tsx:AskAiPanel`
 - `web:components/funnel/AskAiLauncher.tsx:AskAiLauncher`
 - `web:components/funnel/ask-ai-chat.ts:askChat`
@@ -216,4 +241,4 @@ hồi của bot — US-D2 ship đủ cả ba PR.
 
 ## verified-at
 
-web@6968ac3 · api@47cd203
+web@6e2397a · api@fad9d35
