@@ -13,7 +13,7 @@ phát biểu không nhắc UI, lý do / nguồn, chỗ hiện thực (`repo:path
   `web:docs/glossary.md`.
 
 Vùng: **CAT** catalog công khai · **FIL** lọc /collections · **SORT** thứ tự · **PRICE** giá · **CONTACT** lối
-liên hệ · **BLOG** kiến thức đá · **CHAT** hỏi AI.
+liên hệ · **BLOG** kiến thức đá · **CHAT** hỏi AI · **SELLER** thông tin hộ kinh doanh.
 
 ## CAT — catalog công khai
 
@@ -103,3 +103,15 @@ US-D2 ship đủ ba PR (api `/pii/chat`, web BFF `/api/chat`, khung chat `AskAiP
 | BR-CHAT-04 | Mỗi khách hỏi tối đa 5 câu trong một ngày; quá thì nhận MSG-CHAT-LIMIT. | Mỗi câu hỏi tốn phí dịch vụ AI; ADR-001: trần chi phí thấp; Q-D2-4 (số tạm, cân đối lại theo chi phí); US-D2 | `web:lib/chat/quota.ts` · `web:app/api/chat/route.ts:POST` | `web:lib/chat/quota.test.ts › AC-D2-10: allows the fifth question of the day and refuses the sixth` · `web:app/api/chat/route.test.ts › AC-D2-10: answers kind limit on the sixth question without calling the api` | `web@be89ffe` |
 | BR-CHAT-05 | Web và api không lưu nội dung khách gõ vào khung chat. | Brief: nội dung chat là dữ liệu cá nhân (Nghị định 13/2023); Q-D2-1 | `web:components/funnel/AskAiPanel.tsx:AskAiPanel` · `api:src/modules/pii/chat/chat-reply.ts:toChatResponse` | `web:components/funnel/AskAiPanel.test.tsx › AC-D2-09: shows MSG-CHAT-CALLBACK with the Messenger button` · `api:src/modules/pii/chat/chat-reply.spec.ts › AC-D2-09: maps a callback reply to kind callback without model text` · `web:app/api/chat/route.test.ts › logs nothing, on success or failure` | `web@1c7a365` · `api@47cd203` |
 | BR-CHAT-06 | Khách muốn được liên hệ lại nhận MSG-CHAT-CALLBACK. | Q-D2-1; lead là US-C1, US-D3 (Q-D2-8); US-D2 | `api:src/modules/pii/chat/chat-reply.ts:toChatResponse` | `api:src/modules/pii/chat/chat-reply.spec.ts › AC-D2-09: maps a callback reply to kind callback without model text` | `api@d77fd68` |
+
+## SELLER — thông tin hộ kinh doanh
+
+| ID | Phát biểu | Lý do / nguồn | Hiện thực | Test giữ | Đối chiếu |
+|---|---|---|---|---|---|
+| BR-SELLER-01 | Mọi trang công khai tên, địa chỉ, mã số thuế, số, ngày và nơi cấp đăng ký kinh doanh, và cách liên hệ của hộ kinh doanh bán hàng. | Luật TMĐT 122/2025 Đ11; NĐ 248/2026 Đ4; Q-H1-11; US-H1 | `web:lib/config/seller.ts:sellerInfo` · `web:components/layout/Footer.tsx:Footer` · `web:lib/config/deploy-check.ts:deployConfigProblems` · `web:instrumentation.ts:register` | `web:components/layout/Footer.test.tsx › AC-H1-08: shows the household business name, tax id, registration, address, phone and email` · `web:instrumentation.test.ts › AC-H1-10: exits when production starts without the seller details` · `web:lib/config/deploy-check.test.ts › AC-H1-10: fails in production when a seller variable is missing, names it` · `web:lib/config/deploy-check.test.ts › AC-H1-10: fails when production starts a bundle built for staging` · `web:lib/config/env.test.ts › AC-H1-10: refuses to load in production when a seller variable is missing` | `web@6e196c1` |
+
+- Giá trị là cấu hình hộ kinh doanh qua env (`SELLER_NAME`, `SELLER_TAX_ID`, `SELLER_REG_NO`, `SELLER_REG_DATE`,
+  `SELLER_REG_PLACE`, `SELLER_ADDRESS`, `SELLER_PHONE`, `SELLER_EMAIL`), điền khi release; thiếu một biến thì hiện
+  chữ giữ chỗ `[…]` (`web:lib/config/seller.ts:SELLER_VARS`) ở `DEPLOY_ENV` khác `production`, và chặn build/start
+  khi `DEPLOY_ENV=production` (xem `omni-web/system/context.md`).
+- Trang chính sách quyền riêng tư nêu lại cùng khối này (BR-PRIVACY-02, `đề xuất`, chưa ship): `omni-web/specs/US-H1-privacy-policy/`.

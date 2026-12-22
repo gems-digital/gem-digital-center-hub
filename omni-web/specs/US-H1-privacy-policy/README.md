@@ -55,7 +55,7 @@ MSG-CHAT-NOTICE khi Hỏi AI bật; khối thông tin hộ kinh doanh ở footer
 | BR-PRIVACY-03 | Mỗi bản chính sách có mã phiên bản và ngày hiệu lực; biết được khách đã thấy bản nào (vế sau làm ở US-H2). | PRD cũ US-H2 AC1; ADR-001 `privacy_policy_version` | đề xuất |
 | BR-PRIVACY-04 | Chính sách chỉ mô tả dữ liệu OmniGem thu qua web và qua các lối web dẫn tới, đang chạy ở production lúc bản đó có hiệu lực. | Q-H1-2 | đề xuất |
 | BR-PRIVACY-05 | Một tính năng thu hoặc gửi đi dữ liệu cá nhân chỉ bật ở production khi bản chính sách mô tả nó đã có hiệu lực. | Leonard 2026-12-20 | đề xuất |
-| BR-SELLER-01 | Mọi trang công khai tên, địa chỉ, mã số thuế, số, ngày và nơi cấp đăng ký kinh doanh, và cách liên hệ của hộ kinh doanh bán hàng. | Luật TMĐT 122/2025 Đ11; NĐ 248/2026 Đ4; Q-H1-11 | đề xuất |
+| BR-SELLER-01 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
 
 ## Ví dụ = Acceptance criteria [B] [PO] [Test] [Dev]
 | AC-ID | Rule | Bối cảnh | Đầu vào | Kết quả mong đợi |
