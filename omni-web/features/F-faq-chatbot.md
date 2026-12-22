@@ -90,7 +90,7 @@ GH-47 (sau US-D2) thêm cờ môi trường `FEATURE_ASK_AI`: production giữ c
 | MSG-CHAT-FAQ | (1) Đá thật: Đá và ngọc OmniGem bán là đá tự nhiên. Bạn được xem hàng rồi mới trả tiền. · (2) Giấy kiểm định: Món nào có giấy kiểm định thì thẻ sản phẩm ghi "Có kiểm định". Món giá thấp thường không kèm giấy, vì phí kiểm định khoảng 200–300 nghìn đồng. · (3) Đổi trả: Đổi trong 7 ngày nếu lỗi từ nhà sản xuất. Bạn được kiểm tra hàng khi nhận rồi mới trả tiền. · (4) Bảo hành: Xâu lại dây và đánh bóng miễn phí trọn đời. | nguồn duy nhất bot dùng để trả lời (`src/modules/pii/chat/chat-faq.ts:CHAT_FAQ`) |
 | MSG-CHAT-ENTRY | Hỏi AI | lối vào (widget nổi), tiêu đề khung chat |
 | MSG-CHAT-WELCOME | Chào bạn, mình là trợ lý AI của OmniGem. Mình trả lời nhanh các câu về đá thật, giấy kiểm định và đổi trả. Cần tư vấn chọn món, bạn nhắn nhân viên qua Messenger nhé. | bong bóng bot đầu tiên |
-| MSG-CHAT-NOTICE | Đừng gõ tên, số điện thoại vào đây. Câu hỏi được gửi tới dịch vụ AI để trả lời, OmniGem không lưu lại. | đầu khung chat, trước ô nhập — chữ hiển thị bỏ ghi chú trong ngoặc của spec, xem "Lệch so với dự định" |
+| MSG-CHAT-NOTICE | Đừng gõ tên, số điện thoại vào đây. Câu hỏi được gửi tới dịch vụ AI để trả lời, OmniGem không lưu lại. | đầu khung chat, trước ô nhập — chữ hiển thị bỏ ghi chú trong ngoặc của spec, xem "Lệch so với dự định"; ngay dưới câu này (US-H1 PR 2) là link riêng MSG-PRIVACY-LINK tới `/chinh-sach-quyen-rieng-tu`, mở tab mới, không đổi câu chữ của MSG-CHAT-NOTICE (xem `omni-web/features/F-privacy.md`) |
 | MSG-CHAT-INPUT | Hỏi về giấy kiểm định, đổi trả… | placeholder ô nhập |
 | MSG-CHAT-WAITING | OmniGem đang trả lời | trạng thái đang chờ trả lời (`aria-live="polite"`) |
 | MSG-CHAT-OUT-OF-SCOPE | Mình chỉ trả lời được về đá thật, giấy kiểm định và đổi trả. Câu này bạn nhắn nhân viên OmniGem để được tư vấn nhé. | thay câu trả lời khi ngoài phạm vi |
@@ -188,6 +188,14 @@ GH-47 (sau US-D2) thêm cờ môi trường `FEATURE_ASK_AI`: production giữ c
   các biến khác US-C1 cũng cần, nên một môi trường đã có đủ bí mật (ví dụ để chuẩn bị US-C1) vẫn có
   thể giữ "Hỏi AI" tắt cho tới khi chính sách riêng tư mô tả AI (BR-PRIVACY-05, US-H1 giải pháp mục
   E) (`decisions.md`, GH-47).
+- Quy tắc "Hỏi AI có bật hay không" (cờ + 3 biến chat) chuyển vào một hàm thuần dùng chung
+  `web:lib/config/chat-flag.ts:chatEnabledFrom` (US-H1 PR 2): `env.ts` (giá trị đã parse) và
+  `instrumentation.ts`/`deploy-check.ts` (đọc `process.env` thô lúc `next start`) phải đồng ý cùng
+  một quy tắc, không lệch nhau giữa hai nơi gọi.
+- BR-PRIVACY-05 (production chỉ bật một tính năng thu dữ liệu khi chính sách đã mô tả nó có hiệu
+  lực) giờ được máy kiểm ở cả `next build` và `next start`
+  (`web:lib/config/deploy-check.ts:deployConfigProblems`, US-H1 PR 2, xem
+  `omni-web/features/F-privacy.md`), không chỉ dựa vào cờ `FEATURE_ASK_AI` như bản GH-47 trước đó.
 
 ## Lệch so với dự định
 
@@ -228,6 +236,8 @@ GH-47 (sau US-D2) thêm cờ môi trường `FEATURE_ASK_AI`: production giữ c
 - `web:lib/chat/question.ts:checkQuestion`
 - `web:lib/chat/api-client.ts:askApi`
 - `web:lib/config/env.ts:chatEnabled`
+- `web:lib/config/chat-flag.ts:chatEnabledFrom`
+- `web:lib/config/deploy-check.ts:deployConfigProblems`
 - `web:components/home/ElementPicker.tsx:ElementPicker`
 - `web:app/(marketing)/page.tsx:Home`
 - `web:components/funnel/AskAiPanel.tsx:AskAiPanel`
@@ -241,4 +251,4 @@ GH-47 (sau US-D2) thêm cờ môi trường `FEATURE_ASK_AI`: production giữ c
 
 ## verified-at
 
-web@6e2397a · api@fad9d35
+web@efb2791 · api@fad9d35

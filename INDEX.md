@@ -42,3 +42,4 @@ code). Story có folder spec thì cột Tài liệu trỏ vào folder đó.
 | --- | --- | --- | --- | --- |
 | F-blog | feature | Blog kiến thức đá — trang bài, danh sách `/blog` và sitemap (US-I1) | omni-web/features/F-blog.md | web:app/(marketing)/blog/[slug]/page.tsx |
 | F-faq-chatbot | feature | Hỏi AI: trả lời FAQ niềm tin, api `/pii/chat` + web BFF `/api/chat` + khung chat web (US-D2, PR 3/3) | omni-web/features/F-faq-chatbot.md | web:components/funnel/AskAiPanel.tsx |
+| F-privacy | feature | Chính sách quyền riêng tư & thông tin hộ kinh doanh, kiểm phát hành production (US-H1) | omni-web/features/F-privacy.md | web:app/(marketing)/chinh-sach-quyen-rieng-tu/page.tsx |

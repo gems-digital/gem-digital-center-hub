@@ -13,7 +13,8 @@ phát biểu không nhắc UI, lý do / nguồn, chỗ hiện thực (`repo:path
   `web:docs/glossary.md`.
 
 Vùng: **CAT** catalog công khai · **FIL** lọc /collections · **SORT** thứ tự · **PRICE** giá · **CONTACT** lối
-liên hệ · **BLOG** kiến thức đá · **CHAT** hỏi AI · **SELLER** thông tin hộ kinh doanh.
+liên hệ · **BLOG** kiến thức đá · **CHAT** hỏi AI · **SELLER** thông tin hộ kinh doanh · **PRIVACY** chính sách
+quyền riêng tư.
 
 ## CAT — catalog công khai
 
@@ -114,4 +115,22 @@ US-D2 ship đủ ba PR (api `/pii/chat`, web BFF `/api/chat`, khung chat `AskAiP
   `SELLER_REG_PLACE`, `SELLER_ADDRESS`, `SELLER_PHONE`, `SELLER_EMAIL`), điền khi release; thiếu một biến thì hiện
   chữ giữ chỗ `[…]` (`web:lib/config/seller.ts:SELLER_VARS`) ở `DEPLOY_ENV` khác `production`, và chặn build/start
   khi `DEPLOY_ENV=production` (xem `omni-web/system/context.md`).
-- Trang chính sách quyền riêng tư nêu lại cùng khối này (BR-PRIVACY-02, `đề xuất`, chưa ship): `omni-web/specs/US-H1-privacy-policy/`.
+- Trang chính sách quyền riêng tư nêu lại cùng khối này ở mục 1, xem BR-PRIVACY-02 (vùng PRIVACY, đã ship).
+
+## PRIVACY — chính sách quyền riêng tư
+
+| ID | Phát biểu | Lý do / nguồn | Hiện thực | Test giữ | Đối chiếu |
+|---|---|---|---|---|---|
+| BR-PRIVACY-01 | Chính sách quyền riêng tư công khai, mở được từ mọi trang và từ mọi nơi thu hoặc gửi đi dữ liệu cá nhân. | PRD cũ US-H1 AC1; Luật 91/2025 Đ9 k2; US-H1 | `web:components/layout/Footer.tsx:Footer` · `web:components/funnel/AskAiPanel.tsx:AskAiPanel` | `web:components/layout/Footer.test.tsx › AC-H1-01: links Chính sách quyền riêng tư to /chinh-sach-quyen-rieng-tu` · `web:components/funnel/AskAiPanel.test.tsx › AC-H1-02: links the privacy policy under the data notice, in a new tab` | `web@efb2791` |
+| BR-PRIVACY-02 | Chính sách nêu dữ liệu nào được thu, để làm gì, bên nào nhận, giữ bao lâu, liên hệ ai, và việc xử lý diễn ra ngoài Việt Nam nếu có. | PRD cũ US-H1 AC2; NĐ 356/2025; báo cáo pháp lý mục 3; US-H1 | `web:lib/content/legal/policy.ts:readPrivacyPolicy` · `web:app/(marketing)/chinh-sach-quyen-rieng-tu/page.tsx:PrivacyPolicyPage` | `web:lib/content/legal/policy.test.ts › AC-H1-03: names Contabo in Singapore, Meta, the filter criteria and the 30-day Messenger retention` · `web:app/(marketing)/chinh-sach-quyen-rieng-tu/page.test.tsx › AC-H1-09: sections 1, 5, 6 and 7 carry the seller details, retention and the 2-working-day reply` | `web@efb2791` |
+| BR-PRIVACY-03 | Mỗi bản chính sách có mã phiên bản và ngày hiệu lực; biết được khách đã thấy bản nào (vế sau làm ở US-H2). | PRD cũ US-H2 AC1; ADR-001 `privacy_policy_version`; US-H1 | `web:lib/content/legal/policy.ts:toPrivacyPolicy` · `web:app/(marketing)/chinh-sach-quyen-rieng-tu/page.tsx:PrivacyPolicyPage` | `web:app/(marketing)/chinh-sach-quyen-rieng-tu/page.test.tsx › AC-H1-04: shows the version and the effective date` | `web@efb2791` |
+| BR-PRIVACY-04 | Chính sách chỉ mô tả dữ liệu OmniGem thu qua web và qua các lối web dẫn tới, đang chạy ở production lúc bản đó có hiệu lực. | Q-H1-2; US-H1 | `web:lib/content/legal/policy.ts:readPrivacyPolicy` | `web:lib/content/legal/policy.test.ts › AC-H1-05: describes no Hỏi AI, Google, omnigem_chat cookie or name, phone, birth date input` | `web@efb2791` |
+| BR-PRIVACY-05 | Một tính năng thu hoặc gửi đi dữ liệu cá nhân chỉ bật ở production khi bản chính sách mô tả nó đã có hiệu lực. | Leonard 2026-12-20; US-H1 | `web:lib/config/deploy-check.ts:deployConfigProblems` · `web:lib/config/chat-flag.ts:chatEnabledFrom` | `web:lib/config/deploy-check.test.ts › AC-H1-07: fails in production when the chat is on and the policy does not cover hoi-ai` · `web:lib/config/env.test.ts › AC-H1-06: is off when the chat variables are all set but FEATURE_ASK_AI is not` · `web:components/funnel/ContactFloatingWidget.test.tsx › AC-H1-06: renders no Hỏi AI button when the chat is off, only Messenger` · `web:components/home/ElementPicker.test.tsx › AC-H1-06: renders no Hỏi AI button when the chat is off` · `web:app/api/chat/route.test.ts › AC-H1-06: sets no cookie when the chat is off` | `web@efb2791` |
+
+- Mã phiên bản và ngày hiệu lực sống trong frontmatter của `content/legal/chinh-sach-quyen-rieng-tu.md`, để trống
+  (`""`) tới khi chủ hộ duyệt câu chữ và điền lúc release (Q-H1-5); `next.config.ts` đọc frontmatter lúc build/dev
+  và đóng băng `BUILD_POLICY_VERSION`/`_EFFECTIVE_DATE`/`_COVERS` vào bundle để `next start` kiểm đúng bản đang
+  phục vụ (`web:lib/content/legal/policy-meta.ts:policyMetaFrom`).
+- `DEPLOY_ENV=production` chặn build/start khi chính sách thiếu phiên bản hoặc ngày hiệu lực, và khi Hỏi AI bật
+  (`FEATURE_ASK_AI` + 3 biến chat, `web:lib/config/chat-flag.ts:chatEnabledFrom`) mà `covers` chưa có `"hoi-ai"`;
+  `next start` còn chặn khi Hỏi AI bật và ngày hiệu lực sau ngày hôm nay (giờ Việt Nam).
