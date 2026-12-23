@@ -50,12 +50,12 @@ MSG-CHAT-NOTICE khi Hỏi AI bật; khối thông tin hộ kinh doanh ở footer
 ## Rules [B] [PO] [Dev]
 | ID | Phát biểu (1 câu, không nhắc UI) | Lý do / nguồn | Trạng thái |
 |---|---|---|---|
-| BR-PRIVACY-01 | Chính sách quyền riêng tư công khai, mở được từ mọi trang và từ mọi nơi thu hoặc gửi đi dữ liệu cá nhân. | PRD cũ US-H1 AC1; Luật 91/2025 Đ9 k2 | đề xuất |
-| BR-PRIVACY-02 | Chính sách nêu dữ liệu nào được thu, để làm gì, bên nào nhận, giữ bao lâu, liên hệ ai, và việc xử lý diễn ra ngoài Việt Nam nếu có. | PRD cũ US-H1 AC2; NĐ 356/2025; báo cáo pháp lý mục 3 | đề xuất |
-| BR-PRIVACY-03 | Mỗi bản chính sách có mã phiên bản và ngày hiệu lực; biết được khách đã thấy bản nào (vế sau làm ở US-H2). | PRD cũ US-H2 AC1; ADR-001 `privacy_policy_version` | đề xuất |
-| BR-PRIVACY-04 | Chính sách chỉ mô tả dữ liệu OmniGem thu qua web và qua các lối web dẫn tới, đang chạy ở production lúc bản đó có hiệu lực. | Q-H1-2 | đề xuất |
-| BR-PRIVACY-05 | Một tính năng thu hoặc gửi đi dữ liệu cá nhân chỉ bật ở production khi bản chính sách mô tả nó đã có hiệu lực. | Leonard 2026-12-20 | đề xuất |
-| BR-SELLER-01 | Mọi trang công khai tên, địa chỉ, mã số thuế, số, ngày và nơi cấp đăng ký kinh doanh, và cách liên hệ của hộ kinh doanh bán hàng. | Luật TMĐT 122/2025 Đ11; NĐ 248/2026 Đ4; Q-H1-11 | đề xuất |
+| BR-PRIVACY-01 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
+| BR-PRIVACY-02 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
+| BR-PRIVACY-03 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
+| BR-PRIVACY-04 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
+| BR-PRIVACY-05 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
+| BR-SELLER-01 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
 
 ## Ví dụ = Acceptance criteria [B] [PO] [Test] [Dev]
 | AC-ID | Rule | Bối cảnh | Đầu vào | Kết quả mong đợi |
@@ -74,9 +74,9 @@ MSG-CHAT-NOTICE khi Hỏi AI bật; khối thông tin hộ kinh doanh ở footer
 ## Thông điệp [T: có chữ hiển thị] [PO]
 | MSG-ID | Câu chữ (PO duyệt) | Hiện ở đâu |
 |---|---|---|
-| MSG-PRIVACY-LINK | Chính sách quyền riêng tư | footer (câu chữ đang có ở `Footer.tsx`), link trong khung chat |
-| MSG-PRIVACY-BODY | Khung dưới đây; câu chữ do chủ hộ duyệt (Q-H1-1) | trang chính sách |
-| MSG-SELLER-INFO | Nhãn: "Hộ kinh doanh" · "Mã số thuế" · "Giấy ĐKKD số … cấp ngày … tại …" · "Địa chỉ" · "Điện thoại" · "Email"; giá trị là cấu hình hộ kinh doanh (env), điền khi release, dev hiện chữ giữ chỗ `[…]` | footer mọi trang; "Hotline" ở cột Kết nối đọc cùng env SĐT |
+| MSG-PRIVACY-LINK | đã ship → omni-web/features/F-privacy.md | footer (câu chữ đang có ở `Footer.tsx`), link trong khung chat |
+| MSG-PRIVACY-BODY | đã ship → omni-web/features/F-privacy.md | trang chính sách |
+| MSG-SELLER-INFO | đã ship → omni-web/features/F-privacy.md | footer mọi trang; "Hotline" ở cột Kết nối đọc cùng env SĐT |
 | MSG-CHAT-NOTICE | Giữ câu đã ship, thêm link MSG-PRIVACY-LINK; câu chữ theo Luật AI đổi ở bản bật Hỏi AI | đầu khung Hỏi AI (đã ship ở F-faq-chatbot) |
 
 ### Khung MSG-PRIVACY-BODY (bản đầu, Hỏi AI và form tắt)
