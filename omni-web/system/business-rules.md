@@ -19,7 +19,8 @@ phát biểu không nhắc UI, lý do / nguồn, chỗ hiện thực (`repo:path
   `web:docs/glossary.md`.
 
 Vùng: **CAT** catalog công khai · **FIL** lọc /collections · **SORT** thứ tự · **PRICE** giá · **CONTACT** lối
-liên hệ · **BLOG** kiến thức đá.
+liên hệ · **BLOG** kiến thức đá · **CHAT** hỏi AI · **SELLER** thông tin hộ kinh doanh · **PRIVACY** chính sách
+quyền riêng tư.
 
 ## CAT — catalog công khai
 
@@ -79,6 +80,7 @@ Khoảng trống test: BR-PRICE-01 chỉ được giữ qua component, chưa có
 | BR-CONTACT-01 | Lối liên hệ đặt trong ngữ cảnh một sản phẩm mang mã sản phẩm (`code`) làm `ref`. | ADR-002; nhân viên biết khách hỏi sản phẩm nào | `web:lib/config/facebook.ts:buildMessengerUrl` | `web:lib/config/facebook.test.ts › carries the product code as ref (US-B1)` · `web:lib/config/facebook.test.ts › encodes a space as %20, not +` | `web@793bcd3` |
 | BR-CONTACT-02 | Lối liên hệ chung, không gắn ngữ cảnh, không mang `ref`. | ADR-002 | `web:app/layout.tsx:RootLayout` · `web:lib/config/facebook.ts:buildMessengerUrl` | `web:components/funnel/ContactFloatingWidget.test.tsx › opens a real Messenger thread instead of going nowhere` · `web:lib/config/facebook.test.ts › builds a bare deep link when there is no product` · `web:lib/config/facebook.test.ts › omits ref rather than sending an empty one` | `web@793bcd3` |
 | BR-CONTACT-05 | Lối liên hệ từ một kết quả lọc rỗng mang tiêu chí lọc làm `ref`, chỉ gồm ký tự Meta cho phép. | US-A2 AC3; "Không ngõ cụt" (`product/dod.md`) | `web:components/collections/EmptyStateFunnel.tsx:EmptyStateFunnel` · `web:lib/config/facebook.ts:toMessengerRef` | `web:components/collections/CollectionsBoard.test.tsx › offers Messenger and a way back instead of an empty grid` · `web:lib/config/facebook.test.ts › folds Vietnamese prose into the charset Meta documents for ref` | `web@793bcd3` |
+| BR-CONTACT-06 | Lối liên hệ từ khung Hỏi AI mang `ref` = `hoi-ai`. | Nhân viên biết khách đến từ bot, như BR-CONTACT-05; Q-D2-5. Meta chỉ chuyển `ref` cho hội thoại mới | `web:lib/config/facebook.ts:buildContactUrls` | `web:lib/config/facebook.test.ts › CHAT_MESSENGER_REF › AC-D2-08: builds the chat Messenger link with ref=hoi-ai` · `web:lib/config/facebook.test.ts › buildContactUrls › AC-D2-08: gives the floating button the bare link and the chat its ref=hoi-ai link` · `web:components/funnel/ContactFloatingWidget.test.tsx › AC-D2-08: keeps the floating Messenger button without ref` · `api:test/chat.pii.e2e-spec.ts › AC-D2-07: answers 503 when the model fails or exceeds the timeout` | `web@1c7a365` · `api@47cd203` |
 
 - BR-CONTACT-01 mới có ở hàm: hôm nay **chưa** nơi nào gọi kèm mã (trang chi tiết là US-A3a, nút là US-B1).
 - BR-CONTACT-03, 04 đã được spec US-B1 dùng cho rule `đề xuất` (chưa ship) nên bỏ trống ở đây.
@@ -95,6 +97,49 @@ Khoảng trống test: BR-PRICE-01 chỉ được giữ qua component, chưa có
 | BR-BLOG-05 | Danh sách và mọi bài đã xuất bản được khai báo cho máy tìm kiếm. | PRD cũ US-I1 AC3, US-E2 AC1; brief: crawler đọc được; US-I1 | `web:app/(marketing)/blog/[slug]/page.tsx:generateMetadata` · `web:app/sitemap.ts:sitemap` | `web:app/(marketing)/blog/[slug]/page.test.tsx › AC-I1-08: takes its title and description from the article` · `web:app/sitemap.test.ts › AC-I1-07: lists /blog and every published article, no draft` | `web@4068e72` |
 | BR-BLOG-06 | Bài chia sẻ lên mạng xã hội hiện tiêu đề, mô tả và ảnh của chính bài đó. | PRD cũ US-I2 AC4; US-I1 | `web:app/(marketing)/blog/[slug]/page.tsx:generateMetadata` | `web:app/(marketing)/blog/[slug]/page.test.tsx › AC-I1-09: shares with the article's own OpenGraph image, type and url` | `web@ddf11a4` |
 | BR-BLOG-07 | Ngày đăng, ngày cập nhật và tác giả khai báo cho máy tìm kiếm trùng với những gì khách thấy trên trang bài. | Google Search Central: publication-dates, structured-data/article; Q-I1-8; US-I1 | `web:components/seo/ArticleJsonLd.tsx:ArticleJsonLd` | `web:app/(marketing)/blog/[slug]/page.test.tsx › AC-I1-11: shows no updated line when the article was never updated` · `web:components/seo/ArticleJsonLd.test.tsx › AC-I1-13: describes the article with the dates and author shown on the page` · `web:components/seo/ArticleJsonLd.test.tsx › AC-I1-14: gives no later dateModified for an article never updated` | `web@65c7acc` |
+
+## CHAT — hỏi AI
+
+US-D2 ship đủ ba PR (api `/pii/chat`, web BFF `/api/chat`, khung chat `AskAiPanel` ở web).
+
+| ID | Phát biểu | Lý do / nguồn | Hiện thực | Test giữ | Đối chiếu |
+|---|---|---|---|---|---|
+| BR-CHAT-01 | Bot chỉ trả lời các chủ đề có trong bộ câu trả lời đã duyệt (MSG-CHAT-FAQ); câu hỏi ngoài các chủ đề đó nhận MSG-CHAT-OUT-OF-SCOPE. | Story map Epic D "trả lời FAQ niềm tin"; PRD cũ US-D2; US-D2 | `api:src/modules/pii/chat/chat-prompt.ts:buildChatPrompt` · `api:src/modules/pii/chat/chat-reply.ts:toChatResponse` | `api:src/modules/pii/chat/chat-faq.spec.ts › AC-D2-02: the certification item never claims every piece has a certificate` · `api:src/modules/pii/chat/chat-prompt.spec.ts › AC-D2-01: gives the model every MSG-CHAT-FAQ item and nothing else` · `api:src/modules/pii/chat/chat-reply.spec.ts › AC-D2-03: maps an out-of-scope reply to kind out_of_scope without model text` · `api:src/modules/pii/chat/chat-reply.spec.ts › AC-D2-04: drops whatever the model wrote, a price included, when the reply is out of scope` | `api@d77fd68` |
+| BR-CHAT-02 | Bot không nêu cam kết nào ngoài các cam kết có trong MSG-CHAT-FAQ. | PRD cũ US-D2 AC1: cam kết nhất quán giữa Fanpage, chatbot và web; Q-D2-2; US-D2 | `api:src/modules/pii/chat/chat-prompt.ts:buildChatPrompt` | `api:src/modules/pii/chat/chat-prompt.spec.ts › AC-D2-05: forbids promises beyond MSG-CHAT-FAQ` · `api:test/chat.pii.e2e-spec.ts › AC-D2-06: answers out_of_scope when the model flags a discount question` | `api@d77fd68` |
+| BR-CHAT-03 | Mọi phản hồi của bot, kể cả khi bot không trả lời được, đi kèm lối liên hệ người thật. | Story map Epic D "luôn có lối chuyển sang người thật"; `product/dod.md` "Không ngõ cụt" | `web:components/funnel/AskAiPanel.tsx:AskAiPanel` | `web:components/funnel/AskAiPanel.test.tsx › AC-D2-07: shows MSG-CHAT-ERROR with a Messenger link carrying ref=hoi-ai` · `web:app/api/chat/route.test.ts › AC-D2-07: answers kind error when the api fails or times out` · `api:test/chat.pii.e2e-spec.ts › AC-D2-07: answers 503 when the model fails or exceeds the timeout` | `web@1c7a365` · `api@47cd203` |
+| BR-CHAT-04 | Mỗi khách hỏi tối đa 5 câu trong một ngày; quá thì nhận MSG-CHAT-LIMIT. | Mỗi câu hỏi tốn phí dịch vụ AI; ADR-001: trần chi phí thấp; Q-D2-4 (số tạm, cân đối lại theo chi phí); US-D2 | `web:lib/chat/quota.ts` · `web:app/api/chat/route.ts:POST` | `web:lib/chat/quota.test.ts › AC-D2-10: allows the fifth question of the day and refuses the sixth` · `web:app/api/chat/route.test.ts › AC-D2-10: answers kind limit on the sixth question without calling the api` | `web@be89ffe` |
+| BR-CHAT-05 | Web và api không lưu nội dung khách gõ vào khung chat. | Brief: nội dung chat là dữ liệu cá nhân (Nghị định 13/2023); Q-D2-1 | `web:components/funnel/AskAiPanel.tsx:AskAiPanel` · `api:src/modules/pii/chat/chat-reply.ts:toChatResponse` | `web:components/funnel/AskAiPanel.test.tsx › AC-D2-09: shows MSG-CHAT-CALLBACK with the Messenger button` · `api:src/modules/pii/chat/chat-reply.spec.ts › AC-D2-09: maps a callback reply to kind callback without model text` · `web:app/api/chat/route.test.ts › logs nothing, on success or failure` | `web@1c7a365` · `api@47cd203` |
+| BR-CHAT-06 | Khách muốn được liên hệ lại nhận MSG-CHAT-CALLBACK. | Q-D2-1; lead là US-C1, US-D3 (Q-D2-8); US-D2 | `api:src/modules/pii/chat/chat-reply.ts:toChatResponse` | `api:src/modules/pii/chat/chat-reply.spec.ts › AC-D2-09: maps a callback reply to kind callback without model text` | `api@d77fd68` |
+
+## SELLER — thông tin hộ kinh doanh
+
+| ID | Phát biểu | Lý do / nguồn | Hiện thực | Test giữ | Đối chiếu |
+|---|---|---|---|---|---|
+| BR-SELLER-01 | Mọi trang công khai tên, địa chỉ, mã số thuế, số, ngày và nơi cấp đăng ký kinh doanh, và cách liên hệ của hộ kinh doanh bán hàng. | Luật TMĐT 122/2025 Đ11; NĐ 248/2026 Đ4; Q-H1-11; US-H1 | `web:lib/config/seller.ts:sellerInfo` · `web:components/layout/Footer.tsx:Footer` · `web:lib/config/deploy-check.ts:deployConfigProblems` · `web:instrumentation.ts:register` | `web:components/layout/Footer.test.tsx › AC-H1-08: shows the household business name, tax id, registration, address, phone and email` · `web:instrumentation.test.ts › AC-H1-10: exits when production starts without the seller details` · `web:lib/config/deploy-check.test.ts › AC-H1-10: fails in production when a seller variable is missing, names it` · `web:lib/config/deploy-check.test.ts › AC-H1-10: fails when production starts a bundle built for staging` · `web:lib/config/env.test.ts › AC-H1-10: refuses to load in production when a seller variable is missing` | `web@6e196c1` |
+
+- Giá trị là cấu hình hộ kinh doanh qua env (`SELLER_NAME`, `SELLER_TAX_ID`, `SELLER_REG_NO`, `SELLER_REG_DATE`,
+  `SELLER_REG_PLACE`, `SELLER_ADDRESS`, `SELLER_PHONE`, `SELLER_EMAIL`), điền khi release; thiếu một biến thì hiện
+  chữ giữ chỗ `[…]` (`web:lib/config/seller.ts:SELLER_VARS`) ở `DEPLOY_ENV` khác `production`, và chặn build/start
+  khi `DEPLOY_ENV=production` (xem `omni-web/system/context.md`).
+- Trang chính sách quyền riêng tư nêu lại cùng khối này ở mục 1, xem BR-PRIVACY-02 (vùng PRIVACY, đã ship).
+
+## PRIVACY — chính sách quyền riêng tư
+
+| ID | Phát biểu | Lý do / nguồn | Hiện thực | Test giữ | Đối chiếu |
+|---|---|---|---|---|---|
+| BR-PRIVACY-01 | Chính sách quyền riêng tư công khai, mở được từ mọi trang và từ mọi nơi thu hoặc gửi đi dữ liệu cá nhân. | PRD cũ US-H1 AC1; Luật 91/2025 Đ9 k2; US-H1 | `web:components/layout/Footer.tsx:Footer` · `web:components/funnel/AskAiPanel.tsx:AskAiPanel` | `web:components/layout/Footer.test.tsx › AC-H1-01: links Chính sách quyền riêng tư to /chinh-sach-quyen-rieng-tu` · `web:components/funnel/AskAiPanel.test.tsx › AC-H1-02: links the privacy policy under the data notice, in a new tab` | `web@efb2791` |
+| BR-PRIVACY-02 | Chính sách nêu dữ liệu nào được thu, để làm gì, bên nào nhận, giữ bao lâu, liên hệ ai, và việc xử lý diễn ra ngoài Việt Nam nếu có. | PRD cũ US-H1 AC2; NĐ 356/2025; báo cáo pháp lý mục 3; US-H1 | `web:lib/content/legal/policy.ts:readPrivacyPolicy` · `web:app/(marketing)/chinh-sach-quyen-rieng-tu/page.tsx:PrivacyPolicyPage` | `web:lib/content/legal/policy.test.ts › AC-H1-03: names Contabo in Singapore, Meta, the filter criteria and the 30-day Messenger retention` · `web:app/(marketing)/chinh-sach-quyen-rieng-tu/page.test.tsx › AC-H1-09: sections 1, 5, 6 and 7 carry the seller details, retention and the 2-working-day reply` | `web@efb2791` |
+| BR-PRIVACY-03 | Mỗi bản chính sách có mã phiên bản và ngày hiệu lực; biết được khách đã thấy bản nào (vế sau làm ở US-H2). | PRD cũ US-H2 AC1; ADR-001 `privacy_policy_version`; US-H1 | `web:lib/content/legal/policy.ts:toPrivacyPolicy` · `web:app/(marketing)/chinh-sach-quyen-rieng-tu/page.tsx:PrivacyPolicyPage` | `web:app/(marketing)/chinh-sach-quyen-rieng-tu/page.test.tsx › AC-H1-04: shows the version and the effective date` | `web@efb2791` |
+| BR-PRIVACY-04 | Chính sách chỉ mô tả dữ liệu OmniGem thu qua web và qua các lối web dẫn tới, đang chạy ở production lúc bản đó có hiệu lực. | Q-H1-2; US-H1 | `web:lib/content/legal/policy.ts:readPrivacyPolicy` | `web:lib/content/legal/policy.test.ts › AC-H1-05: describes no Hỏi AI, Google, omnigem_chat cookie or name, phone, birth date input` | `web@efb2791` |
+| BR-PRIVACY-05 | Một tính năng thu hoặc gửi đi dữ liệu cá nhân chỉ bật ở production khi bản chính sách mô tả nó đã có hiệu lực. | Leonard 2026-12-20; US-H1 | `web:lib/config/deploy-check.ts:deployConfigProblems` · `web:lib/config/chat-flag.ts:chatEnabledFrom` | `web:lib/config/deploy-check.test.ts › AC-H1-07: fails in production when the chat is on and the policy does not cover hoi-ai` · `web:lib/config/env.test.ts › AC-H1-06: is off when the chat variables are all set but FEATURE_ASK_AI is not` · `web:components/funnel/ContactFloatingWidget.test.tsx › AC-H1-06: renders no Hỏi AI button when the chat is off, only Messenger` · `web:components/home/ElementPicker.test.tsx › AC-H1-06: renders no Hỏi AI button when the chat is off` · `web:app/api/chat/route.test.ts › AC-H1-06: sets no cookie when the chat is off` | `web@efb2791` |
+
+- Mã phiên bản và ngày hiệu lực sống trong frontmatter của `content/legal/chinh-sach-quyen-rieng-tu.md`, để trống
+  (`""`) tới khi chủ hộ duyệt câu chữ và điền lúc release (Q-H1-5); `next.config.ts` đọc frontmatter lúc build/dev
+  và đóng băng `BUILD_POLICY_VERSION`/`_EFFECTIVE_DATE`/`_COVERS` vào bundle để `next start` kiểm đúng bản đang
+  phục vụ (`web:lib/content/legal/policy-meta.ts:policyMetaFrom`).
+- `DEPLOY_ENV=production` chặn build/start khi chính sách thiếu phiên bản hoặc ngày hiệu lực, và khi Hỏi AI bật
+  (`FEATURE_ASK_AI` + 3 biến chat, `web:lib/config/chat-flag.ts:chatEnabledFrom`) mà `covers` chưa có `"hoi-ai"`;
+  `next start` còn chặn khi Hỏi AI bật và ngày hiệu lực sau ngày hôm nay (giờ Việt Nam).
 
 ## Đã bỏ
 
