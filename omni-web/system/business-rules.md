@@ -6,8 +6,14 @@ phát biểu không nhắc UI, lý do / nguồn, chỗ hiện thực (`repo:path
 - **Chỉ đổi qua hub gate** (`/omni-gem-sdlc:hub-update`, PR hub có người duyệt). Rule mới nằm ở README của spec với
   trạng thái `đề xuất`; chỉ chuyển vào đây **sau khi ship**, kèm test. Spec trích rule có sẵn bằng ID, trạng thái
   `có sẵn`, không chép lại câu.
-- Code và test là nguồn chân lý: file này lệch code thì sửa file này (hoặc mở issue nếu code sai).
-- ID `BR-<VÙNG>-nn` không tái sử dụng (`omni-web/specs/_templates/README.md`, mục ID và truy vết).
+- Code và test là nguồn chân lý: file này lệch code thì **nêu trong PR hub** để TL/PO quyết sửa rule hay mở issue sửa
+  code; scribe không tự sửa phát biểu rule có sẵn.
+- Rule bỏ không xoá: chuyển nguyên dòng (giữ ID, giữ **Đối chiếu**) xuống bảng `## Đã bỏ` cuối file, cột cuối ghi
+  `bỏ vì <lý do>` hoặc `thay bởi <BR mới> (<US-…>)`. Vùng mới thêm **trên** `## Đã bỏ`.
+- Rule mới thay rule cũ: ô Lý do / nguồn của rule `đề xuất` trong README spec ghi token `[thay BR-<VÙNG>-nn]`; rule cũ
+  xuống `## Đã bỏ` trong chính PR hub chuyển rule mới vào (khi rule mới ship).
+- ID `BR-<VÙNG>-nn` không tái sử dụng, kể cả ID dưới `## Đã bỏ` (`omni-web/specs/_templates/README.md`, mục ID và
+  truy vết).
 - Cột **Đối chiếu** là mốc theo từng dòng (`web@<sha> · api@<sha>`, chỉ repo mà dòng trích): `hub-scribe` ghi khi chuyển
   rule vào, `omni-task drift` dùng nó để biết code ở dòng đó đổi từ khi đối chiếu chưa. Tên field theo
   `web:docs/glossary.md`.
@@ -134,3 +140,8 @@ US-D2 ship đủ ba PR (api `/pii/chat`, web BFF `/api/chat`, khung chat `AskAiP
 - `DEPLOY_ENV=production` chặn build/start khi chính sách thiếu phiên bản hoặc ngày hiệu lực, và khi Hỏi AI bật
   (`FEATURE_ASK_AI` + 3 biến chat, `web:lib/config/chat-flag.ts:chatEnabledFrom`) mà `covers` chưa có `"hoi-ai"`;
   `next start` còn chặn khi Hỏi AI bật và ngày hiệu lực sau ngày hôm nay (giờ Việt Nam).
+
+## Đã bỏ
+
+| ID | Phát biểu | Lý do / nguồn | Hiện thực | Test giữ | Đối chiếu | Bỏ vì / thay bởi |
+|---|---|---|---|---|---|---|
