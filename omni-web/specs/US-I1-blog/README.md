@@ -1,5 +1,7 @@
 # US-I1 — Đọc bài kiến thức về đá trước khi chọn mua
 Trạng thái: đã ship
+Hiện trạng: `omni-web/features/F-blog.md`
+Tài liệu quá trình: `git show 88cf4549ea13:omni-web/specs/US-I1-blog/`
 Epic: I — Blog · PO: chưa gán · Dev: chưa gán · Feature liên quan: chưa có `features/F-*`
 Story map: `omni-web/product/story-map.md` (Epic I; US-I2 gộp vào đây, PR story map `docs/us-i1-story-map`) ·
 Ranh giới: danh mục, bài liên quan là US-I3; tự xuất bản là US-I4; kế hoạch viết bài SEO là US-E2
@@ -33,8 +35,8 @@ chưa đặt mục tiêu. Lượt đi tiếp từ bài chưa đo được: chưa
 - Sitemap vẫn có trang chủ và /collections: chưa có test, giữ bằng AC-I1-07.
 
 ## Màn hình [T: có UI] [PO] [Dev]
-![Danh sách bài /blog, mobile 390 px (bản nháp trên canvas)](ui/Main.png)
-Chi tiết: [ui.md](ui.md) — 6 artboard (4 mobile, 2 desktop), 13 vùng đánh số, canvas
+Danh sách bài /blog, mobile 390 px (bản nháp trên canvas) (đã gỡ): `git show 88cf4549ea13:omni-web/specs/US-I1-blog/ui/Main.png`
+Chi tiết: `ui.md` (đã gỡ) — 6 artboard (4 mobile, 2 desktop), 13 vùng đánh số, canvas
 https://claude.ai/artifact/TvYC9bqfo74jibYPLhYbT9 · Dùng lại: `web:components/layout/Breadcrumb.tsx`,
 `web:components/ui/Button/Button.variants.ts:buttonVariants`, `web:lib/config/facebook.ts:buildMessengerUrl`
 
