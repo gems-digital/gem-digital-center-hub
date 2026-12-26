@@ -120,4 +120,4 @@ từ các file markdown trong `content/blog/*.md` (hai bài mẫu).
 
 ## verified-at
 
-web@b6016d3
+web@99a72bf
