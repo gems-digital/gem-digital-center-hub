@@ -6,3 +6,4 @@ Không sửa, không xoá dòng cũ: dòng có ngày lớn nhất là lượt cu
 
 | Ngày | Người | Số mục |
 |---|---|---|
+| 2026-12-26 | Leonard Trinh | 12 |
