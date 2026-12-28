@@ -71,10 +71,10 @@ flowchart LR
 | BR-CAT-02 | Áp vào trang chi tiết: loại đã ẩn không xuất hiện trên trang của sản phẩm. | `omni-web/system/business-rules.md` | có sẵn |
 | BR-PRICE-01 | Áp vào trang chi tiết: giá hay "Liên hệ để biết giá" theo đúng bảng quyết định đã có. | `omni-web/system/business-rules.md` | có sẵn |
 | BR-DETAIL-01 | Mỗi sản phẩm công khai có một trang chi tiết riêng, tìm bằng `slug` của nó. | Story map US-A3a; card đã trỏ tới `/products/[slug]` | đề xuất |
-| BR-DETAIL-02 | Trang chi tiết cho biết loại đá, loại sản phẩm, màu sắc, tình trạng kiểm định và số đo theo loại sản phẩm — Vòng tay: bản rộng, độ dày, ni tay · Dây hạt: kích thước hạt, số hạt, chiều dài, kiểu đeo · Nhẫn: ni nhẫn, bản rộng, độ dày · Mặt dây: dài, rộng, trọng lượng. | Story map US-A3a; PO 2026-12-15, 16, 17 | đề xuất |
-| BR-DETAIL-03 | Sản phẩm có giấy kiểm định cho biết số giấy và trung tâm cấp; sản phẩm không có giấy nói rõ là không kèm giấy. | Story map US-A3a; PO 2026-12-15 | đề xuất |
+| BR-DETAIL-02 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
+| BR-DETAIL-03 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
 | BR-DETAIL-04 | Trang chi tiết của mọi sản phẩm công khai được khai báo cho máy tìm kiếm. | Story map US-A3a ("SEO"); brief: crawler đọc được | đề xuất |
-| BR-DETAIL-05 | Sản phẩm không kèm giấy kiểm định được cho khách biết là có thể kiểm định theo yêu cầu và phụ phí tính riêng. | PO 2026-12-16 | đề xuất |
+| BR-DETAIL-05 | đã ship → omni-web/system/business-rules.md | omni-web/system/business-rules.md | có sẵn |
 | BR-DETAIL-06 | Khi không lấy được dữ liệu của một sản phẩm vì trục trặc kỹ thuật, hệ thống không trả lời rằng sản phẩm không tồn tại. | `product/dod.md` (không ngõ cụt); PO + TL 2026-12-16 | đề xuất |
 | BR-DETAIL-07 | Thông tin về giấy kiểm định không hứa rằng mọi sản phẩm đều có giấy. | PO 2026-12-16; 6/15 SP công khai không có giấy | đề xuất |
 

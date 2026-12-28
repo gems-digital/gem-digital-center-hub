@@ -35,7 +35,7 @@ flowchart LR
 | Thành phần | Hôm nay | Bằng chứng |
 |---|---|---|
 | omnigem-web | Server Component đọc catalog; `CONTENT_SOURCE=mock` (mặc định) dùng dữ liệu mẫu, `api` gọi omnigem-api | `web:lib/content/repository.ts:getContentRepository` |
-| omnigem-api | Chỉ có bề mặt **public**: `/public/products`, `/public/products/featured`, `/public/collections`, chặn bằng header `x-public-token` | `api:src/common/guards/public-token.guard.ts:PublicTokenGuard` |
+| omnigem-api | Chỉ có bề mặt **public**: `/public/products`, `/public/products/featured`, `/public/products/:slug`, `/public/collections`, chặn bằng header `x-public-token` | `api:src/common/guards/public-token.guard.ts:PublicTokenGuard` |
 | PostgreSQL | Bảng `Product`, `Collection`; dữ liệu vào bằng seed, chưa có CMS | `api:prisma/schema.prisma` · `api:prisma/seed.ts` |
 | Messenger | Link `m.me/<handle>`, `ref` tuỳ ngữ cảnh (BR-CONTACT-01/02/05) | `web:lib/config/facebook.ts:buildMessengerUrl` |
 | Cloudinary | Ảnh giao từ `res.cloudinary.com`, next/image tối ưu lại | `web:lib/content/media.ts:coverImageSrc` |

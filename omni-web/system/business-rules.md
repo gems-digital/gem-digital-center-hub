@@ -18,9 +18,9 @@ phát biểu không nhắc UI, lý do / nguồn, chỗ hiện thực (`repo:path
   rule vào, `omni-task drift` dùng nó để biết code ở dòng đó đổi từ khi đối chiếu chưa. Tên field theo
   `web:docs/glossary.md`.
 
-Vùng: **CAT** catalog công khai · **FIL** lọc /collections · **SORT** thứ tự · **PRICE** giá · **CONTACT** lối
-liên hệ · **BLOG** kiến thức đá · **CHAT** hỏi AI · **SELLER** thông tin hộ kinh doanh · **PRIVACY** chính sách
-quyền riêng tư.
+Vùng: **CAT** catalog công khai · **FIL** lọc /collections · **SORT** thứ tự · **PRICE** giá · **DETAIL** chi
+tiết sản phẩm · **CONTACT** lối liên hệ · **BLOG** kiến thức đá · **CHAT** hỏi AI · **SELLER** thông tin hộ kinh
+doanh · **PRIVACY** chính sách quyền riêng tư.
 
 ## CAT — catalog công khai
 
@@ -72,6 +72,20 @@ Khung giá hiện có (`BUDGET_BANDS`): `duoi-500k` 0–499.999 · `500k-1tr` 50
 
 Chưa có trong code: ngưỡng `SiteConfig` cho `contactForPrice = null` (ADR-002) — hôm nay `null` xử lý như `false`.
 Khoảng trống test: BR-PRICE-01 chỉ được giữ qua component, chưa có test trực tiếp cho `priceLabel`.
+
+## DETAIL — chi tiết sản phẩm
+
+Chỉ phần api của US-A3a (PR 1/5) đã ship; BR-DETAIL-01/04/06/07 còn ở spec (`đề xuất`), chưa có AC test
+chạy trong PR này nên chưa chuyển vào đây — xem `omni-web/features/F-product-detail.md`.
+
+| ID | Phát biểu | Lý do / nguồn | Hiện thực | Test giữ | Đối chiếu |
+|---|---|---|---|---|---|
+| BR-DETAIL-02 | Trang chi tiết cho biết loại đá, loại sản phẩm, màu sắc, tình trạng kiểm định và số đo theo loại sản phẩm — Vòng tay: bản rộng, độ dày, ni tay · Dây hạt: kích thước hạt, số hạt, chiều dài, kiểu đeo · Nhẫn: ni nhẫn, bản rộng, độ dày · Mặt dây: dài, rộng, trọng lượng. | Story map US-A3a; PO 2026-12-15, 16, 17; US-A3a | `api:src/modules/content/catalog/products/products.mapper.ts:toProductDetail` | `api:test/products.public.e2e-spec.ts › AC-A3a-08: carries the bracelet measurements the detail page prints` · `api:test/products.public.e2e-spec.ts › AC-A3a-14: carries the bead-strand measurements and no wrist size` | `api@77bc882` |
+| BR-DETAIL-03 | Sản phẩm có giấy kiểm định cho biết số giấy và trung tâm cấp; sản phẩm không có giấy nói rõ là không kèm giấy. | Story map US-A3a; PO 2026-12-15; US-A3a | `api:src/modules/content/catalog/products/products.mapper.ts:toProductDetail` | `api:test/products.public.e2e-spec.ts › AC-A3a-09: reports the certificate number and lab, or neither` | `api@77bc882` |
+| BR-DETAIL-05 | Sản phẩm không kèm giấy kiểm định được cho khách biết là có thể kiểm định theo yêu cầu và phụ phí tính riêng. | PO 2026-12-16; US-A3a | `api:src/modules/content/catalog/products/products.mapper.ts:toProductDetail` | `api:test/products.public.e2e-spec.ts › AC-A3a-09: reports the certificate number and lab, or neither` | `api@77bc882` |
+
+Ghi chú: BR-DETAIL-05 phần "cho khách biết" (câu MSG-CERT-ONDEMAND) chưa có ở trang web (PR 5, chưa
+code) — api mới trả `hasCertification: false` để web hiển thị câu đó khi được build.
 
 ## CONTACT — lối liên hệ (Messenger, ADR-002)
 
