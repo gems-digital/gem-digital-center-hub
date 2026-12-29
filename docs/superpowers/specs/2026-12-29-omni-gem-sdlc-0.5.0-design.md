@@ -1,8 +1,9 @@
 # omni-gem-sdlc 0.5.0 — PRP theo task, nhật ký sự kiện và chế độ quan sát
 
-Trạng thái: **DỰ THẢO r1** — 2026-12-29. Người quyết định: Leonard (TL).
-Phạm vi: lát đầu của hướng "harness tự động, quan sát được, người khác chạy được". Gồm S0 (nền tin cậy GitHub, quyết
-định trên giấy), S1 (hai cấp feat/task, `.omni/prp/<ID>/`, `execution-plan.yml`) và quan sát v0 (nhật ký sự kiện, outbox,
+Trạng thái: **DỰ THẢO r2** — 2026-12-29 (r2: TL chốt §12; thêm §5.1 Nguồn sự thật, P6, A9; viết lại §6.6). Người quyết
+định: Leonard (TL).
+Phạm vi: lát đầu của hướng "harness tự động, quan sát được, người khác chạy được". Gồm S0 (ghi nhận trần tin cậy GitHub,
+không code), S1 (hai cấp feat/task, `.omni/prp/<ID>/`, `execution-plan.yml`) và quan sát v0 (nhật ký sự kiện, outbox,
 ba chế độ `local` / `partial` / `full`). Đã đọc với: plugin `origin/main@7a1433a` (= tag `v0.4.2`) · hub
 `origin/main@76a524d` · web `origin/main@94167ea` · api `origin/main@963ed42`. Nền: thiết kế 0.1.0
 (`2026-12-08-omni-gem-sdlc-design.md`, A1–A5), 0.4.0 (`2026-12-13-…-knowledge-lifecycle-design.md`, R1–R4), 0.4.1.
@@ -12,7 +13,9 @@ ba chế độ `local` / `partial` / `full`). Đã đọc với: plugin `origin/
 ## 1. Ý định và lý do
 
 Ba mục tiêu mới của TL: **tự động hoá** quy trình, **quan sát được** các lần chạy, và để **người khác chạy** omni-web mà
-không cần TL đứng cạnh. Harness 0.4.x được viết cho một người chạy một session, nên có năm lỗ khi đổi sang mục tiêu này:
+không cần TL đứng cạnh. **Người chạy** là bất kỳ thành viên nào của team mở harness trên máy của mình, bằng Claude Code và
+`gh` của chính họ; TL cũng là một người chạy. Harness 0.4.x được viết cho một người chạy một session, nên có năm lỗ khi
+đổi sang mục tiêu này:
 
 | Lỗ | Hiện trạng | Hệ quả khi người khác chạy |
 |---|---|---|
@@ -21,6 +24,9 @@ không cần TL đứng cạnh. Harness 0.4.x được viết cho một người
 | Người và AI chung danh tính GitHub | Một `gh` token; README plugin đã ghi giới hạn này | "Người đã duyệt/merge" không chứng minh được |
 | Không có branch protection | `gh api …/omnigem-web/branches/main/protection` → **403** ("Upgrade to GitHub Pro…"), kiểm 2026-12-29 | Không có check bắt buộc, không có review bắt buộc; merge-guard là heuristic (`lib/merge-guard.mjs` tự mô tả) |
 | Cổng của người do LLM chuyển lời | `approve-plan` chạy sau khi model đọc chữ "duyệt" | Không phân biệt được người duyệt thật và lời chuyển sai |
+
+TL chốt (r2): dùng `gh` của người chạy và không nâng gói GitHub. Hai dòng về danh tính và branch protection là **trần được
+chấp nhận**, xử lý ở §6.6.
 
 Hướng chọn sau một vòng nghiên cứu (5 hướng: code plugin, chuẩn spec hub, tài liệu Claude Code, prior art spec-driven,
 prior art ledger/điều phối) và hai vòng phản biện: giữ **hướng** kiến trúc PRP mà TL đưa ra, nhưng chỉ cam kết lát nhỏ
@@ -37,6 +43,8 @@ nhất dùng được ngay; các phần nặng (biên nhận seq, MCP intent, EM
 - P4. **Quan sát theo chế độ**: `local` (không gì rời máy), `partial` (một comment trạng thái trên issue của feat, sửa tại
   chỗ ở các mốc), `full` (thêm từng sự kiện và cấu hình OpenTelemetry). Chế độ **không** đổi gate.
 - P5. **Runbook một trang** cho teammate (Phụ lục A) trước khi viết code; không viết được trong một trang = quá phức tạp.
+- P6. **Code là nguồn sự thật của hiện trạng** (giữ nguyên R4 của 0.4.0): mọi thứ trong PRP — research, plan, nhật ký,
+  view — là dữ liệu **quá trình**, không thứ nào là sự thật về việc hệ thống đang làm gì hay việc đã xong chưa. §5.1.
 
 **Không phải mục tiêu (0.5.0)**: biên nhận seq giữa các agent; MCP server (intent, elicitation); EM là subagent hay
 process; Monitor; dashboard; host OTel collector. Mỗi thứ có điều kiện đưa lại ở §11.
@@ -45,6 +53,8 @@ process; Monitor; dashboard; host OTel collector. Mỗi thứ có điều kiện
 - A6. **Quan sát thành cổng**: sync hỏng (mất mạng, `gh` chưa auth, rate limit) làm một bước của task hỏng.
 - A7. **Chế độ làm lỏng gate**: chạy `local` mà bỏ qua được cổng nào đó mà `full` có.
 - A8. **Hai nơi cùng là sự thật**: nhật ký local và comment trên GitHub mâu thuẫn mà không có luật thắng.
+- A9. **PRP thành nguồn sự thật**: plan, nhật ký hay view được đọc thay cho code, test, PR hay hub khi cần biết hệ thống
+  đang làm gì hoặc task đã xong chưa.
 
 ## 3. Ràng buộc và sự thật đã kiểm
 
@@ -102,6 +112,22 @@ Trục quan sát (cấu hình `observe`):
 
 Luật thắng (A8): **remote thắng cho sự thật** (PR merged, check-run, hub merge commit); **nhật ký thắng cho tiến trình
 local**; comment trạng thái chỉ để hiển thị, không bao giờ được đọc lại làm trạng thái.
+
+### 5.1 Nguồn sự thật
+
+| Câu hỏi | Nguồn sự thật | PRP đóng vai gì |
+|---|---|---|
+| Hệ thống đang làm gì | **Code và test** trên `origin/<default>` của web/api | `research.md` đọc code, ghi `repo:path:symbol`; không chép nội dung code |
+| Feat nên làm gì | Spec đã duyệt ở hub, đọc ở `hubSha` | Trỏ tới spec; không sao chép rule |
+| Tri thức đã ship | F-doc, `business-rules.md` ở hub — bản thân chúng phải khớp code (`drift`) | Bước nén đưa vào hub qua PR, đối chiếu lại với code |
+| Task đã xong chưa | PR đã merge, check-run trên sha merge, test mang AC-ID **trong code** ở sha đó | Nhật ký ghi sự kiện kèm sha/URL làm con trỏ; không phải bằng chứng |
+| Task đang ở bước nào | Nhật ký `events.jsonl` của PRP | Phần duy nhất PRP là nguồn |
+
+Luật xung đột: plan hay research lệch code → **code thắng**; plan ghi `plan.changed`, hoặc `escalation.raised` nếu lệch
+vượt phạm vi đã duyệt. View lệch nhật ký → dựng lại view. Nhật ký lệch remote (PR, CI) → remote thắng; `done` ghi lại.
+
+Ở chế độ `local`, toàn bộ PRP (plan, nhật ký, view) nằm trên máy người chạy. Code vẫn ở git như mọi ngày: chế độ quan sát
+chỉ quyết định dữ liệu **quá trình** có rời máy hay không, không đụng tới code hay hub.
 
 ## 6. Thiết kế chi tiết
 
@@ -195,10 +221,11 @@ Mỗi lệnh `omni-task` đổi trạng thái append một dòng; không agent n
 
 ```json
 // .claude/omni-sdlc.json
-{ "observe": "partial" }
+{ "observe": "local" }   // mặc định; "partial" | "full" khi cần
 ```
 
-- Mặc định khi không khai báo: `local`. Người chạy ghi đè bằng env `OMNI_OBSERVE=local|partial|full`.
+- Mặc định khi không khai báo: `local` (TL chốt r2); web/api không cần khai báo. Người chạy ghi đè bằng env
+  `OMNI_OBSERVE=local|partial|full`.
 - **Outbox**: sự kiện cần gửi (theo chế độ) được chép vào `outbox.jsonl`. Gửi ở các lúc vốn đã gọi GitHub (`start` claim
   issue, `open` mở PR, `done` đóng issue) và ở SessionStart nếu outbox không rỗng. Gửi xong ghi `sync.ok {upTo: seq}`;
   lỗi ghi `sync.failed {reason}` và **không bao giờ** trả exit 1 cho lệnh chính (A6).
@@ -219,20 +246,27 @@ Mỗi lệnh `omni-task` đổi trạng thái append một dòng; không agent n
   nhật ký bằng `session_id` mà nhật ký đã ghi.
 - `omni-task status` hiện số dòng outbox chưa gửi và lần sync cuối.
 
-### 6.6 Nền tin cậy GitHub (S0, quyết định, không code)
+### 6.6 Trần tin cậy GitHub (S0 — TL chốt r2: chấp nhận, không code)
 
-- **Danh tính riêng cho AI**: bot account hoặc GitHub App cho mọi lệnh `gh` của agent; người merge/duyệt bằng tài khoản của
-  mình. Khi có: `done` kiểm review `APPROVED` từ tài khoản khác bot. Khi chưa có: README và runbook ghi rõ trần này.
-- **Branch protection**: cần GitHub Pro/Team cho repo private. Quyết định chi phí thuộc TL (§12). Khi có: check `verify`
-  và `Hub gate` bắt buộc.
-- Merge-guard đổi mô tả từ "hàng rào" thành "chống nhầm lẫn" trong README.
+- Harness dùng `gh` của người chạy cho mọi lệnh GitHub; không có danh tính riêng cho AI. Hệ quả: tác giả PR, người review,
+  người merge trên GitHub **không** phân biệt được người với agent. **Không gate nào dựa vào metadata tác giả hay người
+  duyệt trên GitHub.**
+- Không có branch protection (repo private, gói miễn phí). GitHub không chặn merge khi CI đỏ. Bù bằng **phát hiện, không
+  chặn**: `done` đọc check-run trên sha merge; CI đỏ hoặc thiếu → ghi `gate.rejected {reason: ci-red-on-merge}`, không
+  đóng PRP, báo người chạy.
+- Cổng của người (duyệt `feat.yml`, plan vượt phạm vi, quyết escalation) vẫn trong session như hôm nay. Elicitation (§11)
+  là cách nâng cấp duy nhất không cần đổi gì ở GitHub.
+- Merge-guard giữ nguyên; README đổi mô tả từ "hàng rào" thành "chống nhầm lẫn". Merge vẫn là việc của người (§6.7).
 
 ### 6.7 Skill và agent
 
 - `task`: `start <US-ID>` cho feat > 1 task sinh `feat.yml` nháp từ research; `start <US-ID>.<n>` mở PRP task.
 - `plan`: viết `execution-plan.yml` thay `plan.md` (render markdown để người đọc); `approve-plan` theo 6.3.
 - `research`: thêm phần "Chênh so với impact" (repo:path:symbol).
-- `implement`, `open`, `done`: không đổi luồng; mọi lệnh ghi sự kiện qua CLI.
+- `implement`, `done`: không đổi luồng; mọi lệnh ghi sự kiện qua CLI.
+- `open` (TL chốt r2): `check-open` qua thì **tự push và `gh pr create`**, không hỏi lại; vẫn in title, base, body vào
+  session và ghi `pr.opened`. Skill `task` sửa luật "hỏi trước khi chạm GitHub" cho đúng ngoại lệ này. **Merge vẫn là
+  của người**: merge-guard giữ nguyên.
 - Không agent mới. `frontend-dev`/`backend-dev` không được cấp tool `Agent` ở 0.5.0.
 
 ## 7. Danh sách file (plugin)
@@ -249,8 +283,10 @@ Mỗi lệnh `omni-task` đổi trạng thái append một dòng; không agent n
 | `lib/trace.mjs` | `ac-coverage` theo `covers` của một task |
 | `scripts/task-cli/pr.mjs` | `check-open` thêm kiểm covers |
 | `scripts/task-cli.mjs`, `scripts/task-cli/lifecycle.mjs`, `start.mjs` | lệnh `rebuild`, `approve-plan --feat`, `status` hiện outbox; mọi lệnh đổi trạng thái ghi sự kiện |
-| `lib/doctor.mjs`, lệnh mới `omni-task doctor` | hôm nay doctor chỉ chạy ở SessionStart; thêm lệnh chạy tay: `gh auth`, Node 22, chế độ quan sát, danh tính bot (khi có), mẫu env OTel ở `full` |
+| `lib/doctor.mjs`, lệnh mới `omni-task doctor` | hôm nay doctor chỉ chạy ở SessionStart; thêm lệnh chạy tay: `gh auth`, Node 22, chế độ quan sát, mẫu env OTel ở `full` |
 | `scripts/session-start.mjs` | flush outbox nếu có; liệt kê PRP |
+| `scripts/task-cli/lifecycle.mjs` (`done`) | đọc check-run trên sha merge; CI đỏ/thiếu → `gate.rejected`, không đóng PRP (§6.6) |
+| lệnh mới `omni-task stats` | đếm thước đo từ nhật ký local (§12.6) — chỉ làm nếu TL giữ §12.6 |
 | `skills/task|plan|research/SKILL.md` | theo 6.7 |
 | `templates/` | mẫu `feat.yml`, `execution-plan.yml` |
 | `README.md`, `CHANGELOG.md` | chế độ quan sát, trần tin cậy, runbook |
@@ -264,6 +300,8 @@ Mỗi lệnh `omni-task` đổi trạng thái append một dòng; không agent n
 - `outbox`: `local` không gửi; `partial` chỉ milestone; flush lặp lại không tạo comment thứ hai; `gh` lỗi → lệnh chính
   vẫn exit 0, có `sync.failed`.
 - `plan-yml`: union `covers` thiếu/thừa AC; vòng `after`; `files` vượt blast radius → cần `version+1`.
+- `done`: PR merge với check-run đỏ hoặc thiếu → `gate.rejected`, PRP không đóng; check-run xanh → đóng như hôm nay.
+- `open`: `check-open` qua → push và mở PR không hỏi; `check-open` trượt → không push.
 - Tương thích: task tạo bằng 0.4.2 vẫn `resume`, `open`, `done` được trong 0.5.0.
 
 ## 9. Phát hành
@@ -271,7 +309,7 @@ Mỗi lệnh `omni-task` đổi trạng thái append một dòng; không agent n
 1. PR hub này (design) → TL duyệt.
 2. PR hub chỉnh template `impact.md` (cột Task, chuyển cột code-level) — trước khi có feat nào dùng 0.5.0.
 3. Plugin: một PR mỗi khối (ID + store; events; outbox + chế độ; plan-yml + skill), tag `v0.5.0`.
-4. web/api: PR nâng `ref`, `taskIdPattern`, `observe`. Không chạy `hub-update` ở giữa (bài học 0.4.0).
+4. web/api: PR nâng `ref`, `taskIdPattern` (chế độ quan sát để mặc định `local`). Không chạy `hub-update` ở giữa (bài học 0.4.0).
 
 ## 10. Rủi ro
 
@@ -295,16 +333,21 @@ Mỗi lệnh `omni-task` đổi trạng thái append một dòng; không agent n
 | Dashboard TL, host OTel collector | `partial` không đủ trả lời "ai kẹt, tốn bao nhiêu" sau 3 feat |
 | Gate `SubagentStop` exit 2 cho worker | Spike B2 xác nhận hành vi; khi agent dev bắt đầu chạy song song |
 
-## 12. Quyết định cần TL chốt
+## 12. Quyết định (TL chốt r2, 2026-12-29)
 
-1. **"Người khác" là ai**: dev dùng Claude Code trên máy của họ? Gói Claude nào, cùng org không (ảnh hưởng `user.email`,
-   `organization.id` trong OTel)?
-2. **Danh tính AI trên GitHub**: bot account hay GitHub App; ai quản token.
-3. **GitHub Pro/Team** để bật branch protection: có/không, khi nào.
-4. **Chế độ mặc định cho team**: đề xuất `partial` ở `.claude/omni-sdlc.json` của web/api.
-5. **Mức tự động**: agent tự push và mở PR sau `check-open`, hay vẫn hỏi người như hiện nay.
-6. **Thước đo đi tiếp** (đo trên 3 feat đầu): số lần người can thiệp mỗi task; tỷ lệ chạy plan → PR không lệch; token và
-   chi phí mỗi task; teammate tự xong một feat không hỏi TL.
+1. **Người chạy**: thành viên team, máy riêng, Claude Code và `gh` của chính họ (§1).
+2. **Danh tính GitHub cho AI**: không có; dùng `gh` của người chạy. Hệ quả ở §6.6.
+3. **GitHub Pro/Team**: không nâng; không có branch protection. Hệ quả ở §6.6.
+4. **Chế độ quan sát mặc định**: `local`.
+5. **Tự động**: agent tự push và mở PR sau `check-open`; merge vẫn là của người.
+6. **Thước đo** — *đề xuất, chờ TL*: bốn con số để TL quyết có làm tiếp các phần ở §11 hay không. Đếm từ nhật ký local bằng
+   lệnh `omni-task stats` (chạy trên máy người chạy, không gửi đi đâu ở chế độ `local`):
+   - số lần người phải can thiệp mỗi task (sự kiện cổng của người, `escalation.raised`);
+   - số task đi từ `plan.approved` tới `pr.opened` không có `plan.changed`;
+   - số lần cổng từ chối (`gate.rejected`) và lý do;
+   - thời gian từ `prp.started` tới `prp.done`.
+
+   Token và chi phí chỉ có khi người chạy bật OTel (`full`). Nếu TL không cần thước đo, bỏ `omni-task stats` khỏi 0.5.0.
 
 ---
 
@@ -318,14 +361,15 @@ Mỗi lệnh `omni-task` đổi trạng thái append một dòng; không agent n
    Agent đọc spec, research code, đề xuất danh sách task. **[Bạn]** đọc danh sách (task nào, repo nào, phủ AC nào) → "duyệt"
    hoặc sửa.
 3. **Làm một task**: `/omni-gem-sdlc:task start US-B1.1`. Agent viết plan; nếu plan vượt phạm vi đã duyệt, agent hỏi lại
-   **[Bạn]**. Agent implement, chạy test, review, rồi hỏi **[Bạn]** trước khi push và mở PR.
+   **[Bạn]**. Agent implement, chạy test, review; qua `check-open` thì tự push và mở PR.
 4. **Review và merge**: **[Bạn]** hoặc reviewer đọc PR (nhất là diff test) và merge trên GitHub.
 5. **Task tiếp**: mở session mới hoặc gõ `/omni-gem-sdlc:task resume`. Agent đọc trạng thái từ PRP, không cần lịch sử chat.
 6. **Kẹt?** Agent dừng và nói rõ vì sao (cổng nào, cần ai). Escalation hiện trên issue của feat nếu chế độ là `partial`.
    Không sửa file trong `.omni/prp/` bằng tay.
 7. **Xong feat**: task cuối xong → agent soạn PR hub as-built (bước nén). **[Bạn]** hoặc TL review và merge.
 
-Chế độ quan sát: `local` không gửi gì; `partial` (mặc định của team) cập nhật một comment trạng thái trên issue của feat;
+Chế độ quan sát: `local` (mặc định) không gửi gì, mọi thứ nằm trong `.omni/prp/` trên máy bạn; `partial` cập nhật một
+comment trạng thái trên issue của feat;
 `full` dùng khi TL nhờ điều tra. Đổi bằng `OMNI_OBSERVE=…`.
 
 ## Phụ lục B: Spike (nửa ngày mỗi câu, làm trước khối code tương ứng)
