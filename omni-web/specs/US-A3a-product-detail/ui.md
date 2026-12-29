@@ -1,8 +1,10 @@
 # Giao diện — US-A3a
 
-Ô chờ dữ liệu trên artboard (dạng "cần api") = cột mới chưa có trong seed (Q-A3a-15), không phải câu hỏi cho PO; vẫn chặn bước "chờ duyệt" như mọi ô chờ.
+Không còn ô chờ dữ liệu: PR 1/5 (api) đã ship 13 cột chi tiết và điền seed (`api@77bc882`), nên artboard dùng số thật của seed. Q-A3a-15 hết chặn bước "chờ duyệt".
 
-Canvas: https://claude.ai/artifact/2TifqNGAqETvoEJD246HYV · Phiên bản duyệt: chưa (nháp) · DS: https://claude.ai/artifact/1iGXHV7ao483d38tivLYwn @ web:793bcd3
+Canvas: https://claude.ai/artifact/2TifqNGAqETvoEJD246HYV (v23, 2026-12-29) · Phiên bản duyệt: chưa (nháp) · DS: https://claude.ai/artifact/1iGXHV7ao483d38tivLYwn @ web:793bcd3
+
+Ảnh trong `ui/` chụp từ v23 ngày 2026-12-29, đủ 8 artboard (`Home-kiem-dinh.png` là ảnh mới, trước đây chưa export).
 
 ## Trạng thái [B] [PO] [Dev] [Test]
 | Artboard | Viewport | Trạng thái | AC | Đích (route · dữ liệu) |
@@ -28,13 +30,13 @@ AC không vẽ: AC-A3a-04 — chỉ khác Main ở vùng 9 (không có dòng lo�
 | 5 | Mã SP | "Mã sản phẩm: VB-001", 13 px, ngay trên tên SP | `code`; US-A3a hiện mã (Q-A3a-12), US-B1 chỉ dùng mã để điền tin nhắn | AC-A3a-01 | MSG-DETAIL-CODE |
 | 6 | Mệnh | chấm màu + tên, 13 px, mọi cỡ màn hình | `menhTags` → `ELEMENT_MAP`, màu `--color-element-*` (Q-A3a-6) | — | — |
 | 7 | Giá | 24 px (mobile) / 28 px (desktop), đậm 700 | `priceVnd`, `contactForPrice` qua `priceLabel` | BR-PRICE-01, AC-A3a-05, 06, 07 | MSG-PRICE-CONTACT |
-| 8 | Chứng nhận | có giấy: ShieldCheck + "Giấy kiểm định số LAB-0001" + tên trung tâm; không giấy: "Không kèm giấy kiểm định" + lời mời kiểm định theo yêu cầu. Không có lối "Xem giấy" (US-A4) | `certificationRef` (api phải trả, hôm nay giấu) + cột tên trung tâm mới | BR-DETAIL-03, BR-DETAIL-05, AC-A3a-09 | MSG-CERT-HAS, MSG-CERT-NONE, MSG-CERT-ONDEMAND |
-| 9 | Khối "Thông số" (tiêu đề là `h2`, `dl` có `aria-labelledby`) | dòng nhãn / giá trị trong ô trắng bo 16 px; dòng chung: loại đá, loại sản phẩm, màu sắc, kiểm định · dòng theo loại SP theo BR-DETAIL-02; dòng thiếu dữ liệu hiện "—"; dòng Kiểm định dùng dạng ngắn "Có giấy — LAB-0001" / "Không kèm" | `jadeType`, `collection.name` + cột số đo và màu sắc mới | BR-DETAIL-02, BR-CAT-02, AC-A3a-04, 08, 11 | MSG-DETAIL-LABELS, MSG-DETAIL-EMPTY |
+| 8 | Chứng nhận | có giấy: ShieldCheck + "Giấy kiểm định số LAB-0001" + tên trung tâm; không giấy: "Không kèm giấy kiểm định" + lời mời kiểm định theo yêu cầu. Không có lối "Xem giấy" (US-A4) | `certificationRef` + `certificationLab` (seed: "Trung tâm kiểm định đá quý") | BR-DETAIL-03, BR-DETAIL-05, AC-A3a-09 | MSG-CERT-HAS, MSG-CERT-NONE, MSG-CERT-ONDEMAND |
+| 9 | Khối "Thông số" (tiêu đề là `h2`, `dl` có `aria-labelledby`) | dòng nhãn / giá trị trong ô trắng bo 16 px; thứ tự theo AC-A3a-08 — loại đá, loại sản phẩm, số đo theo loại SP (BR-DETAIL-02), màu sắc, ni tay, kiểm định; dòng thiếu dữ liệu hiện "—"; dòng Kiểm định dùng dạng ngắn "Có giấy — LAB-0001" / "Không kèm" | `jadeType`, `collection.name`, `widthMm`, `thicknessMm`, `color`, `wristSizeCm` (hiện bằng **cm**, không phải mm) | BR-DETAIL-02, BR-CAT-02, AC-A3a-04, 08, 11 | MSG-DETAIL-LABELS, MSG-DETAIL-EMPTY |
 | 10 | Widget liên hệ nổi | "Hỏi AI" (không hoạt động) + nút Messenger 56 px, cố định góc dưới phải | `ContactFloatingWidget` có sẵn | — | — |
 | 11 | Footer | có sẵn, không đổi | `Footer` | — | — |
 | 12 | Trang 404 | "404", "Không tìm thấy trang này", "Về trang chủ", "Xem tất cả sản phẩm"; noindex | `app/not-found.tsx` có sẵn (mã HTTP: Q-A3a-10) | BR-DETAIL-01, BR-CAT-01, AC-A3a-02, 03 | — |
 | 13 | Trang lỗi api | biểu tượng, tiêu đề "Chưa tải được sản phẩm", một câu giải thích, nút "Thử lại" và "Xem tất cả sản phẩm" | `error.tsx` mới (Client Component, `reset()`); không trả 404 | BR-DETAIL-01 (biên), AC-A3a-13 | MSG-ERROR-API |
-| 14 | Khối kiểm định ở Home | h2 + đoạn văn + nút "Cách đọc giấy kiểm định" + ảnh giấy mẫu; chỉ đổi câu chữ, giữ bố cục | `CertificationSection` có sẵn (màn hình US-A1) | BR-DETAIL-03, BR-DETAIL-05, AC-A3a-12 | MSG-HOME-CERT |
+| 14 | Khối kiểm định ở Home | h2 + đoạn văn + nút "Cách đọc giấy kiểm định" + ảnh giấy mẫu kèm chú thích ảnh (câu thứ ba của MSG-HOME-CERT); chỉ đổi câu chữ, giữ bố cục | `CertificationSection` có sẵn (màn hình US-A1) | BR-DETAIL-03, BR-DETAIL-05, AC-A3a-12 | MSG-HOME-CERT |
 
 ## Component [B] [Dev]
 | Component | Dùng | `repo:path:symbol` |
