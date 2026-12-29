@@ -1,6 +1,7 @@
 # omni-gem-sdlc 0.5.0 — PRP theo task, nhật ký sự kiện và chế độ quan sát
 
-Trạng thái: **DỰ THẢO r2** — 2026-12-29 (r2: TL chốt §12; thêm §5.1 Nguồn sự thật, P6, A9; viết lại §6.6). Người quyết
+Trạng thái: **DỰ THẢO r3** — 2026-12-29 (r2: TL chốt §12; thêm §5.1 Nguồn sự thật, P6, A9; viết lại §6.6. r3: kết quả
+spike Phụ lục B vào §3, §6.4, §6.5, §10, §11). Người quyết
 định: Leonard (TL).
 Phạm vi: lát đầu của hướng "harness tự động, quan sát được, người khác chạy được". Gồm S0 (ghi nhận trần tin cậy GitHub,
 không code), S1 (hai cấp feat/task, `.omni/prp/<ID>/`, `execution-plan.yml`) và quan sát v0 (nhật ký sự kiện, outbox,
@@ -70,8 +71,18 @@ process; Monitor; dashboard; host OTel collector. Mỗi thứ có điều kiện
 - Telemetry OpenTelemetry: `CLAUDE_CODE_ENABLE_TELEMETRY=1`, metric `claude_code.cost.usage`, `claude_code.token.usage`,
   event `api_request`, `tool_result`, `tool_decision`; thuộc tính `session.id`, `user.email`; thêm thuộc tính qua
   `OTEL_RESOURCE_ATTRIBUTES` (đọc lúc khởi động process).
-- Chưa thử thực tế (spike ở Phụ lục B): trải nghiệm elicitation; vòng exit 2 của `SubagentStop`; `updatedInput` trên MCP
-  tool gọi từ subagent.
+- **Đã thử thực tế** (spike, plugin branch `spike/0.5.0-platform`, `spikes/0.5.0/README.md`; Claude Code 2.1.282):
+  - `PreToolUse` trên MCP tool gọi từ subagent có `agent_id`, `agent_type`; từ session chính thì không. `updatedInput` ghi
+    đè tham số `actor` trước khi tới server; model không giả được qua tham số.
+  - `PostToolUse` `additionalContext` tới model ở cả session chính lẫn subagent; model coi context không rõ nguồn là nghi
+    vấn → thông điệp harness phải ghi nguồn.
+  - `SubagentStop` exit 2 chặn được subagent dừng; subagent làm theo chỉ dẫn trong stderr; `stop_hook_active` đổi
+    `false` → `true` sau lần chặn đầu.
+  - Báo cáo cuối của subagent nói sai về chính quá trình của nó ("không bị chặn lần nào" trong khi log ghi hai lần chặn).
+  - Một process MCP server dùng chung cho session chính và subagent; mỗi `tools/call` có `_meta["claudecode/toolUseId"]`.
+  - Elicitation: interactive hiện form gốc (Accept / Decline, Esc = cancel), từ session chính lẫn subagent chạy nền; model
+    bị chặn trong lúc form mở; headless trả `cancel` ngay. Tiêu đề form chỉ ghi tên server. Process nào gửi được phím vào
+    terminal (ví dụ `tmux send-keys`) cũng trả lời được.
 
 **Plugin** (`origin/main@7a1433a`):
 - Đường dẫn task: `TASKS_DIR_SEGMENTS = ['.omni', 'tasks']` (`lib/task-store.mjs:54`); `createdWith` có từ 0.4.0
@@ -208,7 +219,10 @@ Mỗi lệnh `omni-task` đổi trạng thái append một dòng; không agent n
 ```
 
 - `seq` = số thứ tự dòng, để tham chiếu và để view biết đã dựng tới đâu. **Chưa** có nghĩa biên nhận giữa agent (§11).
-- `actor` lấy từ hook nếu có (`agent_type`), không thì `main`; chỉ để gỡ lỗi, không gate nào dựa vào nó.
+- `actor` do hook ghi, không do lệnh tự khai: `PreToolUse` trên Bash, với lệnh bắt đầu bằng `omni-task`, dùng
+  `updatedInput` thêm tiền tố `OMNI_ACTOR=<agent_type|main>` (cùng cơ chế đã đạt ở spike B3 với MCP tool; với Bash cần
+  một lần thử khi làm). Vẫn chỉ chống nhầm lẫn; không gate nào dựa vào `actor`.
+- Báo cáo của agent không bao giờ là nguồn của một sự kiện (spike B2: subagent báo sai về chính quá trình của nó).
 - Loại sự kiện 0.5.0 (12): `prp.started`, `feat.planned`, `plan.approved`, `plan.changed`, `plan.stale`, `pr.branch`,
   `pr.opened`, `review.result`, `hub.decided`, `gate.rejected`, `escalation.raised`, `prp.done`. Bốn loại có
   `milestone: true` mặc định: `prp.started`, `plan.approved`, `pr.opened`, `prp.done`; cộng `escalation.*` và
@@ -245,6 +259,8 @@ Mỗi lệnh `omni-task` đổi trạng thái append một dòng; không agent n
   mẫu env OTel cho người chạy. `OTEL_RESOURCE_ATTRIBUTES` đọc lúc khởi động nên không gắn được PRP theo từng lúc; nối OTel với
   nhật ký bằng `session_id` mà nhật ký đã ghi.
 - `omni-task status` hiện số dòng outbox chưa gửi và lần sync cuối.
+- Mọi thông điệp harness chèn vào context (`additionalContext`, `systemMessage`, stderr của hook) bắt đầu bằng
+  `omni-gem-sdlc:` và nói rõ việc cần làm (spike B1: model bỏ qua context không rõ nguồn).
 
 ### 6.6 Trần tin cậy GitHub (S0 — TL chốt r2: chấp nhận, không code)
 
@@ -320,18 +336,19 @@ Mỗi lệnh `omni-task` đổi trạng thái append một dòng; không agent n
 | Comment trạng thái bị người sửa tay | Marker + CLI ghi đè toàn bộ thân comment mỗi lần; không đọc lại làm trạng thái |
 | Teammate không dùng plugin | Runbook một trang; `doctor`; đo "teammate xong một feat không hỏi TL" |
 | Duyệt `feat.yml` một lần quá lỏng | Ngưỡng duyệt lại ở 6.3; `plan.changed` vào sediment |
+| Agent tin báo cáo của subagent | Spike B2 cho thấy báo cáo sai cả về quá trình; skill ghi luật "đọc nhật ký và remote, không đọc báo cáo" |
 
 ## 11. Ngoài phạm vi (hoãn có lý do, kèm điều kiện đưa lại)
 
 | Thành phần | Đưa lại khi |
 |---|---|
 | Biên nhận seq giữa agent (`expect_seq`, idempotency key, hash-chain) | Có hai agent cùng ghi trạng thái một PRP (EM subagent) |
-| MCP server: elicitation cho cổng của người | Spike B1 cho thấy elicitation dùng được trong session → bản 0.6.0, chỉ tool `ask_human_gate` |
+| MCP server: elicitation cho cổng của người | **Spike B1 đạt** → bản 0.6.0, chỉ tool `ask_human_gate`. Yêu cầu: câu hỏi ghi task và vai; chỉ `accept` là duyệt, `decline`/`cancel` là không (fail closed); guard `PreToolUse` từ chối `tmux send-keys`, `osascript … keystroke`, `expect` nhắm vào terminal |
 | MCP server: `emit_intent`, `get` | CLI qua Bash không còn đủ (cần actor đáng tin hơn, hoặc tool schema giúp agent ít sai hơn) |
 | EM là subagent nền | Pilot có hai task độc lập phải chờ nhau, hoặc coordinator bị kẹt không trả lời được người trong lúc điều phối |
 | Monitor | Không có hook theo giờ; chỉ làm dạng kiểm theo sự kiện khi có ca kẹt thật được ghi |
 | Dashboard TL, host OTel collector | `partial` không đủ trả lời "ai kẹt, tốn bao nhiêu" sau 3 feat |
-| Gate `SubagentStop` exit 2 cho worker | Spike B2 xác nhận hành vi; khi agent dev bắt đầu chạy song song |
+| Gate `SubagentStop` exit 2 cho worker | **Spike B2 đạt**. Đưa vào khi agent dev được giao việc qua subagent thường xuyên (hôm nay session chính tự implement là chính) |
 
 ## 12. Quyết định (TL chốt r2, 2026-12-29)
 
@@ -372,11 +389,12 @@ Chế độ quan sát: `local` (mặc định) không gửi gì, mọi thứ n�
 comment trạng thái trên issue của feat;
 `full` dùng khi TL nhờ điều tra. Đổi bằng `OMNI_OBSERVE=…`.
 
-## Phụ lục B: Spike (nửa ngày mỗi câu, làm trước khối code tương ứng)
+## Phụ lục B: Spike (đã chạy 2026-12-29)
 
-- **B1. Elicitation**: một MCP server stdio tối thiểu trong plugin nháp, tool `ask_human_gate` gửi `elicitation/create`.
-  Kiểm: hiện ra thế nào trong terminal; model có trả lời thay được không; chạy trong subagent thì sao.
-- **B2. `SubagentStop` exit 2**: hook chặn `frontend-dev` dừng khi một file cờ chưa tồn tại; kiểm số vòng, thông báo agent
-  nhận được, cách thoát khi vượt giới hạn.
-- **B3. `PreToolUse` `updatedInput` + `agent_type`**: tool gọi từ trong subagent; kiểm hook thấy `agent_type` và ghi đè
-  được tham số `actor`.
+Chi tiết, lệnh chạy lại và log mẫu: plugin branch `spike/0.5.0-platform`, `spikes/0.5.0/README.md`.
+
+| Spike | Kết quả | Hệ quả |
+|---|---|---|
+| B1. Elicitation | Đạt. Form gốc ở interactive, từ session chính lẫn subagent; headless trả `cancel` | 0.6.0 `ask_human_gate` theo §11 |
+| B2. `SubagentStop` exit 2 | Đạt. Chặn được, subagent làm theo chỉ dẫn, `stop_hook_active` giới hạn được vòng | §11; báo cáo agent không phải nguồn sự kiện (§6.4) |
+| B3. `PreToolUse` `updatedInput` + `agent_type` | Đạt với MCP tool. `PostToolUse` `additionalContext` tới được model | Ghi actor ở §6.4; thông điệp có nguồn ở §6.5 |
