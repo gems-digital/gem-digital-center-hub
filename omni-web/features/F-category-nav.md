@@ -41,8 +41,6 @@ Nay cả hai đọc chung danh sách layout đọc một lần từ catalog.
 
 ## Test giữ hành vi
 
-`rg -n "GH-57\b" -g '*.test.*'`
-
 - `web:lib/content/category-nav.test.ts › links each category to its /collections filter, labelled with its current name`
 - `web:lib/content/category-nav.test.ts › keeps the order the api returns, rather than sorting by name or count`
 - `web:lib/content/category-nav.test.ts › leaves out a category with no product`
