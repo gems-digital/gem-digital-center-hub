@@ -73,7 +73,7 @@ VPS/cloud; danh tính GitHub riêng; auto-merge; trả lời Telegram bằng ch�
 | # | Sự thật | Hệ quả cho thiết kế |
 |---|---|---|
 | S1 | `claude --bg "<prompt>" --name <n>` trả ngay một id; `claude agents --json [--all]`, `claude logs/stop/rm <id>`; `--bg` **từ chối thư mục chưa trust**; session nền nạp hook global (OMC) và plugin project | Thư mục factory được trust một lần bằng tay |
-| S5 | `ANTHROPIC_API_KEY` đặt ở shell và launchctl; có nó → `claude auth status`: `apiKeySource: ANTHROPIC_API_KEY`, `subscriptionType: null`; `env -u ANTHROPIC_API_KEY` → `max` | Mọi lệnh `claude` của factory qua `env -u`; tick kiểm `auth status` trước mỗi lần spawn |
+| S5 | `ANTHROPIC_API_KEY` có trong env của session (đến từ một `export` ở terminal đã mở `claude` và từ env toàn cục của tmux; **không** có trong launchctl — `launchctl getenv` trả exit 0 cả với biến chưa đặt); có nó → `claude auth status`: `apiKeySource: ANTHROPIC_API_KEY`, `subscriptionType: null`; `env -u ANTHROPIC_API_KEY` → `max` | Mọi lệnh `claude` của factory qua `env -u`; tick kiểm `auth status` trước mỗi lần spawn |
 | S6 | Một session mở được session `--bg` khác qua Bash | Có thể, nhưng worker bị cấm (`deny Bash(claude *)`); chỉ tick spawn |
 | S7 | `claude agents --json --all`: `id`, `pid`, `cwd`, `name`, `state`, `sessionId`; `~/.claude/jobs/<id>/state.json` có `state` (`done`·`working`·`blocked`), `detail`; `timeline.jsonl` | Reaper đọc được máy |
 | S8 | `claude stop` tắt session nhưng **không** tắt shell nền của nó: con chuyển sang PID 1, giữ PGID riêng | Reaper chụp PGID con trước, `stop`, rồi kill group (§6.2) — đã thử, dọn 4/4 |
@@ -431,19 +431,20 @@ cùng một PRP.
 | Trả lời Telegram bằng chữ | Nút không đủ cho một loại escalation lặp lại ≥ 3 lần |
 | Elicitation cho session có người | Như 0.5.0 §11 (spike B1) |
 
-## 12. Quyết định cần TL chốt
+## 12. Quyết định (TL chốt 2027-01-02, trừ câu 2)
 
-1. **Giờ nhận việc**: 09:00 thứ 2–6 (đề xuất).
-2. **Ngân sách**: 1 worker cùng lúc, `budgetMin` 90, `dailyMax` 3 bước mở việc mới/ngày.
-3. **Model worker**: Sonnet (đề xuất, S9) hay Opus; reviewer của plugin vẫn Opus.
-4. **Workspace riêng** `~/Workspace/omni-factory/` với ba clone.
-5. **Hub tự động**: tự soạn draft PR hub khi đổi hành vi, tự `hub --none` khi không đổi, tự pin marks — hay escalate trước.
-6. **Đóng issue tự động** khi nghiệm thu đạt và không còn escalation.
-7. **Allowlist Telegram**: chỉ TL (`chatId` và `fromIds` của TL).
-8. **`ANTHROPIC_API_KEY` trong launchctl**: gỡ hẳn (`launchctl unsetenv`, đề xuất) hay chỉ `env -u` trong factory.
-9. **Nhãn = đồng ý trước**: `factory:ready` do TL gắn thay cho các câu hỏi ở `start` (assign, size theo `size:small`) và ở
+1. **Giờ nhận việc**: 09:00 thứ 2–6. — *chốt: theo đề xuất.*
+2. **Ngân sách**: 1 worker cùng lúc, `budgetMin` 90, `dailyMax` 3 bước mở việc mới/ngày. — *đang trao đổi.*
+3. **Model worker**: Sonnet; reviewer của plugin vẫn Opus. — *chốt.*
+4. **Workspace riêng** `~/Workspace/omni-factory/` với ba clone. — *chốt.*
+5. **Hub tự động**: tự soạn draft PR hub khi đổi hành vi, tự `hub --none` khi không đổi, tự pin marks. — *chốt: tự động.*
+6. **Đóng issue tự động** khi nghiệm thu đạt và không còn escalation. — *chốt.*
+7. **Allowlist Telegram**: chỉ TL (`chatId` và `fromIds` của TL). — *chốt.*
+8. **`ANTHROPIC_API_KEY`**: gỡ hẳn khỏi môi trường toàn cục. — *chốt, đã làm 2027-01-02: gỡ khỏi tmux global env (launchctl
+   không có, S5).* Factory vẫn giữ `env -u` và kiểm `auth status` (các tiến trình đang chạy còn key tới khi khởi động lại).
+9. **Nhãn = đồng ý trước** (*chốt*): `factory:ready` do TL gắn thay cho các câu hỏi ở `start` (assign, size theo `size:small`) và ở
    `pr` (type theo nhãn `bug`/`accessibility` → `fix`, `enhancement` → `feat`).
-10. **Auto push + mở PR** sau `check-open` trong factory (hiện thực 0.5.0 §12.5, vốn đã hoãn sang 0.5.1).
+10. **Auto push + mở PR** sau `check-open` trong factory (hiện thực 0.5.0 §12.5, vốn đã hoãn sang 0.5.1). — *chốt.*
 
 ## 13. Thay đổi so với 0.5.0 (nói rõ)
 
@@ -475,7 +476,7 @@ cùng một PRP.
 | # | Thử | Kết quả |
 |---|---|---|
 | S1 | `claude --bg --model haiku --name spike-pong` trong thư mục scratch; rồi trong `omnigem-web` | scratch: "Workspace not trusted"; `omnigem-web`: chạy, `state: done` sau ~6 s; hook OMC và SessionStart của plugin chạy |
-| S5 | `claude auth status` có/không `ANTHROPIC_API_KEY` | có → `apiKeySource: ANTHROPIC_API_KEY`, `subscriptionType: null`; không → `max` |
+| S5 | `claude auth status` có/không `ANTHROPIC_API_KEY`; nguồn của key | có → `apiKeySource: ANTHROPIC_API_KEY`, `subscriptionType: null`; không → `max`. Nguồn: tmux global env + `export` tay; launchctl không có (kiểm bằng độ dài giá trị). Đã gỡ khỏi tmux 2027-01-02 |
 | S6 | Mở `--bg` từ Bash của một session | Chạy |
 | S7 | `claude agents --json --all`, `~/.claude/jobs/<id>/state.json` | Đọc được `pid`, `cwd`, `name`, `state`, `detail`, `sessionId`, `timeline.jsonl` |
 | S8 | Session chạy `sleep 600` nền, rồi `claude stop` | Con sống tiếp (PPID 1, PGID riêng); reaper chụp PGID → 4/4 con bị dọn |
