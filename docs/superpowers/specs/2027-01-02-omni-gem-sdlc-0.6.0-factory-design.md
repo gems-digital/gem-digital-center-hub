@@ -1,8 +1,9 @@
 # omni-gem-sdlc 0.6.0 — factory: chạy không người, escalate lên GitHub, duyệt qua Telegram
 
-Trạng thái: **DỰ THẢO r3** — 2027-01-02 (r2: sửa theo review fresh-context của r1 — 5 High, 10 Medium, các Low; đo thêm
+Trạng thái: **DỰ THẢO r4** — 2027-01-02 (r2: sửa theo review fresh-context của r1 — 5 High, 10 Medium, các Low; đo thêm
 S13–S15; thêm §13. r3: sửa N1–N6 của lần review r2 — chữ ký HMAC cho `resolve`, sổ session của tick, `note` không
-chặn, gốc cây reaper, plan B cho cách ly). Người quyết định: Leonard (TL).
+chặn, gốc cây reaper, plan B cho cách ly. r4: R1–R3 — escalation của factory luôn cần chữ ký, chữ ký gắn task và
+đi qua stdin, guard nhật ký theo `OMNI_PRP_ROOT`). Người quyết định: Leonard (TL).
 Phạm vi: Phase 1 của "factory" — harness tự nhận **issue code** (GitHub issue, size small) theo lịch, chạy flow `task`
 tới lúc mở PR, dừng ở mỗi cổng của người bằng một **escalation**, báo lên GitHub (comment trạng thái) và Telegram (nút
 duyệt), chạy tiếp khi người bấm. Merge vẫn là của người. Đã đọc với: plugin `origin/main@38381cb` (= tag `v0.5.0`) · hub
@@ -151,8 +152,8 @@ giới hạn gói Max khi chạy nhiều bước một ngày; đăng nhập subs
    └─ bot đọc `omni-task escalations --open --json` → gửi Telegram   [Duyệt] [Bỏ]
 
  bot: người bấm → from.id ∈ allowlist, chat đúng, nonce khớp (nonce chỉ bot biết), chưa hết hạn
-      → omni-task resolve E-2 --answer approve --by telegram:<from.id> --msg <message_id> --sig <HMAC(bot.key)>
-        (chạy KHÔNG có OMNI_FACTORY; CLI kiểm chữ ký)
+      → omni-task resolve E-2 --answer approve --by telegram:<from.id> --msg <message_id> --sig-stdin
+        (chữ ký HMAC(bot.key) qua stdin; chạy KHÔNG có OMNI_FACTORY; CLI kiểm chữ ký)
       → sửa tin → chạy `omni-factory tick` (tick tự lấy khoá; đang có tick thì bỏ qua)
 ```
 
@@ -263,15 +264,18 @@ giữ mọi cổng như hôm nay.
 
 ```
 omni-task escalate --kind <size|pr-type|dirty-tree|scope|review|sediment|hub-scope|hub-failed|adr|ci|permission
-                           |dod|lessons|stalled|blocked|usage|timeout|reap>           (adr là note, không phải kind)
+                           |dod|lessons|stalled|blocked|usage|timeout|reap>
                    --summary "<một dòng>" [--detail-file <md>] [--options approve,reject]
   → escalation.raised {id: "E-<n>", kind, summary, options, expiresAt: +72h}     (không có nonce)
   → flush outbox ngay (comment trạng thái); in {"ok":true,"id":"E-3","seq":…}; worker kết thúc lượt
 
-omni-task resolve E-<n> --answer <option> --by <telegram:<id>|session> [--quote "…"] [--msg <id>] [--sig <hex>]
+omni-task resolve E-<n> --answer <option> --by <telegram:<id>|session> [--quote "…"] [--msg <id>] --sig-stdin
   → từ chối khi OMNI_FACTORY=1 (và hook chặn, §6.6)
-  → --by telegram:… bắt buộc --sig = HMAC-SHA256(khoá ~/.config/omni-factory/bot.key, "E-<n>|<answer>|<msg>|<from.id>");
-    CLI kiểm chữ ký; sai/thiếu → từ chối (gate.rejected {reason: bad-signature})
+  → escalation raise trong một lần chạy factory mang `factory: true`; resolve nó **luôn** cần chữ ký, dù `--by` là gì:
+    HMAC-SHA256(khoá ~/.config/omni-factory/bot.key,
+                "<prp>|E-<n>|<answer>|<msg>|<by>|<expiresAt>")   (gắn task: E-3 của GH-60 ≠ E-3 của GH-61)
+    đọc từ **stdin** (không qua argv, để `ps` không thấy); sai/thiếu → từ chối (gate.rejected {reason: bad-signature})
+  → escalation không `factory: true` (session có người) giữ như hôm nay, không cần chữ ký
   → trong cùng khoá file: id phải mở, chưa hết hạn, option hợp lệ; cùng id + answer + msg đã ghi → trả ok (idempotent)
   → escalation.resolved {id, answer, by, msg, quote}; flush outbox ngay
 
@@ -280,6 +284,8 @@ omni-task note --kind adr --summary "…"       # note.raised: chỉ báo, khôn
 omni-task session-start / session-reaped       # chỉ tick gọi; ghi session.started / session.reaped
 ```
 
+- TL xử lý tay một escalation của factory bằng `omni-factory resolve E-<n> --answer … --quote "…"`: lệnh này đọc `bot.key`
+  và ký, ghi `by: session:factory-cli`; chạy từ terminal của TL, không phải từ worker (worker bị deny `*omni-factory*`).
 - Hết hạn 72 h: bot nhắc lại mỗi sáng (báo cáo ngày); quá hạn thì escalation vẫn mở nhưng nút bị từ chối — người xử lý trong
   session (`resolve --by session`) hoặc `omni-task escalate --reraise E-<n>` tạo id mới.
 - Khối "Escalation mở" trong comment trạng thái: `E-<n> · kind · summary · hết hạn`; `--detail-file` thành một comment
@@ -300,7 +306,7 @@ omni-task session-start / session-reaped       # chỉ tick gọi; ghi session.s
   gửi `detail`.
 - **Nhận**: long-poll `getUpdates` (30 s), chỉ `callback_query`; chấp nhận khi `message.chat.id == chatId` **và**
   `from.id ∈ fromIds` **và** nonce khớp `bot-state.json`; người lạ → bỏ qua, không trả lời. Gọi
-  `omni-task resolve … --by telegram:<from.id> --msg <message_id> --sig <HMAC>` **không có** `OMNI_FACTORY`; khoá HMAC
+  `omni-task resolve … --by telegram:<from.id> --msg <message_id> --sig-stdin` (chữ ký qua stdin) **không có** `OMNI_FACTORY`; khoá HMAC
   `bot.key` (32 byte ngẫu nhiên, chmod 600) do `omni-factory install` sinh.
 - **Offset**: tiến sau mọi **kết quả cuối** (resolve ok, từ chối vì sai người/sai nonce/hết hạn/đã resolve); chỉ giữ lại khi
   lỗi tạm (mạng, `omni-task` không chạy được). `resolve` idempotent nên lần giao lại sau crash không sinh lỗi.
@@ -317,7 +323,9 @@ omni-task session-start / session-reaped       # chỉ tick gọi; ghi session.s
   **Plan B** nếu không tắt được: cho phép worker chạy trong worktree cách ly nhưng đưa task memory ra ngoài repo —
   `omni-task` đọc `OMNI_PRP_ROOT` (mặc định `.omni/prp` như hôm nay), factory đặt
   `OMNI_PRP_ROOT=~/Workspace/omni-factory/prp`; `pr`/`open` làm việc trên nhánh của worktree cách ly thay vì checkout chính.
-  Plan B là một PR plugin riêng (đổi `lib/task-store.mjs`), chỉ làm khi bước 2 thất bại.
+  Plan B là một PR plugin riêng (đổi `lib/task-store.mjs`, và guard file quan sát `OBSERVE_FILE_RE` ở
+  `lib/protected.mjs:189` — hôm nay chỉ khớp `.omni/(prp|tasks)/…` — phải theo `OMNI_PRP_ROOT`, nếu không worker sửa được
+  `events.jsonl`/`outbox.jsonl`), chỉ làm khi bước 2 thất bại.
 - `permissions.allow`: `Bash(git push -u origin *)`, `Bash(gh pr create *)`, `Bash(npm *)`, `Bash(npx *)`,
   `Bash(omni-task *)` (trừ `resolve`), `Edit`, `Write` trong workspace factory.
 - `permissions.deny`: `Bash(gh pr merge*)`, `Bash(git push --force*)`, `Bash(git push -f*)`, `Bash(*omni-task resolve*)`,
@@ -358,7 +366,7 @@ cùng một PRP.
 | `lib/reaper.mjs`, `lib/session-ledger.mjs` | sổ `sessions.jsonl`; quyền sở hữu (§5.1), gốc cây, chụp PGID, stop, kill, rm (§6.2) |
 | `lib/intake.mjs` | điều kiện nhận việc (§6.1), đọc timeline `labeled` |
 | `scripts/factory/tick.mjs`, `scripts/factory/bot.mjs` | §5, §6.5 |
-| `bin/omni-factory` | `tick`, `bot`, `status`, `doctor`, `install`, `uninstall` |
+| `bin/omni-factory` | `tick`, `bot`, `status`, `doctor`, `install` (sinh `bot.key`), `uninstall`, `resolve` (TL xử lý tay, có ký) |
 | `templates/launchd/*.plist`, `templates/factory/worker-settings.json` | ba job; settings của worker |
 | `lib/doctor.mjs` (+ `omni-task doctor` ở `observe.mjs`) | kiểm factory: API key/`auth status`, model, trust, cách ly, allowlist, plist, quyền file |
 | `hooks/hooks.json`, `scripts/pre-tool-use.mjs` | matcher `AskUserQuestion`; chặn khi `OMNI_FACTORY=1` |
@@ -369,7 +377,8 @@ cùng một PRP.
 
 - Logic thuần test trực tiếp, nhiều ca:
   - `resolve`: id không mở, hết hạn, option lạ, lặp lại cùng msg (ok), lặp khác msg (từ chối), `OMNI_FACTORY=1` (từ chối),
-    `--by telegram` thiếu/sai `--sig` (từ chối), chữ ký của escalation khác (từ chối).
+    escalation `factory: true` thiếu/sai chữ ký với **mọi** `--by` (từ chối), chữ ký của E-cùng-số ở task khác (từ chối),
+    chữ ký đúng nhưng `expiresAt` khác (từ chối).
   - Nhận việc: thiếu nhãn size, người gắn nhãn ngoài allowlist, đã có task local, thứ tự.
   - Reap: bảng (state, sự kiện cuối, thời gian đứng yên, tên, `cwd`, có/không `session.started`) → hành động; session của
     người không bao giờ bị chọn.
